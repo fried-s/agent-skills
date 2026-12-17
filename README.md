@@ -1,11 +1,11 @@
-<h1 align="center">
+<p align="center">
   <a href="https://friett.github.io/agent-skills/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset=".github/header-dark.svg">
       <img src=".github/header-light.svg" alt="Agent skills" width="100%">
     </picture>
   </a>
-</h1>
+</p>
 
 <p align="center">Agent skills for Claude Code, Codex, Cursor, VS Code and compatible agents.</p>
 
