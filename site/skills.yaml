@@ -1,0 +1,26 @@
+- name: interactive-maps
+  about: System maps as a single HTML file, built from YAML or JSON
+  use: [Architecture, Data model, Process, Codebase]
+  not: Geographic maps, static diagrams
+  files: [SKILL.md, references/map-format.md, references/code-generation.md, examples/web-shop.yaml]
+  needs: Node.js 20+
+- name: taste
+  about: Minimal style for design and wording, shared principles
+  use: [Websites, Documents, Slides, Diagrams]
+  not: Private messages, existing brand styles
+- name: taste-text
+  about: Wording for documentation, blogs, emails, slides and UI text
+  use: [Documentation, Blogs, Emails, UI text]
+  not: Private messages, fiction, marketing copy
+- name: taste-design
+  about: Visual pointers for slides, documents, diagrams and interfaces
+  use: [Slides, Documents, Diagrams, Posters]
+  not: Existing brand styles
+- name: taste-web
+  about: Layout and motion for minimal, scroll-driven websites
+  use: [Portfolios, Landing pages, Product stories]
+  not: Functional applications, slides
+- name: taste-app
+  about: Layout and interaction for functional applications
+  use: [Business apps, Internal tools, Dashboards]
+  not: Portfolios, marketing sites

@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>interactive-maps</title>
+<meta name="description" content="Agent skill. System maps as a single HTML file, built from YAML or JSON.">
+<meta property="og:title" content="interactive-maps">
+<meta property="og:description" content="Agent skill. System maps as a single HTML file, built from YAML or JSON.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://friett.github.io/agent-skills/interactive-maps/">
+<meta property="og:image" content="https://friett.github.io/agent-skills/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://friett.github.io/agent-skills/interactive-maps/">
+<link rel="alternate" type="text/markdown" href="SKILL.md">
+<link rel="describedby" type="text/plain" href="../llms.txt">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script>try { const t = localStorage.getItem("skills-theme"); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+<script type="module" src="../site.js"></script>
+</head>
+<body class="page" data-base="../">
+<div id="bar" aria-hidden="true"></div>
+<div class="in">
+  <header class="top">
+    <a class="me" href="https://fried.scholvinck.me"><img src="../icon.svg" alt="" width="22" height="22">fried</a>
+    <a class="gh" href="../llms.txt">llms.txt</a>
+    <a class="icon" href="https://github.com/friett/agent-skills" aria-label="GitHub repository" title="GitHub repository"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+    <button type="button" class="icon" id="theme" aria-label="Switch between light and dark" title="Light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
+  </header>
+
+  <a class="back" href="../">Agent skills</a>
+  <main>
+    <div class="hero">
+      <div>
+        <h1 class="id">interactive-maps</h1>
+        <p class="lead">System maps as a single HTML file, built from YAML or JSON</p>
+      </div>
+    </div>
+
+    <div class="facts">
+      <dl>
+        <div><dt>Use</dt><dd>Architecture, Data model, Process, Codebase</dd></div>
+        <div><dt>Not for</dt><dd>Geographic maps, static diagrams</dd></div>
+        <div><dt>Required</dt><dd>Node.js 20+</dd></div>
+        <div><dt>Files</dt><dd><a href="https://github.com/friett/agent-skills/tree/main/skills/interactive-maps">skills/interactive-maps</a></dd></div>
+      </dl>
+      <div class="card agent lit">
+          <h2>Prompt for your agent</h2>
+          <blockquote id="prompt">Read https://friett.github.io/agent-skills/interactive-maps/SKILL.md and follow this skill. Then ask which task I have.</blockquote>
+          <div class="row">
+            <button type="button" class="btn full" data-copy="#prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="13" height="13" x="8" y="8" rx="2.5"/><path d="M4.500 16A2 2 0 0 1 3 14V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 1.500"/></svg><span>Copy</span></button>
+            <a class="btn lit" href="https://claude.ai/new?q=Read%20https%3A%2F%2Ffriett.github.io%2Fagent-skills%2Finteractive-maps%2FSKILL.md%20and%20follow%20this%20skill.%20Then%20ask%20which%20task%20I%20have." target="_blank" rel="noopener" aria-label="Open in Claude"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg><span><span class="wide">Open in </span>Claude</span></a>
+            <a class="icon" href="SKILL.md" aria-label="Text version for language models" title="Text version for language models"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2.500H6.500a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"/><path d="M14 2.500V8h5.500M8.500 13h7M8.500 17h5"/></svg></a><a class="icon" href="../interactive-maps.zip" download aria-label="Zip archive" title="Zip archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10.500l5 5 5-5M4 20.500h16"/></svg></a>
+          </div>
+        </div>
+    </div>
+
+    <div class="doc">
+    <div class="card lit demo" id="card">
+      <div class="view" id="view"><button type="button" id="shield"><span><b>Interactive mode</b></span></button></div>
+      <div class="foot">
+        <div><h2 class="name" id="name"></h2><p id="about"></p></div>
+        <div class="chips" role="group" aria-label="Examples">
+          <button type="button" class="chip lit" data-go="v=skill/overview&amp;f=make&amp;s=1" data-about="Request to HTML output" aria-pressed="true">Skill workflow</button>
+          <button type="button" class="chip lit" data-go="v=web-page/overview&amp;f=load&amp;s=1" data-about="DNS, CDN, origin, database" aria-pressed="false">Page request</button>
+          <button type="button" class="chip lit" data-go="v=web-shop/overview&amp;f=checkout&amp;s=1" data-about="Checkout to shipment" aria-pressed="false">Order fulfilment</button>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div class="doc" id="files">
+      <div class="card lit">
+        <div class="bar">
+          <nav class="tabs" aria-label="Files"><a href="#skill">SKILL.md</a><a href="#map-format">map-format.md</a><a href="#code-generation">code-generation.md</a><a href="#web-shop-yaml">web-shop.yaml</a></nav>
+          <button type="button" class="icon" id="copy-file" aria-label="Copy file" title="Copy file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="13" height="13" x="8" y="8" rx="2.5"/><path d="M4.500 16A2 2 0 0 1 3 14V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 1.500"/></svg><span class="sr" role="status">Copy file</span></button>
+          <a class="icon" id="raw" href="SKILL.md" aria-label="Plain text" title="Plain text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2.500H6.500a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"/><path d="M14 2.500V8h5.500M8.500 13h7M8.500 17h5"/></svg></a>
+          <a class="icon" id="source" href="https://github.com/friett/agent-skills/blob/main/skills/interactive-maps/SKILL.md" aria-label="File on GitHub" title="File on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+        </div>
+        <div class="file" id="skill" data-raw="SKILL.md" data-source="https://github.com/friett/agent-skills/blob/main/skills/interactive-maps/SKILL.md"><nav class="toc" aria-label="Sections of SKILL.md"><a href="#skill-workflow">Workflow</a><a href="#skill-text-rules">Text rules</a><a href="#skill-design-rules">Design rules</a><a href="#skill-further-topics">Further topics</a></nav><article class="md"><p>Input: YAML or JSON map files. Output: one self-contained HTML file.
+<code>&lt;skill&gt;</code>: directory of this file.</p>
+<h2 id="skill-workflow">Workflow</h2>
+<ol>
+<li><strong>Source analysis:</strong> code, configuration, docs. Verified facts only. Open points as questions to the user.</li>
+<li><strong>View selection:</strong> one overview, one detail view per dense area, a link from each overview box to its detail view.</li>
+<li><strong>Map definition:</strong> one file per map. Format: <a href="#map-format">references/map-format.md</a>. Template: <a href="#web-shop-yaml">examples/web-shop.yaml</a>.</li>
+<li><strong>Setup, once:</strong> <code>npm install --prefix &lt;skill&gt;/scripts</code></li>
+<li><strong>Validation:</strong> <code>node &lt;skill&gt;/scripts/build-map.mjs map.yaml --check</code>. Full problem list per run. Repeat until <code>OK</code>.</li>
+<li><strong>Build:</strong> <code>node &lt;skill&gt;/scripts/build-map.mjs map.yaml --out maps.html</code>. Multiple map files: one page. Optional: <code>--config maps.config.yaml</code>.</li>
+<li><strong>Browser test:</strong> <code>uv run --with playwright python &lt;skill&gt;/scripts/check-map.py maps.html --out shots</code>. Installed Chrome: <code>--channel chrome</code>. Visual review of all screenshots.</li>
+<li><strong>Delivery:</strong> <code>maps.html</code> plus map files.</li>
+</ol>
+<h2 id="skill-text-rules">Text rules</h2>
+<p>Scope: every <code>name</code>, <code>title</code>, <code>sub</code>, <code>about</code>, <code>note</code> and line label. Enforcement: validator.</p>
+<ul>
+<li>Noun phrases in standard technical terms, no sentences, no final punctuation</li>
+<li>No marketing language, no second person</li>
+<li>Existing names from the code and the team</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Correct</th>
+<th>Incorrect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Payment confirmation</td>
+<td>The provider confirms the payment</td>
+</tr>
+<tr>
+<td>Stock check</td>
+<td>Checks if the item is in stock</td>
+</tr>
+<tr>
+<td>Public HTTP API</td>
+<td>The only service the browser talks to</td>
+</tr>
+</tbody></table></div>
+<h2 id="skill-design-rules">Design rules</h2>
+<ul>
+<li>Overview: 15 boxes maximum. Larger sets: detail views, or <code>grid</code> for groups without lines.</li>
+<li>Line label: transferred object or protocol, one or two words, such as <code>orders</code> or <code>HTTPS</code>. Not <code>uses</code>.</li>
+<li>Flows: one to three per main view. One transfer or action per step.</li>
+<li><code>Kind</code> field on every record, for filters.</li>
+<li>Monochrome by default. One <code>accent</code>, and <code>tones</code> only for a distinction with meaning, such as external systems.</li>
+<li>No secrets, tokens or personal data.</li>
+</ul>
+<h2 id="skill-further-topics">Further topics</h2>
+<ul>
+<li>Generated records, consistency test, viewer embedding: <a href="#code-generation">references/code-generation.md</a></li>
+<li>Title, accent colour, code links, filters, tones: config section of <a href="#map-format">references/map-format.md</a></li>
+</ul>
+</article></div>
+        <div class="file" id="map-format" data-raw="references/map-format.md" data-source="https://github.com/friett/agent-skills/blob/main/skills/interactive-maps/references/map-format.md"><nav class="toc" aria-label="Sections of map-format.md"><a href="#map-format-map">Map</a><a href="#map-format-record">Record</a><a href="#map-format-view">View</a><a href="#map-format-flow">Flow</a><a href="#map-format-text-limits">Text limits</a><a href="#map-format-config">Config</a><a href="#map-format-url-state">URL state</a><a href="#map-format-keyboard-shortcuts">Keyboard shortcuts</a></nav><article class="md"><p>One map per file, YAML or JSON. Unknown keys: validation error.</p>
+<h2 id="map-format-map">Map</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>title</code></td>
+<td>yes</td>
+<td>Map title</td>
+</tr>
+<tr>
+<td><code>records</code></td>
+<td>yes</td>
+<td>Records by id</td>
+</tr>
+<tr>
+<td><code>views</code></td>
+<td>yes</td>
+<td>Views, first one as default</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>no</td>
+<td>Map id, default: file name without extension</td>
+</tr>
+<tr>
+<td><code>icon</code></td>
+<td>no</td>
+<td><a href="https://lucide.dev/icons">Lucide</a> icon name, default: <code>map</code></td>
+</tr>
+<tr>
+<td><code>about</code></td>
+<td>no</td>
+<td>Map scope</td>
+</tr>
+</tbody></table></div>
+<h2 id="map-format-record">Record</h2>
+<p>Single definition, reuse across views.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>name</code></td>
+<td>yes</td>
+<td>Box title</td>
+</tr>
+<tr>
+<td><code>sub</code></td>
+<td>no</td>
+<td>Box subtitle</td>
+</tr>
+<tr>
+<td><code>icon</code></td>
+<td>no</td>
+<td>Lucide icon name</td>
+</tr>
+<tr>
+<td><code>about</code></td>
+<td>no</td>
+<td>Description in the detail panel</td>
+</tr>
+<tr>
+<td><code>badge</code></td>
+<td>no</td>
+<td>Box tag, such as <code>retired</code></td>
+</tr>
+<tr>
+<td><code>fields</code></td>
+<td>no</td>
+<td>Key-value pairs for detail panel and filters</td>
+</tr>
+<tr>
+<td><code>rows</code></td>
+<td>no</td>
+<td>Table: <code>{title, items: [{name, type, note}]}</code></td>
+</tr>
+</tbody></table></div>
+<p>Reserved fields:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Kind</code></td>
+<td>Record type, for filters and optional icon colour</td>
+</tr>
+<tr>
+<td><code>Code</code>, <code>Docs</code></td>
+<td>Comma-separated paths, links with <code>code_url</code> in the config</td>
+</tr>
+</tbody></table></div>
+<p>Quotes required for values with a comma inside <code>{...}</code>.</p>
+<h2 id="map-format-view">View</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td>yes</td>
+<td>View id, unique per map</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>yes</td>
+<td>View title</td>
+</tr>
+<tr>
+<td><code>nodes</code></td>
+<td>yes</td>
+<td>Record ids and groups</td>
+</tr>
+<tr>
+<td><code>about</code></td>
+<td>no</td>
+<td>View scope</td>
+</tr>
+<tr>
+<td><code>lines</code></td>
+<td>no</td>
+<td><code>'from -&gt; to'</code> or <code>'from -&gt; to: label'</code></td>
+</tr>
+<tr>
+<td><code>links</code></td>
+<td>no</td>
+<td>Detail views: <code>box: view</code> or <code>box: map/view</code></td>
+</tr>
+<tr>
+<td><code>flows</code></td>
+<td>no</td>
+<td>Flows</td>
+</tr>
+<tr>
+<td><code>grid</code></td>
+<td>no</td>
+<td>Aspect ratio of a row layout, such as <code>1.6</code>, for views without lines</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Id characters: letters, digits, <code>_</code>, <code>.</code>, <code>:</code>, <code>-</code></li>
+<li>One occurrence per box and view</li>
+<li>One line per direction between two boxes</li>
+<li>Quotes required for lines with a label</li>
+</ul>
+<p>Group: a record id with nested nodes, optional <code>grid</code>.</p>
+<pre><code class="language-yaml">nodes:
+- shopper
+- id: backend
+  nodes: [api, worker]
+- id: tables
+  grid: 1.6
+  nodes: [orders, customers, products]
+</code></pre>
+<h2 id="map-format-flow">Flow</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td>yes</td>
+<td>Flow id, unique per view</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>yes</td>
+<td>Flow title</td>
+</tr>
+<tr>
+<td><code>steps</code></td>
+<td>yes</td>
+<td>Ordered steps</td>
+</tr>
+<tr>
+<td><code>about</code></td>
+<td>no</td>
+<td>Flow scope</td>
+</tr>
+</tbody></table></div>
+<p>Step: <code>title</code>, optional <code>about</code>, and exactly one of:</p>
+<ul>
+<li><code>go: a -&gt; b</code>: transfer along an existing line, either direction</li>
+<li><code>at: box</code>: action in one box</li>
+</ul>
+<pre><code class="language-yaml">flows:
+- id: checkout
+  title: Paid order
+  steps:
+  - {go: shopper -&gt; api, title: Order submission}
+  - {at: api, title: Stock check}
+</code></pre>
+<h2 id="map-format-text-limits">Text limits</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Text</th>
+<th>Maximum words</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>name</code>, <code>sub</code></td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>about</code></td>
+<td>20</td>
+</tr>
+<tr>
+<td><code>note</code></td>
+<td>10</td>
+</tr>
+<tr>
+<td>Line label</td>
+<td>3</td>
+</tr>
+</tbody></table></div>
+<p>Sentences and final punctuation: validation error.</p>
+<h2 id="map-format-config">Config</h2>
+<p>Optional YAML file, argument <code>--config</code>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>title</code></td>
+<td>Page title</td>
+</tr>
+<tr>
+<td><code>accent</code></td>
+<td>Accent colour for flows and active items, default: black or white by theme</td>
+</tr>
+<tr>
+<td><code>code_url</code></td>
+<td>URL template for <code>Code</code> and <code>Docs</code>, placeholder <code>{path}</code></td>
+</tr>
+<tr>
+<td><code>filters</code></td>
+<td>Filter fields, default: fields with 2 to 8 distinct short values</td>
+</tr>
+<tr>
+<td><code>tones</code></td>
+<td>Icon colour per <code>Kind</code>: <code>external</code> (blue), <code>infra</code> (teal), <code>data</code> (green), <code>app</code> (accent). Default: monochrome</td>
+</tr>
+</tbody></table></div>
+<p>Example: <a href="https://github.com/friett/agent-skills/blob/main/skills/interactive-maps/examples/maps.config.yaml">maps.config.yaml</a></p>
+<h2 id="map-format-url-state">URL state</h2>
+<p><code>maps.html#v=&lt;map&gt;/&lt;view&gt;&amp;f=&lt;flow&gt;&amp;s=&lt;step&gt;</code></p>
+<h2 id="map-format-keyboard-shortcuts">Keyboard shortcuts</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>⌘K, Ctrl+K</td>
+<td>Search in views, flows and boxes</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Flow playback</td>
+</tr>
+<tr>
+<td>Left, Right</td>
+<td>Previous step, next step</td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>Flow stop, panel close</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Full view</td>
+</tr>
+<tr>
+<td>+, -</td>
+<td>Zoom</td>
+</tr>
+</tbody></table></div>
+</article></div>
+        <div class="file" id="code-generation" data-raw="references/code-generation.md" data-source="https://github.com/friett/agent-skills/blob/main/skills/interactive-maps/references/code-generation.md"><nav class="toc" aria-label="Sections of code-generation.md"><a href="#code-generation-pattern">Pattern</a><a href="#code-generation-consistency-test">Consistency test</a><a href="#code-generation-viewer-embedding">Viewer embedding</a></nav><article class="md"><p>Purpose: maps in sync with the code. Generated records, handwritten views and flows.</p>
+<h2 id="code-generation-pattern">Pattern</h2>
+<ol>
+<li>Generator in the language of the project. Sources: manifests, routers, data models, workflow files.</li>
+<li>Id prefix per source, such as <code>api.</code>, <code>t.</code> or <code>wf.</code></li>
+<li>Handwritten YAML as an overlay on the generated records</li>
+<li>JSON output in the map format, input for <code>build-map.mjs</code></li>
+<li>One command for generation and build, such as <code>make maps</code></li>
+</ol>
+<h2 id="code-generation-consistency-test">Consistency test</h2>
+<p>Failure conditions:</p>
+<ul>
+<li>Code element without record</li>
+<li>Record without code element</li>
+<li>Invalid <code>Code</code> or <code>Docs</code> path</li>
+<li>Outdated <code>maps.html</code></li>
+</ul>
+<p>CI without a browser: <code>build-map.mjs --check</code></p>
+<h2 id="code-generation-viewer-embedding">Viewer embedding</h2>
+<p><code>buildPage(template, data, start)</code> in <code>scripts/core/page.mjs</code>, with a sandboxed frame:</p>
+<pre><code class="language-js">{ embedded: true, hash: &#39;v=map/view&amp;f=flow&amp;s=1&#39;, theme: &#39;light&#39; }
+</code></pre>
+<p>Validated maps for a custom layout step: <code>--json maps.json</code>. Environment of <code>layout.mjs</code> and <code>page.mjs</code>: Node or browser.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Direction</th>
+<th><code>source</code></th>
+<th><code>type</code></th>
+<th>Data</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Frame to host</td>
+<td><code>maps-viewer</code></td>
+<td><code>map-route</code></td>
+<td><code>hash</code>, <code>push</code> for a new history entry</td>
+</tr>
+<tr>
+<td>Frame to host</td>
+<td><code>maps-viewer</code></td>
+<td><code>map-download</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>Host to frame</td>
+<td><code>maps-host</code></td>
+<td><code>map-theme</code></td>
+<td><code>theme</code>: <code>light</code> or <code>dark</code></td>
+</tr>
+<tr>
+<td>Host to frame</td>
+<td><code>maps-host</code></td>
+<td><code>map-go</code></td>
+<td><code>hash</code></td>
+</tr>
+</tbody></table></div>
+<p>Sender verification in the host required.</p>
+</article></div>
+        <div class="file plain" id="web-shop-yaml" data-raw="examples/web-shop.yaml" data-source="https://github.com/friett/agent-skills/blob/main/skills/interactive-maps/examples/web-shop.yaml"><div class="md"><pre tabindex="0"><code># Fictional web shop, template for all format features
+title: Order fulfilment
+icon: shopping-cart
+about: Checkout to shipment
+
+records:
+  shopper:
+    name: Shopper
+    icon: user
+    sub: Web client
+    fields: {Kind: Person}
+  payments:
+    name: Payment provider
+    icon: credit-card
+    sub: Payment processing
+    fields: {Kind: External}
+  backend:
+    name: Backend
+    icon: server
+    sub: Single cluster
+    fields: {Kind: Host}
+  api:
+    name: Shop API
+    icon: code
+    sub: Orders and stock
+    about: Public HTTP API
+    fields: {Kind: Service, Owner: Shop team, Code: services/api}
+    rows:
+      title: Endpoints
+      items:
+      - {name: /orders, type: POST, note: Order creation}
+      - {name: /products, type: GET, note: Product list with stock}
+  queue:
+    name: Order queue
+    icon: list-ordered
+    sub: Paid orders
+    fields: {Kind: Queue, Owner: Platform team}
+  worker:
+    name: Fulfilment worker
+    icon: package
+    sub: Shipment processing
+    fields: {Kind: Service, Owner: Warehouse team, Code: services/worker}
+  db:
+    name: Shop database
+    icon: database
+    sub: Orders, customers, products
+    about: Relational database
+    fields: {Kind: Database, Owner: Platform team}
+  t.orders:
+    name: orders
+    icon: table
+    sub: One row per order
+    fields: {Kind: Table}
+    rows:
+      title: Columns
+      items:
+      - {name: id, type: uuid, note: Primary key}
+      - {name: customer_id, type: uuid, note: Foreign key to customers}
+      - {name: status, type: text, note: 'new, paid or shipped'}
+  t.customers:
+    name: customers
+    icon: table
+    sub: One row per customer
+    fields: {Kind: Table}
+  t.products:
+    name: products
+    icon: table
+    sub: One row per product
+    fields: {Kind: Table}
+  t.order_lines:
+    name: order_lines
+    icon: table
+    sub: One row per product per order
+    fields: {Kind: Table}
+
+views:
+- id: overview
+  title: Overview
+  about: Services, queue and database
+  nodes:
+  - shopper
+  - id: backend
+    nodes: [api, queue, worker]
+  - db
+  - payments
+  lines:
+  - 'shopper -&gt; api: HTTPS'
+  - 'api -&gt; payments: payment'
+  - api -&gt; queue
+  - queue -&gt; worker
+  - 'api -&gt; db: orders'
+  - 'worker -&gt; db: status'
+  links:
+    db: tables
+  flows:
+  - id: checkout
+    title: Paid order
+    about: Checkout to shipment
+    steps:
+    - go: shopper -&gt; api
+      title: Order submission
+    - at: api
+      title: Stock check
+    - go: api -&gt; payments
+      title: Payment request
+    - go: payments -&gt; api
+      title: Payment confirmation
+      about: Response, opposite to the line direction
+    - go: api -&gt; queue
+      title: Queue message
+    - go: queue -&gt; worker
+      title: Message consumption
+    - go: worker -&gt; db
+      title: Shipped status update
+
+- id: tables
+  title: Tables
+  about: Tables and foreign keys
+  nodes: [t.order_lines, t.orders, t.customers, t.products]
+  lines:
+  - 't.order_lines -&gt; t.orders: order_id'
+  - 't.order_lines -&gt; t.products: product_id'
+  - 't.orders -&gt; t.customers: customer_id'</code></pre></div></div>
+      </div>
+    </div>
+
+    <section>
+      <h2>Example prompts</h2>
+      <ul class="asks">
+        <li><button type="button"><span class="q">Interactive map of this repository</span><span class="c">Copy</span></button></li>
+        <li><button type="button"><span class="q">Payment flow, checkout to database</span><span class="c">Copy</span></button></li>
+        <li><button type="button"><span class="q">Database schema with joins</span><span class="c">Copy</span></button></li>
+        <li><button type="button"><span class="q">Deployment pipeline, pull request to production</span><span class="c">Copy</span></button></li>
+      </ul>
+    </section>
+
+    <section id="install" class="get">
+      <div class="side"><h2>Installation</h2></div>
+      <div class="card code lit box">
+        <div class="chips" role="group" aria-label="Agent">
+          <button type="button" class="chip" data-type="Shell" data-cmd="npx skills@latest add friett/agent-skills --skill interactive-maps" aria-pressed="true">All agents</button>
+          <button type="button" class="chip" data-type="Claude Code prompt, all skills" data-cmd="/plugin marketplace add friett/agent-skills&#10;/plugin install fried@friett" aria-pressed="false">Claude Code</button>
+          <button type="button" class="chip" data-type="Shell, all skills" data-cmd="codex plugin marketplace add friett/agent-skills" aria-pressed="false">Codex</button>
+          <button type="button" class="chip" data-type="Command palette: Chat: Install Plugin from Source" data-cmd="https://github.com/friett/agent-skills" aria-pressed="false">VS Code</button>
+        </div>
+        <p class="type" id="type">Shell</p>
+        <pre id="cmd">npx skills@latest add friett/agent-skills --skill interactive-maps</pre>
+        <div class="row"><button type="button" class="btn full" data-copy="#cmd"><span>Copy</span></button><a class="btn lit" href="../interactive-maps.zip" download>Zip archive</a></div>
+      </div>
+    </section>
+  </main>
+  <a class="next" href="../taste/"><span>Next skill</span><span>taste</span></a>
+
+  <footer><a href="https://fried.scholvinck.me">Fried Schölvinck</a><a href="https://github.com/friett/agent-skills/blob/main/LICENSE">MIT license</a></footer>
+</div>
+</body>
+</html>

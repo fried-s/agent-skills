@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "marked": "^18.4.2", "simple-icons": "^16.41.0" }
+}

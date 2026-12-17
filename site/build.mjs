@@ -1,10 +1,12 @@
-// Builds docs/ (GitHub Pages) from template.html, the maps and the skill's own tools.
-//   npm install --prefix skills/interactive-maps/scripts && node site/build.mjs
-import { copyFileSync, readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
+// Builds docs/ (GitHub Pages): overview, one page per skill, llms.txt, maps.
+//   npm install --prefix skills/interactive-maps/scripts && npm install --prefix site && node site/build.mjs
+import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { basename, resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { Marked } from 'marked';
+import { siClaude, siGithub } from 'simple-icons';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..');
@@ -33,20 +35,227 @@ const openSidebar = 'if (innerWidth > 1100) document.body.classList.add("side-op
 const page = (options) => buildPage(options ? viewer.replace(openSidebar, '') : viewer, { bundle, layouts, icons: marks }, options);
 const [embed, full] = [await page(start), await page(null)];
 
-const font = (name) => readFileSync(resolve(HERE, 'fonts', name)).toString('base64');
-const fill = { SERIF: font('instrument-serif.woff2'), SANS: font('inter.woff2') };
-let html = read('site/template.html');
-for (const [key, value] of Object.entries(fill)) {
-  if (!html.includes(`{{${key}}}`)) throw new Error(`template.html has no {{${key}}}`);
-  html = html.replace(`{{${key}}}`, () => value);
+const SITE = 'https://friett.github.io/agent-skills/';
+const REPO = 'https://github.com/friett/agent-skills';
+const skills = parse(read('site/skills.yaml')).map((skill) => ({ files: ['SKILL.md'], ...skill }));
+const listed = skills.map((skill) => skill.name).sort().join();
+const present = readdirSync(resolve(ROOT, 'skills')).sort().join();
+if (listed !== present) throw new Error(`site/skills.yaml lists ${listed}, skills/ has ${present}`);
+
+const esc = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const brand = (icon) => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${icon.path}"/></svg>`;
+const line = (body) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+const ICON = {
+  github: brand(siGithub), claude: brand(siClaude),
+  copy: line('<rect width="13" height="13" x="8" y="8" rx="2.5"/><path d="M4.500 16A2 2 0 0 1 3 14V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 1.500"/>'),
+  text: line('<path d="M14 2.500H6.500a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"/><path d="M14 2.500V8h5.500M8.500 13h7M8.500 17h5"/>'),
+  zip: line('<path d="M12 3v12M7 10.500l5 5 5-5M4 20.500h16"/>'),
+};
+
+const slug = (text) => text.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const tab = (file) => slug(basename(file).replace(/\.md$/, ''));
+const body = (text) => text.replace(/^---\n[\s\S]*?\n---\n/, '').replace(/^\s*# .*\n/, '').trim();
+
+function markdown(text, skill, file) {
+  const toc = [];
+  const marked = new Marked({
+    renderer: {
+      heading({ tokens, depth }) {
+        const html = this.parser.parseInline(tokens);
+        const id = `${tab(file)}-${slug(html)}`;
+        if (depth === 2) toc.push([id, html]);
+        return `<h${depth} id="${id}">${html}</h${depth}>\n`;
+      },
+      link({ href, tokens }) {
+        const label = this.parser.parseInline(tokens);
+        if (/^[a-z]+:|^#/.test(href)) return `<a href="${esc(href)}">${label}</a>`;
+        const path = new URL(href, `file:///${file}`).pathname.slice(1);
+        return `<a href="${skill.files.includes(path) ? `#${tab(path)}` : `${REPO}/blob/main/skills/${skill.name}/${path}`}">${label}</a>`;
+      },
+      codespan({ text: code }) {
+        const other = skills.some(({ name }) => name === code && name !== skill.name);
+        return other ? `<a href="../${code}/"><code>${code}</code></a>` : `<code>${esc(code)}</code>`;
+      },
+      html({ text: raw }) { return esc(raw); },
+    },
+  });
+  const html = marked.parse(text).replace(/<table>/g, '<div class="scroll"><table>').replace(/<\/table>/g, '</table></div>');
+  return { html, toc };
 }
+
+const agent = (heading, prompt, text, extra = '') => `<div class="card agent lit">
+          <h2>${heading}</h2>
+          <blockquote id="prompt">${esc(prompt)}</blockquote>
+          <div class="row">
+            <button type="button" class="btn full" data-copy="#prompt">${ICON.copy}<span>Copy</span></button>
+            <a class="btn lit" href="https://claude.ai/new?q=${encodeURIComponent(prompt)}" target="_blank" rel="noopener" aria-label="Open in Claude">${ICON.claude}<span><span class="wide">Open in </span>Claude</span></a>
+            <a class="icon" href="${text}" aria-label="Text version for language models" title="Text version for language models">${ICON.text}</a>${extra}
+          </div>
+        </div>`;
+
+const install = (skill) => {
+  const only = skill ? ` --skill ${skill}` : '';
+  const chip = (label, type, command, on) => `<button type="button" class="chip" data-type="${type}" data-cmd="${command}" aria-pressed="${on}">${label}</button>`;
+  const first = `npx skills@latest add friett/agent-skills${only}`;
+  return `<div class="card code lit box">
+        <div class="chips" role="group" aria-label="Agent">
+          ${chip('All agents', 'Shell', first, true)}
+          ${chip('Claude Code', 'Claude Code prompt, all skills', '/plugin marketplace add friett/agent-skills&#10;/plugin install fried@friett', false)}
+          ${chip('Codex', 'Shell, all skills', 'codex plugin marketplace add friett/agent-skills', false)}
+          ${chip('VS Code', 'Command palette: Chat: Install Plugin from Source', REPO, false)}
+        </div>
+        <p class="type" id="type">Shell</p>
+        <pre id="cmd">${first}</pre>
+        <div class="row"><button type="button" class="btn full" data-copy="#cmd"><span>Copy</span></button>${skill ? `<a class="btn lit" href="../${skill}.zip" download>Zip archive</a>` : ''}</div>
+      </div>`;
+};
+
+const layout = read('site/layout.html');
+const render = (values) => layout.replace(/\{\{(\w+)\}\}/g, (_, key) => {
+  const value = { site: SITE, repo: REPO, github: ICON.github, ...values }[key];
+  if (value === undefined) throw new Error(`layout.html: no value for ${key}`);
+  return value;
+});
+
 const out = resolve(ROOT, 'docs');
-mkdirSync(out, { recursive: true });
-writeFileSync(resolve(out, 'index.html'), html);
-writeFileSync(resolve(out, 'maps.html'), full);
-writeFileSync(resolve(out, 'embed.html'), embed);
-writeFileSync(resolve(out, '.nojekyll'), '');
-copyFileSync(resolve(HERE, 'icon.svg'), resolve(out, 'icon.svg'));
-rmSync(resolve(out, 'interactive-maps.zip'), { force: true });
-execFileSync('zip', ['-qrX', resolve(out, 'interactive-maps.zip'), 'interactive-maps', '-x', '*/node_modules/*', '*/package-lock.json'], { cwd: resolve(ROOT, 'skills') });
-console.log(`docs/index.html ${Math.round(html.length / 1024)} KB, docs/maps.html ${Math.round(full.length / 1024)} KB`);
+const write = (path, content) => { mkdirSync(dirname(resolve(out, path)), { recursive: true }); writeFileSync(resolve(out, path), content); };
+const preview = readFileSync(resolve(out, 'preview.png'));
+rmSync(out, { recursive: true, force: true });
+write('preview.png', preview);
+write('.nojekyll', '');
+write('maps.html', full);
+write('embed.html', embed);
+for (const file of ['icon.svg', 'style.css', 'site.js', 'fonts/instrument-serif.woff2', 'fonts/inter.woff2']) write(file, readFileSync(resolve(HERE, file)));
+
+const about = 'Agent skills for system maps, wording and design. For Claude Code, Codex, Cursor, VS Code and compatible agents.';
+const row = (skill) => `      <li>
+        <a class="item" href="${skill.name}/">
+          <div><h2>${skill.name}</h2><p>${esc(skill.about)}</p><p class="for">${skill.use.join(', ')}</p></div>
+          <div class="art">${read(`site/art/${skill.name}.svg`).trim()}</div>
+        </a>
+        <a class="icon" href="${REPO}/tree/main/skills/${skill.name}" aria-label="${skill.name} on GitHub" title="${skill.name} on GitHub">${ICON.github}</a>
+      </li>`;
+write('index.html', render({
+  title: 'Agent skills', description: about, url: SITE, base: '', markdown: 'llms-full.txt', class: 'home',
+  main: `
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Agent skills</h1>
+        <p class="role">System maps, wording and design</p>
+      </div>
+      <div>
+        ${agent('Prompt for your agent', `Read ${SITE}llms.txt and list the skills, one line each. Then ask which task I have, and follow or install the skills that fit.`, 'llms.txt')}
+      </div>
+    </div>
+
+    <ul class="index">
+${skills.map(row).join('\n')}
+    </ul>
+
+    <section id="install" class="get">
+      <div class="side">
+        <h2>Installation</h2>
+        <dl>
+          <div><dt>Content</dt><dd>All ${skills.length} skills</dd></div>
+          <div><dt>Single skill</dt><dd><code>--skill taste-web</code></dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+        </dl>
+      </div>
+      ${install()}
+    </section>
+  </main>
+`,
+}));
+
+const full_text = [];
+for (const [index, skill] of skills.entries()) {
+  const { name, files } = skill;
+  const source = (file) => read(`skills/${name}/${file}`);
+  if (!source('SKILL.md').startsWith(`---\nname: ${name}\n`)) throw new Error(`${name}/SKILL.md: other name in the frontmatter`);
+  const panels = files.map((file) => {
+    const raw = source(file);
+    const common = `class="file${file.endsWith('.md') ? '' : ' plain'}" id="${tab(file)}" data-raw="${file}" data-source="${REPO}/blob/main/skills/${name}/${file}"`;
+    if (!file.endsWith('.md')) return `<div ${common}><div class="md"><pre tabindex="0"><code>${esc(raw.trim())}</code></pre></div></div>`;
+    const { html, toc } = markdown(body(raw), skill, file);
+    return `<div ${common}><nav class="toc" aria-label="Sections of ${basename(file)}">${toc.map(([id, text]) => `<a href="#${id}">${text}</a>`).join('')}</nav><article class="md">${html}</article></div>`;
+  });
+  const after = skills[(index + 1) % skills.length];
+  const zip = `<a class="icon" href="../${name}.zip" download aria-label="Zip archive" title="Zip archive">${ICON.zip}</a>`;
+  write(`${name}/index.html`, render({
+    title: name, description: esc(`Agent skill. ${skill.about}.`), url: `${SITE}${name}/`, base: '../', markdown: 'SKILL.md', class: 'page',
+    main: `
+  <a class="back" href="../">Agent skills</a>
+  <main>
+    <div class="hero">
+      <div>
+        <h1 class="id">${name}</h1>
+        <p class="lead">${esc(skill.about)}</p>
+      </div>
+    </div>
+
+    <div class="facts">
+      <dl>
+        <div><dt>Use</dt><dd>${skill.use.join(', ')}</dd></div>
+        <div><dt>Not for</dt><dd>${skill.not}</dd></div>
+        ${skill.needs ? `<div><dt>Required</dt><dd>${skill.needs}</dd></div>\n        ` : ''}<div><dt>Files</dt><dd><a href="${REPO}/tree/main/skills/${name}">skills/${name}</a></dd></div>
+      </dl>
+      ${agent('Prompt for your agent', `Read ${SITE}${name}/SKILL.md and follow this skill. Then ask which task I have.`, 'SKILL.md', zip)}
+    </div>
+${name === 'interactive-maps' ? `\n    <div class="doc">\n${read('site/showcase.html')}    </div>\n` : ''}
+    <div class="doc" id="files">
+      <div class="card lit">
+        <div class="bar">
+          <nav class="tabs" aria-label="Files">${files.map((file) => `<a href="#${tab(file)}">${basename(file)}</a>`).join('')}</nav>
+          <button type="button" class="icon" id="copy-file" aria-label="Copy file" title="Copy file">${ICON.copy}<span class="sr" role="status">Copy file</span></button>
+          <a class="icon" id="raw" href="SKILL.md" aria-label="Plain text" title="Plain text">${ICON.text}</a>
+          <a class="icon" id="source" href="${REPO}/blob/main/skills/${name}/SKILL.md" aria-label="File on GitHub" title="File on GitHub">${ICON.github}</a>
+        </div>
+        ${panels.join('\n        ')}
+      </div>
+    </div>
+${name === 'interactive-maps' ? `\n${read('site/prompts.html')}` : ''}
+    <section id="install" class="get">
+      <div class="side"><h2>Installation</h2></div>
+      ${install(name)}
+    </section>
+  </main>
+  <a class="next" href="../${after.name}/"><span>Next skill</span><span>${after.name}</span></a>
+`,
+  }));
+  for (const file of files) write(`${name}/${file}`, source(file));
+  execFileSync('zip', ['-qrX', resolve(out, `${name}.zip`), name, '-x', '*/node_modules/*', '*/package-lock.json'], { cwd: resolve(ROOT, 'skills') });
+  for (const file of files) full_text.push(`<file path="skills/${name}/${file}" url="${SITE}${name}/${file}">\n${source(file).trim()}\n</file>`);
+}
+
+// llmstxt.org: H1, summary, details, then lists of links
+const intro = `# Agent skills
+
+> ${about}
+
+A skill is a folder with a \`SKILL.md\` file: instructions for one type of task. Two ways of use:
+
+- Direct: read the \`SKILL.md\` below that fits the task and follow it
+- Installed: \`npx skills@latest add friett/agent-skills\`, or one skill with \`--skill <name>\`. Claude Code plugin: \`/plugin marketplace add friett/agent-skills\`, then \`/plugin install fried@friett\`
+
+\`interactive-maps\` also needs its scripts: installation, or the [zip archive](${SITE}interactive-maps.zip). The \`taste\` skills are text only.
+`;
+const link = (skill) => `- [${skill.name}](${SITE}${skill.name}/SKILL.md): ${skill.about}. Use: ${skill.use.join(', ')}. Not for: ${skill.not}.`;
+const extra = skills.flatMap((skill) => skill.files.slice(1).map((file) => `- [${skill.name}: ${basename(file)}](${SITE}${skill.name}/${file})`));
+write('llms.txt', `${intro}
+## Skills
+
+${skills.map(link).join('\n')}
+
+## References
+
+${extra.join('\n')}
+
+## Optional
+
+- [All files in one document](${SITE}llms-full.txt)
+- [Source code](${REPO}): repository, MIT license
+- [Website](${SITE}): overview for people
+`);
+write('llms-full.txt', `${intro}\n${full_text.join('\n\n')}\n`);
+console.log(`docs/: overview, ${skills.length} skill pages, llms.txt, llms-full.txt, maps.html ${Math.round(full.length / 1024)} KB`);

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="{{site}}preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{{url}}">
+<link rel="alternate" type="text/markdown" href="{{markdown}}">
+<link rel="describedby" type="text/plain" href="{{base}}llms.txt">
+<link rel="icon" href="{{base}}icon.svg" type="image/svg+xml">
+<link rel="preload" href="{{base}}fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{base}}style.css">
+<script>try { const t = localStorage.getItem("skills-theme"); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+<script type="module" src="{{base}}site.js"></script>
+</head>
+<body class="{{class}}" data-base="{{base}}">
+<div id="bar" aria-hidden="true"></div>
+<div class="in">
+  <header class="top">
+    <a class="me" href="https://fried.scholvinck.me"><img src="{{base}}icon.svg" alt="" width="22" height="22">fried</a>
+    <a class="gh" href="{{base}}llms.txt">llms.txt</a>
+    <a class="icon" href="{{repo}}" aria-label="GitHub repository" title="GitHub repository">{{github}}</a>
+    <button type="button" class="icon" id="theme" aria-label="Switch between light and dark" title="Light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
+  </header>
+{{main}}
+  <footer><a href="https://fried.scholvinck.me">Fried Schölvinck</a><a href="{{repo}}/blob/main/LICENSE">MIT license</a></footer>
+</div>
+</body>
+</html>

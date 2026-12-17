@@ -18,14 +18,16 @@
   </a>
 </p>
 
-| Skill | Description |
-|---|---|
-| [interactive-maps](skills/interactive-maps/SKILL.md) | System maps as a single HTML file, built from YAML or JSON ([documentation](https://friett.github.io/agent-skills/)) |
-| [taste](skills/taste/SKILL.md) | Minimal style for design and wording, shared principles |
-| [taste-text](skills/taste-text/SKILL.md) | Wording for documentation, blogs, emails, slides and UI text |
-| [taste-design](skills/taste-design/SKILL.md) | Visual pointers for slides, documents, diagrams and interfaces |
-| [taste-web](skills/taste-web/SKILL.md) | Layout and motion for minimal, scroll-driven websites |
-| [taste-app](skills/taste-app/SKILL.md) | Layout and interaction for functional applications |
+| Skill | Description | Source |
+|---|---|---|
+| [interactive-maps](https://friett.github.io/agent-skills/interactive-maps/) | System maps as a single HTML file, built from YAML or JSON | [SKILL.md](skills/interactive-maps/SKILL.md) |
+| [taste](https://friett.github.io/agent-skills/taste/) | Minimal style for design and wording, shared principles | [SKILL.md](skills/taste/SKILL.md) |
+| [taste-text](https://friett.github.io/agent-skills/taste-text/) | Wording for documentation, blogs, emails, slides and UI text | [SKILL.md](skills/taste-text/SKILL.md) |
+| [taste-design](https://friett.github.io/agent-skills/taste-design/) | Visual pointers for slides, documents, diagrams and interfaces | [SKILL.md](skills/taste-design/SKILL.md) |
+| [taste-web](https://friett.github.io/agent-skills/taste-web/) | Layout and motion for minimal, scroll-driven websites | [SKILL.md](skills/taste-web/SKILL.md) |
+| [taste-app](https://friett.github.io/agent-skills/taste-app/) | Layout and interaction for functional applications | [SKILL.md](skills/taste-app/SKILL.md) |
+
+Text version for language models: [llms.txt](https://friett.github.io/agent-skills/llms.txt)
 
 ## Installation
 
@@ -66,6 +68,7 @@ VS Code: command `Chat: Install Plugin from Source`, source `https://github.com/
 
 ```shell
 npm install --prefix skills/interactive-maps/scripts
+npm install --prefix site
 node --test tests/*.test.mjs
 node site/build.mjs
 ```
@@ -74,3 +77,4 @@ node site/build.mjs
 
 [MIT](LICENSE). Fonts: Instrument Serif and Inter (OFL, `site/fonts/`). Map icons:
 [Lucide](https://lucide.dev) (ISC). Site icon: [Twemoji](https://github.com/jdecked/twemoji) (CC BY 4.0).
+Brand icons: [Simple Icons](https://simpleicons.org) (CC0).
