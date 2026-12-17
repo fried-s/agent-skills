@@ -40,24 +40,27 @@ picks.forEach((b) => b.addEventListener("click", () => pick(b)));
 
 // File tabs: the hash names a file, or a heading inside one
 const files = $$(".file");
-function open() {
+function open(arrival) {
   const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
   const file = target?.closest(".file") ?? files[0];
   files.forEach((f) => { f.hidden = f !== file; });
   $$(".tabs a").forEach((a) => a.toggleAttribute("aria-current", a.hash === `#${file.id}`));
   $("#source").href = file.dataset.source;
   $("#raw").href = file.dataset.raw;
-  if (target && target !== file) target.scrollIntoView();
-  else if (target && $(".doc").getBoundingClientRect().top < 0) $(".doc").scrollIntoView();
+  const start = $("#files");
+  if (target && target !== file) target.scrollIntoView({ behavior: "instant" });
+  else if (target && (arrival || start.getBoundingClientRect().top < 0)) start.scrollIntoView({ behavior: "instant" });
 }
 if (files.length) {
-  addEventListener("hashchange", open);
-  $$(".tabs a").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); history.replaceState(null, "", a.hash); open(); }));
+  addEventListener("hashchange", () => open(true));
+  // After the own scroll of the browser
+  addEventListener("load", () => requestAnimationFrame(() => open(true)));
+  $$(".tabs a").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); history.replaceState(null, "", a.hash); open(false); }));
   $("#copy-file").addEventListener("click", async (e) => {
     const label = e.currentTarget.querySelector("span");
     try { copy(await (await fetch($("#raw").href)).text(), label); } catch { label.textContent = "Not copied"; }
   });
-  open();
+  open(true);
   const seen = new IntersectionObserver((list) => list.forEach((e) => {
     if (!e.isIntersecting) return;
     $$(".toc a").forEach((a) => a.classList.toggle("on", a.hash === `#${e.target.id}`));
