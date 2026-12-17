@@ -2,6 +2,7 @@
 //   npm install --prefix skills/interactive-maps/scripts && npm install --prefix site && node site/build.mjs
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { basename, resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -119,8 +120,10 @@ const install = (skill) => {
 };
 
 const layout = read('site/layout.html');
+// New address per change: no old style with a new page
+const version = createHash('sha256').update(read('site/style.css') + read('site/site.js')).digest('hex').slice(0, 8);
 const render = (values) => layout.replace(/\{\{(\w+)\}\}/g, (_, key) => {
-  const value = { site: SITE, repo: REPO, github: ICON.github, ...values }[key];
+  const value = { site: SITE, repo: REPO, github: ICON.github, version, ...values }[key];
   if (value === undefined) throw new Error(`layout.html: no value for ${key}`);
   return value;
 });
