@@ -1,6 +1,22 @@
-# skills
+<h1 align="center">
+  <a href="https://friett.github.io/agent-skills/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/header-dark.svg">
+      <img src=".github/header-light.svg" alt="Agent skills" width="100%">
+    </picture>
+  </a>
+</h1>
 
-Agent skills for Claude Code, Codex, Cursor, VS Code and compatible agents.
+<p align="center">Agent skills for Claude Code, Codex, Cursor, VS Code and compatible agents.</p>
+
+<p align="center">
+  <a href="https://friett.github.io/agent-skills/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/website-dark.svg">
+      <img src=".github/website-light.svg" alt="Website" height="40">
+    </picture>
+  </a>
+</p>
 
 | Skill | Description |
 |---|---|
@@ -44,6 +60,7 @@ VS Code: command `Chat: Install Plugin from Source`, source `https://github.com/
 | `site/` | Website source |
 | `docs/` | Website build, GitHub Pages root |
 | `tests/` | Validator tests |
+| `.github/` | README images |
 
 ## Development
 
