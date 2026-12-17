@@ -7,7 +7,9 @@
   </a>
 </p>
 
-<p align="center">Agent skills for Claude Code, Codex, Cursor, VS Code and compatible agents.</p>
+<p align="center">Skills for system maps, wording and design</p>
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/agents-dark.svg"><img src=".github/agents-light.svg" alt="Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode" height="26"></picture></p>
 
 <p align="center">
   <a href="https://friett.github.io/agent-skills/">
@@ -37,27 +39,29 @@ All agents:
 npx skills@latest add friett/agent-skills
 ```
 
-Claude Code plugin:
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/plugin-a-dark.svg"><img src=".github/plugin-a-light.svg" alt="Claude Code" height="22"></picture>
 
 ```text
 /plugin marketplace add friett/agent-skills
 /plugin install fried@friett
 ```
 
-Codex marketplace:
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/plugin-b-dark.svg"><img src=".github/plugin-b-light.svg" alt="Codex" height="22"></picture>
 
 ```shell
 codex plugin marketplace add friett/agent-skills
 ```
 
-VS Code: command `Chat: Install Plugin from Source`, source `https://github.com/friett/agent-skills`
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/plugin-c-dark.svg"><img src=".github/plugin-c-light.svg" alt="GitHub Copilot" height="22"></picture>
+
+Command `Chat: Install Plugin from Source`, source `https://github.com/friett/agent-skills`
 
 ## Structure
 
 | Path | Content |
 |---|---|
 | `skills/` | Skills |
-| `.claude-plugin/` | Claude Code plugin and marketplace manifests |
+| `.claude-plugin/` | Plugin and marketplace manifests |
 | `plugin.json` | [Agent Plugins](https://agent-plugins.org) manifest |
 | `site/` | Website source |
 | `docs/` | Website build, GitHub Pages root |
@@ -77,4 +81,4 @@ node site/build.mjs
 
 [MIT](LICENSE). Fonts: Instrument Serif and Inter (OFL, `site/fonts/`). Map icons:
 [Lucide](https://lucide.dev) (ISC). Site icon: [Twemoji](https://github.com/jdecked/twemoji) (CC BY 4.0).
-Brand icons: [Simple Icons](https://simpleicons.org) (CC0).
+Brand icons: [Simple Icons](https://simpleicons.org) (CC0), [Lobe Icons](https://github.com/lobehub/lobe-icons) (MIT).

@@ -2,5 +2,5 @@
   "private": true,
   "type": "module",
   "scripts": { "build": "node build.mjs" },
-  "dependencies": { "marked": "^18.4.2", "simple-icons": "^16.41.0" }
+  "dependencies": { "@lobehub/icons-static-svg": "^1.107.0", "marked": "^18.4.2", "simple-icons": "^16.41.0" }
 }

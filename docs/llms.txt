@@ -1,11 +1,11 @@
 # Agent skills
 
-> Agent skills for system maps, wording and design. For Claude Code, Codex, Cursor, VS Code and compatible agents.
+> Open-source agent skills for system maps, wording and design.
 
 A skill is a folder with a `SKILL.md` file: instructions for one type of task. Two ways of use:
 
 - Direct: read the `SKILL.md` below that fits the task and follow it
-- Installed: `npx skills@latest add friett/agent-skills`, or one skill with `--skill <name>`. Claude Code plugin: `/plugin marketplace add friett/agent-skills`, then `/plugin install fried@friett`
+- Installed: `npx skills@latest add friett/agent-skills`, or one skill with `--skill <name>`. Plugin: `/plugin marketplace add friett/agent-skills`, then `/plugin install fried@friett`
 
 `interactive-maps` also needs its scripts: installation, or the [zip archive](https://friett.github.io/agent-skills/interactive-maps.zip). The `taste` skills are text only.
 

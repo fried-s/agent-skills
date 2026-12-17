@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 import { basename, resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { Marked } from 'marked';
-import { siClaude, siGithub } from 'simple-icons';
+import { siGithub } from 'simple-icons';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..');
@@ -45,8 +45,16 @@ if (listed !== present) throw new Error(`site/skills.yaml lists ${listed}, skill
 const esc = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const brand = (icon) => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${icon.path}"/></svg>`;
 const line = (body) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+const agentIcon = (name) => readFileSync(resolve(HERE, `node_modules/@lobehub/icons-static-svg/icons/${name}.svg`), 'utf8')
+  .replace(/<title>.*?<\/title>/, '').replace(/<path d="M19.503 0H4.496[^>]*fill="#fff"><\/path>/, '').replace(/ (height|width|style)="[^"]*"/g, (all, _, at, svg) => (at < svg.indexOf('>') ? '' : all)).trim();
+// Icon only on the page, name for screen readers
+const AGENTS = [
+  ['Claude Code', 'claudecode-color'], ['Codex', 'codex-color'], ['Cursor', 'cursor'],
+  ['GitHub Copilot', 'githubcopilot'], ['Gemini CLI', 'geminicli-color'], ['OpenCode', 'opencode'],
+].map(([name, file]) => ({ name, svg: agentIcon(file) }));
+const agentSvg = (name) => AGENTS.find((entry) => entry.name === name).svg;
 const ICON = {
-  github: brand(siGithub), claude: brand(siClaude),
+  github: brand(siGithub), claude: agentIcon('claude-color'),
   copy: line('<rect width="13" height="13" x="8" y="8" rx="2.5"/><path d="M4.500 16A2 2 0 0 1 3 14V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 1.500"/>'),
   text: line('<path d="M14 2.500H6.500a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"/><path d="M14 2.500V8h5.500M8.500 13h7M8.500 17h5"/>'),
   zip: line('<path d="M12 3v12M7 10.500l5 5 5-5M4 20.500h16"/>'),
@@ -88,21 +96,21 @@ const agent = (heading, prompt, text, extra = '') => `<div class="card agent lit
           <blockquote id="prompt">${esc(prompt)}</blockquote>
           <div class="row">
             <button type="button" class="btn full" data-copy="#prompt">${ICON.copy}<span>Copy</span></button>
-            <a class="btn lit" href="https://claude.ai/new?q=${encodeURIComponent(prompt)}" target="_blank" rel="noopener" aria-label="Open in Claude">${ICON.claude}<span><span class="wide">Open in </span>Claude</span></a>
+            <a class="icon lit brand" href="https://claude.ai/new?q=${encodeURIComponent(prompt)}" target="_blank" rel="noopener" aria-label="Open in Claude">${ICON.claude}</a>
             <a class="icon" href="${text}" aria-label="Text version for language models" title="Text version for language models">${ICON.text}</a>${extra}
           </div>
         </div>`;
 
 const install = (skill) => {
   const only = skill ? ` --skill ${skill}` : '';
-  const chip = (label, type, command, on) => `<button type="button" class="chip" data-type="${type}" data-cmd="${command}" aria-pressed="${on}">${label}</button>`;
+  const chip = (label, type, command, on, name) => `<button type="button" class="chip${name ? ' brand' : ''}"${name ? ` aria-label="${name}"` : ''} data-type="${type}" data-cmd="${command}" aria-pressed="${on}">${label}</button>`;
   const first = `npx skills@latest add friett/agent-skills${only}`;
   return `<div class="card code lit box">
         <div class="chips" role="group" aria-label="Agent">
           ${chip('All agents', 'Shell', first, true)}
-          ${chip('Claude Code', 'Claude Code prompt, all skills', '/plugin marketplace add friett/agent-skills&#10;/plugin install fried@friett', false)}
-          ${chip('Codex', 'Shell, all skills', 'codex plugin marketplace add friett/agent-skills', false)}
-          ${chip('VS Code', 'Command palette: Chat: Install Plugin from Source', REPO, false)}
+          ${chip(agentSvg('Claude Code'), 'Agent prompt, all skills', '/plugin marketplace add friett/agent-skills&#10;/plugin install fried@friett', false, 'Claude Code')}
+          ${chip(agentSvg('Codex'), 'Shell, all skills', 'codex plugin marketplace add friett/agent-skills', false, 'Codex')}
+          ${chip(agentSvg('GitHub Copilot'), 'Command palette: Chat: Install Plugin from Source', REPO, false, 'GitHub Copilot')}
         </div>
         <p class="type" id="type">Shell</p>
         <pre id="cmd">${first}</pre>
@@ -127,7 +135,7 @@ write('maps.html', full);
 write('embed.html', embed);
 for (const file of ['icon.svg', 'style.css', 'site.js', 'fonts/instrument-serif.woff2', 'fonts/inter.woff2']) write(file, readFileSync(resolve(HERE, file)));
 
-const about = 'Agent skills for system maps, wording and design. For Claude Code, Codex, Cursor, VS Code and compatible agents.';
+const about = 'Open-source agent skills for system maps, wording and design';
 const row = (skill) => `      <li>
         <a class="item" href="${skill.name}/">
           <div><h2>${skill.name}</h2><p>${esc(skill.about)}</p><p class="for">${skill.use.join(', ')}</p></div>
@@ -143,6 +151,7 @@ write('index.html', render({
       <div>
         <h1>Agent skills</h1>
         <p class="role">System maps, wording and design</p>
+        <ul class="agents" aria-label="Agents">${AGENTS.map(({ name, svg }) => `<li role="img" aria-label="${name}">${svg}</li>`).join('')}</ul>
       </div>
       <div>
         ${agent('Prompt for your agent', `Read ${SITE}llms.txt and list the skills, one line each. Then ask which task I have, and follow or install the skills that fit.`, 'llms.txt')}
@@ -231,12 +240,12 @@ ${name === 'interactive-maps' ? `\n${read('site/prompts.html')}` : ''}
 // llmstxt.org: H1, summary, details, then lists of links
 const intro = `# Agent skills
 
-> ${about}
+> ${about}.
 
 A skill is a folder with a \`SKILL.md\` file: instructions for one type of task. Two ways of use:
 
 - Direct: read the \`SKILL.md\` below that fits the task and follow it
-- Installed: \`npx skills@latest add friett/agent-skills\`, or one skill with \`--skill <name>\`. Claude Code plugin: \`/plugin marketplace add friett/agent-skills\`, then \`/plugin install fried@friett\`
+- Installed: \`npx skills@latest add friett/agent-skills\`, or one skill with \`--skill <name>\`. Plugin: \`/plugin marketplace add friett/agent-skills\`, then \`/plugin install fried@friett\`
 
 \`interactive-maps\` also needs its scripts: installation, or the [zip archive](${SITE}interactive-maps.zip). The \`taste\` skills are text only.
 `;
@@ -259,3 +268,14 @@ ${extra.join('\n')}
 `);
 write('llms-full.txt', `${intro}\n${full_text.join('\n\n')}\n`);
 console.log(`docs/: overview, ${skills.length} skill pages, llms.txt, llms-full.txt, maps.html ${Math.round(full.length / 1024)} KB`);
+
+// README images: brand icons, light and dark
+const place = (svg, x, size) => svg.replace('<svg ', `<svg x="${x}" width="${size}" height="${size}" `);
+const image = (path, icons) => {
+  const size = 28, gap = 22, width = icons.length * (size + gap) - gap;
+  for (const [mode, ink] of [['light', '#000'], ['dark', '#fff']]) {
+    writeFileSync(resolve(ROOT, `.github/${path}-${mode}.svg`), `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${size}" viewBox="0 0 ${width} ${size}" color="${ink}">${icons.map((svg, i) => place(svg, i * (size + gap), size)).join('')}</svg>\n`);
+  }
+};
+image('agents', AGENTS.map(({ svg }) => svg));
+for (const [path, name] of [['plugin-a', 'Claude Code'], ['plugin-b', 'Codex'], ['plugin-c', 'GitHub Copilot']]) image(path, [agentSvg(name)]);
