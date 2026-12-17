@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "fried",
-  "description": "Agent skills for system maps, wording and web design",
+  "description": "Agent skills for interactive maps, wording and web design",
   "author": { "name": "Fried Schölvinck", "url": "https://fried.scholvinck.me" },
   "homepage": "https://friett.github.io/agent-skills/",
   "repository": "https://github.com/friett/agent-skills",

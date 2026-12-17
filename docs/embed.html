@@ -13,7 +13,8 @@
   --accent: #111; --on-accent: #fff; --line: #b0b0b0; --dot: #e2e2e2;
   --k-external: #2563eb; --k-infra: #0e7490; --k-data: #15803d; --k-app: var(--accent);
   --shadow: 0 18px 50px -24px rgba(0,0,0,.35), 0 1px 4px rgba(0,0,0,.05);
-  --box-shadow: none;
+  --box-shadow: none; --lift: 0 8px 24px -16px rgba(0,0,0,.35);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --accent-text: color-mix(in srgb, var(--accent) 80%, var(--text));
   --accent-bg: color-mix(in srgb, var(--accent) 9%, transparent);
 }
@@ -108,27 +109,47 @@ button:focus-visible, .box:focus-visible { outline: 2px solid var(--accent); out
 .group.pulse { animation: pulse 1.1s ease-out; }
 
 .box {
-  position: absolute; display: flex; align-items: center; gap: 10px; padding: 0 12px;
-  background: var(--elevated); border: 1px solid var(--border); border-radius: 12px;
-  cursor: pointer; text-align: left; transition: opacity .25s, border-color .15s, background .15s;
+  position: absolute; background: var(--elevated); border: 1px solid var(--border); border-radius: 14px;
+  cursor: pointer; text-align: left; transition: opacity .25s, border-color .15s, box-shadow .2s;
 }
-.box:hover { border-color: var(--border-strong); background: color-mix(in srgb, var(--hover) 60%, var(--elevated)); }
+.box:hover { border-color: var(--border-strong); box-shadow: var(--lift); }
 .box.selected { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-bg); }
-.bi { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; flex: none; background: color-mix(in srgb, var(--tone, var(--text)) 8%, transparent); color: var(--tone, var(--text)); }
+.box.linked::before { content: ""; position: absolute; z-index: -1; inset: 5px 7px -6px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); transition: transform .2s, border-color .15s; }
+.box.linked:hover::before { transform: translateY(3px); border-color: var(--border-strong); }
+.bm { display: flex; align-items: center; gap: 11px; height: 62px; padding: 0 10px 0 13px; }
+.bi { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex: none; background: color-mix(in srgb, var(--tone, var(--text)) 6%, transparent); color: var(--tone, var(--text)); }
 .t-external { --tone: var(--k-external); } .t-infra { --tone: var(--k-infra); } .t-data { --tone: var(--k-data); } .t-app { --tone: var(--k-app); }
 .bt { min-width: 0; flex: 1; }
-.bt b { display: block; font-weight: 600; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bt small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--text-sec); font-size: 11.5px; line-height: 1.3; }
+.bt b { display: block; font-weight: 600; font-size: 14px; line-height: 1.3; letter-spacing: -.006em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bt small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--text-sec); font-size: 12px; line-height: 1.3; }
+.br { margin: 0 13px; padding-top: 5px; border-top: 1px solid var(--border); }
+.br div { display: flex; gap: 12px; height: 22px; align-items: center; font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+.br code { font: 12px var(--mono); color: var(--text); overflow: hidden; text-overflow: ellipsis; }
+.br span { margin-left: auto; }
 .badge { position: absolute; top: -8px; right: 10px; line-height: 15px; font-size: 10.5px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: var(--surface-2); color: var(--text-sec); border: 1px solid var(--border); white-space: nowrap; }
-.drill { flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); }
-.drill:hover { filter: brightness(1.06); }
-.group .drill { position: absolute; right: 10px; top: 9px; }
+.act { flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; color: var(--text-muted); transition: background .15s, color .15s; }
+.act + .act { margin-left: -9px; }
+.act:hover { background: var(--accent); color: var(--on-accent); }
+.group > .act { position: absolute; right: 10px; top: 9px; }
+.num { position: absolute; transform: translate(-50%, -50%); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; display: grid; place-items: center; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; background: var(--surface-2); color: var(--text-sec); border: 1px solid var(--bg); box-shadow: 0 0 0 2px var(--bg); transition: background .2s, color .2s; }
+.num.lit { background: var(--text-sec); color: var(--bg); }
+.num.current { background: var(--accent); color: var(--on-accent); }
+/* Low zoom: large names, no details */
+#stage.far .bt small, #stage.far .act, #stage.far .elabel:not(.lit), #stage.far .br span, #stage.far .gh small, #stage.far .bm .bi { display: none; }
+#stage.far .bt b { font-size: var(--far); white-space: normal; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+#stage.far .br code { font-size: 17px; }
+#stage.far .gh b { font-size: 19px; }
+#stage.far .num { scale: 1.5; }
+#stage.far .elabel { font-size: 17px; line-height: 22px; }
 
 .line path { fill: none; stroke: var(--line); stroke-width: 1.5; marker-end: url(#arr); transition: opacity .25s, stroke .2s; }
 .elabel { position: absolute; transform: translate(-50%, -50%); font-size: 11px; line-height: 16px; padding: 0 6px; border-radius: 6px; background: var(--bg); color: var(--text-muted); white-space: nowrap; transition: opacity .25s; }
 
 .faded { opacity: .22; }
-body.flowing .box:not(.lit), body.flowing .line:not(.lit), body.flowing .elabel:not(.lit) { opacity: .22; }
+body.flowing .box:not(.lit), body.flowing .line:not(.lit), body.flowing .elabel:not(.lit) { opacity: .45; }
+.line.near path { stroke: var(--text-sec); marker-end: url(#arr-near); }
+.elabel.near { color: var(--text); }
+body.focused .box:not(.near):not(.selected), body.focused .line:not(.near), body.focused .elabel:not(.near) { opacity: .45; }
 .line.lit path { stroke: var(--accent); stroke-width: 2; marker-end: url(#arr-lit); }
 .line.current path { stroke-width: 2.5; }
 .box.lit { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
@@ -140,27 +161,45 @@ body.flowing .box:not(.lit), body.flowing .line:not(.lit), body.flowing .elabel:
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
+@media (hover: none) { .act { color: var(--text-sec); } }
+
 /* ── Flow player ─────────────────────────────────────── */
 #player {
-  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 30; width: min(560px, calc(100% - 32px));
-  background: var(--elevated); border: 1px solid var(--border); border-radius: 22px; box-shadow: var(--shadow); padding: 16px 18px;
+  position: absolute; top: 60px; right: 12px; bottom: 12px; width: 360px; z-index: 30; display: flex; flex-direction: column;
+  background: var(--elevated); border: 1px solid var(--border); border-radius: 22px; box-shadow: var(--shadow); padding: 16px 12px 14px;
 }
-.ph { display: flex; align-items: center; gap: 8px; color: var(--text-sec); font-size: 12px; }
-.ph b { color: var(--text); font-weight: 600; }
-.ph .ic { color: var(--accent-text); }
-.ph #p-count { margin-left: auto; font-variant-numeric: tabular-nums; }
-.ph button { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; color: var(--text-sec); }
+.ph { display: flex; align-items: flex-start; gap: 8px; padding: 0 4px 10px 8px; }
+.ph > div { flex: 1; min-width: 0; }
+.ph b { font-size: 15px; font-weight: 600; }
+.ph p { margin: 0; color: var(--text-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.ph button { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; color: var(--text-sec); }
 .ph button:hover { background: var(--hover); }
-#p-step { margin: 8px 0 2px; font-size: 15px; font-weight: 600; }
-#p-about { margin: 0; color: var(--text-sec); min-height: 19px; }
-.pc { display: flex; align-items: center; gap: 6px; margin-top: 10px; }
-.pc > button { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--border); color: var(--text-sec); }
+#p-list { flex: 1; overflow-y: auto; list-style: none; margin: 0; padding: 0; }
+#p-list li { border-radius: 12px; }
+#p-list li.on { background: var(--surface); }
+#p-list .st { display: flex; gap: 10px; width: 100%; padding: 8px; text-align: left; border-radius: 12px; color: var(--text-sec); }
+#p-list .st:hover { color: var(--text); }
+#p-list .st i { flex: none; width: 20px; height: 20px; border-radius: 10px; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 600; background: var(--surface-2); color: var(--text-sec); }
+#p-list .done i { background: var(--text-sec); color: var(--bg); }
+#p-list .on i { background: var(--accent); color: var(--on-accent); }
+#p-list .on .st { color: var(--text); }
+#p-list .on .st b { font-weight: 600; }
+#p-list .st b { display: block; font-weight: 500; }
+#p-list .st small { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; font-size: 12px; color: var(--text-muted); }
+#p-list .sb { display: none; padding: 0 8px 10px 38px; }
+#p-list .on .sb { display: block; }
+#p-list .sb p { margin: 0; color: var(--text-sec); }
+.snip { display: block; width: 100%; margin-top: 8px; text-align: left; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); overflow: hidden; }
+.snip:hover { border-color: var(--border-strong); }
+.snip span.sh { display: flex; align-items: center; gap: 6px; padding: 6px 9px; font-size: 12px; color: var(--text-sec); border-bottom: 1px solid var(--border); }
+.snip span.sh .ic:last-child { margin-left: auto; }
+.snip pre { margin: 0; padding: 7px 9px; font: 11px/1.55 var(--mono); max-height: 190px; overflow: hidden; -webkit-mask: linear-gradient(#000 78%, transparent); mask: linear-gradient(#000 78%, transparent); }
+.snip pre.short { -webkit-mask: none; mask: none; }
+.pc { display: flex; align-items: center; justify-content: center; gap: 8px; padding-top: 12px; }
+.pc > button { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--border); color: var(--text-sec); }
 .pc > button:hover { border-color: var(--border-strong); color: var(--text); }
-.pc #p-play { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.dots { display: flex; gap: 4px; margin-left: 8px; flex: 1; }
-.dots button { flex: 1; height: 5px; border-radius: 3px; background: var(--surface-2); }
-.dots button.done { background: color-mix(in srgb, var(--accent) 45%, var(--surface-2)); }
-.dots button.on { background: var(--accent); }
+.pc > button:disabled { opacity: .35; cursor: default; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* ── Record panel ────────────────────────────────────── */
 #panel {
@@ -180,16 +219,46 @@ body.flowing .box:not(.lit), body.flowing .line:not(.lit), body.flowing .elabel:
 #panel dd { margin: 0; word-break: break-word; }
 #panel a { color: var(--accent-text); text-decoration: none; }
 #panel a:hover { text-decoration: underline; }
-#panel code { font: 12px ui-monospace, SFMono-Regular, Consolas, monospace; background: var(--surface-2); padding: 1px 5px; border-radius: 5px; }
+#panel code { font: 12px var(--mono); background: var(--surface-2); padding: 1px 5px; border-radius: 5px; }
 #panel h4 { margin: 12px 0 4px; font-size: 11px; font-weight: 600; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
 #panel .rel { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 8px; border-radius: 8px; text-align: left; color: var(--text-sec); }
+#panel .rel small { color: var(--text-muted); }
 #panel .rel:hover { background: var(--hover); color: var(--text); }
 #panel .rel em { margin-left: auto; font-style: normal; color: var(--text-muted); font-size: 11.5px; white-space: nowrap; }
 #panel .rows { width: 100%; border-collapse: collapse; font-size: 12px; }
 #panel .rows td { padding: 4px 6px 4px 0; border-top: 1px solid var(--border); vertical-align: top; }
-#panel .rows td:first-child { font: 12px ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--text); word-break: break-all; }
+#panel .rows td:first-child { font: 12px var(--mono); color: var(--text); word-break: break-all; }
 #panel .rows td.ty { color: var(--text-muted); white-space: nowrap; }
 #panel .rows td.nt { color: var(--text-sec); }
+#panel .rows td.cd { width: 26px; padding: 0; text-align: right; }
+#panel .rows td.cd .act { width: 24px; height: 24px; display: inline-grid; }
+
+/* ── Code reader ─────────────────────────────────────── */
+#code {
+  position: absolute; top: 60px; right: 12px; bottom: 12px; width: min(820px, 64%); z-index: 45; display: flex; flex-direction: column; overflow: hidden;
+  background: var(--elevated); border: 1px solid var(--border); border-radius: 22px; box-shadow: var(--shadow);
+}
+#code header { display: flex; align-items: center; gap: 4px; padding: 12px 12px 10px 18px; }
+#code header > div { flex: 1; min-width: 0; }
+#code h3 { margin: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#code header p { margin: 0; font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; direction: rtl; text-align: left; }
+#code header button, #code header a { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 9px; color: var(--text-sec); }
+#code header button:hover, #code header a:hover { background: var(--hover); color: var(--text); }
+#code header button[aria-pressed=true] { background: var(--surface-2); color: var(--text); }
+#c-tabs { display: flex; gap: 4px; overflow-x: auto; padding: 0 14px 10px; scrollbar-width: none; }
+#c-tabs button { flex: none; padding: 4px 10px; border-radius: 999px; color: var(--text-sec); font-size: 12px; }
+#c-tabs button:hover { background: var(--hover); }
+#c-tabs button.on { background: var(--surface-2); color: var(--text); font-weight: 600; }
+#c-body { flex: 1; overflow: auto; border-top: 1px solid var(--border); padding: 10px 0 40px; background: var(--bg); overscroll-behavior: contain; }
+#c-body pre { margin: 0; width: max-content; min-width: 100%; font: 12.5px/1.65 var(--mono); tab-size: 4; counter-reset: ln; }
+.ln { display: block; padding: 0 20px 0 64px; position: relative; min-height: 1.65em; white-space: pre; }
+.ln::before { counter-increment: ln; content: counter(ln); position: absolute; left: 0; width: 46px; text-align: right; color: var(--text-muted); opacity: .75; }
+.ln.hl { background: var(--accent-bg); }
+.ln.hl::before { opacity: 1; color: var(--text); }
+#code.wrap #c-body pre { width: auto; }
+#code.wrap .ln { white-space: pre-wrap; overflow-wrap: anywhere; }
+.tk { font-weight: 600; } .ts { color: var(--k-data); } .tc { color: var(--text-muted); } .tn { color: var(--k-infra); }
+body.flowing #code { right: 384px; width: min(820px, calc(100% - 420px)); }
 
 /* ── Palette ─────────────────────────────────────────── */
 #palette { width: min(560px, calc(100vw - 32px)); margin: 12vh auto auto; padding: 8px; border: 1px solid var(--border); border-radius: 22px; background: var(--elevated); color: var(--text); box-shadow: var(--shadow); }
@@ -213,8 +282,25 @@ body.embedded #menu-tools { display: flex; }
   #side { position: absolute; z-index: 50; inset: 0 auto 0 0; width: 280px; transform: translateX(-100%); transition: transform .2s; box-shadow: var(--shadow); }
   body.side-open #side { transform: none; }
   #menu-tools { display: flex; }
+  #zoom-in, #zoom-out, #zoom-pct { display: none; }
   #panel { left: 12px; right: 12px; top: auto; width: auto; max-height: 60%; }
+  #code, body.flowing #code { inset: 0; width: auto; border: 0; border-radius: 0; z-index: 60; }
+  .ln { padding-left: 46px; } .ln::before { width: 34px; }
 }
+/* Flow as a sheet: one step at a time */
+@media (max-width: 1000px), (max-height: 520px) {
+  #player { top: auto; left: 50%; right: auto; bottom: 14px; transform: translateX(-50%); width: min(560px, calc(100% - 24px)); max-height: 55%; padding: 12px; }
+  .ph { padding-bottom: 4px; align-items: center; }
+  .ph > div { display: flex; gap: 8px; align-items: baseline; }
+  .ph b { font-size: 12.5px; color: var(--text-sec); }
+  #p-list { flex: 0 1 auto; }
+  #p-list li:not(.on) { display: none; }
+  #p-list li.on { background: none; }
+  .snip pre { max-height: 74px; }
+  .pc { padding-top: 6px; }
+  body.flowing #code { right: 12px; width: min(820px, calc(100% - 24px)); z-index: 60; }
+}
+@media (max-width: 760px) { body.flowing #code { inset: 0; width: auto; } }
 </style>
 </head>
 <body>
@@ -247,30 +333,41 @@ body.embedded #menu-tools { display: flex; }
       <svg id="edges"></svg>
       <div id="boxes"></div>
       <div id="labels"></div>
+      <div id="nums"></div>
       <svg id="fx"></svg>
     </div>
-    <section id="player" hidden aria-live="polite">
-      <div class="ph"><span data-icon="workflow" data-size="14"></span><b id="p-title"></b><span id="p-count"></span><button id="p-close" title="Stop (Esc)"></button></div>
-      <h4 id="p-step"></h4>
-      <p id="p-about"></p>
+    <section id="player" hidden aria-label="Flow">
+      <div class="ph"><div><b id="p-title"></b><p id="p-count"></p></div><button id="p-close" title="Close (Esc)"></button></div>
+      <ol id="p-list"></ol>
       <div class="pc">
         <button id="p-prev" title="Previous step (←)"></button>
         <button id="p-play" title="Playback (Space)"></button>
         <button id="p-next" title="Next step (→)"></button>
-        <div class="dots" id="p-dots"></div>
       </div>
+      <div class="sr" id="p-live" aria-live="polite"></div>
     </section>
     <aside id="panel" hidden></aside>
+    <section id="code" hidden aria-label="Code">
+      <header>
+        <div><h3 id="c-name"></h3><p id="c-path"></p></div>
+        <button id="c-wrap" title="Line wrap" aria-pressed="false"></button>
+        <button id="c-copy" title="Copy"></button>
+        <a id="c-link" title="Source repository" target="_blank" rel="noopener"></a>
+        <button id="c-close" title="Close (Esc)"></button>
+      </header>
+      <div id="c-tabs"></div>
+      <div id="c-body" tabindex="0"></div>
+    </section>
   </main>
 </div>
 <dialog id="palette" aria-label="Search">
-  <input id="q" type="text" placeholder="Views, flows, boxes" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="hits" aria-label="Search">
+  <input id="q" type="text" placeholder="Views, flows, boxes, files" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="hits" aria-label="Search">
   <div id="hits" role="listbox"></div>
 </dialog>
 <script>
 "use strict";
-const PAYLOAD = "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";
-const START = {"embedded":true,"hash":"v=skill/overview","theme":"light"};
+const PAYLOAD = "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";
+const START = {"embedded":true,"hash":"v=skill/overview","theme":"light","play":true};
 
 // ── Helpers ────────────────────────────────────────────────────────
 const $ = (s, el = document) => el.querySelector(s);
@@ -292,7 +389,10 @@ const tone = (r) => (MAP.tones?.[r.fields?.Kind] ? `t-${MAP.tones[r.fields.Kind]
 // ── State ──────────────────────────────────────────────────────────
 const narrow = matchMedia("(max-width: 760px)");
 let maps = {}, views = {};
-const S = { view: null, L: null, z: { x: 0, y: 0, k: 1 }, filter: null, flow: null, selected: null };
+const S = { view: null, L: null, z: { x: 0, y: 0, k: 1 }, fitted: 1, filter: null, flow: null, selected: null, code: null };
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+/** Box of `view` with a link to the view `target`. */
+const entry = (view, target) => Object.keys(view.links).find((box) => view.links[box] === target);
 const rec = (id) => maps[S.view.map].records[id] || { name: id, fields: {} };
 
 function layoutOf(view) {
@@ -319,14 +419,23 @@ function roundedPath(pts, r = 10) {
 }
 
 // ── Drawing a view ─────────────────────────────────────────────────
-async function show(viewId, { flow, step, push = true } = {}) {
-  const view = views[viewId] || MAP.maps[0].views[0];
-  push = push && !!S.view && S.view.id !== view.id;
+let drawing = 0;
+async function show(viewId, { flow, step, box, code, play = false, push = true } = {}) {
+  const view = views[viewId] || MAP.maps[0].views[0], prev = S.view !== view && S.view;
+  const token = ++drawing;
+  push = push && !!prev;
+  closeCode(false);
   stopFlow(false);
-  closePanel();
+  closePanel(false);
   S.filter = null;
   const stage = $("#stage");
-  if (S.view && S.view.id !== view.id) { stage.classList.add("out"); await new Promise((r) => setTimeout(r, 140)); }
+  if (prev) {
+    const into = entry(prev, view.id);
+    if (into) camera(closeUp(into), 260);
+    stage.classList.add("out");
+    await wait(into ? 220 : 130);
+    if (token !== drawing) return;
+  }
   S.view = view;
   const L = (S.L = layoutOf(view));
   stage.style.width = L.w + "px";
@@ -335,15 +444,19 @@ async function show(viewId, { flow, step, push = true } = {}) {
   const groupsHtml = [], boxesHtml = [];
   for (const [id, n] of Object.entries(L.nodes).sort((a, b) => a[1].depth - b[1].depth)) {
     const r = rec(id), link = view.links[id];
-    const drill = link && views[link] ? `<button class="drill" data-open-view="${esc(link)}" title="${esc(views[link].title)}">${icon("arrow-down-right", 14)}</button>` : "";
+    const act = (attrs, title, name) => `<button class="act" ${attrs} title="${esc(title)}" aria-label="${esc(title)}">${icon(name, 15)}</button>`;
+    const acts = (sourcesOf(r.fields?.Code).length ? act(`data-code="${esc(id)}"`, "Code", "code") : "") +
+      (link && views[link] ? act(`data-open-view="${esc(link)}"`, views[link].title, "chevron-right") : "");
     const pos = `left:${n.x}px;top:${n.y}px;width:${n.w}px;height:${n.h}px`;
     if (n.group) {
       groupsHtml.push(`<div class="group ${tone(r)}" data-id="${esc(id)}" style="position:absolute;${pos}">
-        <button class="gh" data-select="${esc(id)}"><span class="bi">${icon(r.icon, 14)}</span><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></button>${drill}</div>`);
+        <button class="gh" data-select="${esc(id)}"><span class="bi">${icon(r.icon, 14)}</span><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></button>${acts}</div>`);
     } else {
       const badge = r.badge ? `<span class="badge">${esc(r.badge)}</span>` : "";
-      boxesHtml.push(`<div class="box ${tone(r)}" tabindex="0" role="button" data-id="${esc(id)}" style="${pos}">
-        <span class="bi">${icon(r.icon, 17)}</span><span class="bt"><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></span>${badge}${drill}</div>`);
+      const items = r.rows?.items || [], shown = view.rows ? items.slice(0, view.rows) : [];
+      const rows = shown.length ? `<div class="br">${shown.map((row) => `<div><code>${esc(row.name)}</code>${row.type != null ? `<span>${esc(row.type)}</span>` : ""}</div>`).join("")}${items.length > shown.length ? `<div>${items.length - shown.length} more</div>` : ""}</div>` : "";
+      boxesHtml.push(`<div class="box ${tone(r)} ${link ? "linked" : ""}" tabindex="0" role="button" data-id="${esc(id)}" style="${pos}">
+        <div class="bm"><span class="bi">${icon(r.icon, 17)}</span><span class="bt"><b title="${esc(r.name)}">${esc(r.name)}</b><small>${esc(r.sub)}</small></span>${acts}</div>${rows}${badge}</div>`);
     }
   }
   $("#groups").innerHTML = groupsHtml.join("");
@@ -354,6 +467,7 @@ async function show(viewId, { flow, step, push = true } = {}) {
   svg.setAttribute("height", L.h);
   svg.innerHTML = `<defs>
     <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--line)"/></marker>
+    <marker id="arr-near" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--text-sec)"/></marker>
     <marker id="arr-lit" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--accent)"/></marker>
   </defs>` + view.lines.map((l) => {
     const pts = L.edges[l.id];
@@ -367,9 +481,20 @@ async function show(viewId, { flow, step, push = true } = {}) {
 
   renderSide();
   renderCrumbs();
-  fit();
+  const target = fitted(), back = prev && entry(view, prev.id);
+  if (prev) {
+    const r = canvas.getBoundingClientRect(), f = 0.94;
+    S.z = back ? closeUp(back) : { k: target.k * f, x: r.width / 2 - (r.width / 2 - target.x) * f, y: r.height / 2 - (r.height / 2 - target.y) * f };
+    applyZoom();
+    void stage.offsetWidth;
+  }
+  S.fitted = target.k;
+  camera(target, prev ? 300 : 0);
   stage.classList.remove("out");
-  if (flow && view.flows.some((f) => f.id === flow)) startFlow(flow, step || 0); else writeHash(push);
+  if (flow && view.flows.some((f) => f.id === flow)) return startFlow(flow, step || 0, play);
+  if (box && L.nodes[box]) openPanel(box, false);
+  if (code && sourcesOf(code).length) openCode([code], 0, false);
+  writeHash(push);
 }
 
 // ── Sidebar, crumbs ────────────────────────────────────────────────
@@ -414,7 +539,8 @@ function autoFilters(ids) {
     if (skip.has(k) || String(v).length > 32) continue;
     (values[k] ||= new Set()).add(String(v));
   }
-  return Object.keys(values).filter((k) => values[k].size >= 2 && values[k].size <= 8);
+  const numeric = (set) => [...set].every((v) => !Number.isNaN(Number(v)));
+  return Object.keys(values).filter((k) => values[k].size >= 2 && values[k].size <= 8 && !numeric(values[k]));
 }
 
 function renderCrumbs() {
@@ -422,9 +548,11 @@ function renderCrumbs() {
   for (let v = S.view; v && !seen.has(v.id); v = v.parent ? views[v.parent] : null) { seen.add(v.id); path.unshift(v); }
   const map = maps[S.view.map];
   if (path[0] !== map.views[0]) path.unshift(map.views[0]);
-  $("#crumbs").innerHTML = path.map((v, i) =>
+  const crumbs = $("#crumbs");
+  crumbs.innerHTML = path.map((v, i) =>
     (i ? `<span class="sep">${icon("chevron-right", 14)}</span>` : "") +
     `<button class="${v.id === S.view.id ? "on" : ""}" data-open-view="${esc(v.id)}">${i ? "" : icon(map.icon || "map", 14)}${esc(v.title)}</button>`).join("");
+  crumbs.scrollLeft = crumbs.scrollWidth;
 }
 
 // ── Filters ────────────────────────────────────────────────────────
@@ -446,29 +574,49 @@ function applyFilter() {
 
 // ── Record panel ───────────────────────────────────────────────────
 const CODE_FIELDS = ["Code", "Docs"];
-function codeLink(path) {
-  return MAP.codeUrl ? MAP.codeUrl.replace("{path}", encodeURI(String(path).replace(/\/$/, ""))) : null;
+/** Repository URL of a path with an optional line range. */
+function codeLink(path, from, to) {
+  if (/^https?:/.test(path)) return path;
+  const lines = from ? `#L${from}${to > from ? `-L${to}` : ""}` : /#L\d/.test(path) ? path.slice(path.indexOf("#")) : "";
+  return MAP.codeUrl ? MAP.codeUrl.replace("{path}", encodeURI(String(path).split("#")[0].replace(/\/$/, ""))) + lines : null;
 }
-function openPanel(id) {
+const pathList = (value) => String(value ?? "").split(",").map((p) => p.trim()).filter(Boolean);
+/** Embedded code sections of a `Code` value. */
+const sourcesOf = (value) => pathList(value).flatMap((ref) => (MAP.code?.refs[ref] || []).map((source) => ({ ref, ...source })));
+/** Lines to the neighbours of a box. */
+function near(id, on) {
+  $$(".near").forEach((el) => el.classList.remove("near"));
+  if (!on || S.flow) return;
+  for (const l of S.view.lines) if (l.from === id || l.to === id) {
+    for (const q of [`.line${sel("data-id", l.id)}`, `.elabel${sel("data-line", l.id)}`, `.box${sel("data-id", l.from)}`, `.box${sel("data-id", l.to)}`]) $(q)?.classList.add("near");
+  }
+}
+function openPanel(id, write = true) {
   const r = rec(id), view = S.view, link = view.links[id];
   S.selected = id;
   $$(".box.selected, .group.selected").forEach((el) => el.classList.remove("selected"));
   $(sel("data-id", id))?.classList.add("selected");
-  const fields = Object.entries(r.fields || {}).filter(([k]) => k !== "Kind");
+  near(id, true);
+  document.body.classList.toggle("focused", view.lines.some((l) => l.from === id || l.to === id));
+  const isRead = (k) => CODE_FIELDS.includes(k) && sourcesOf(r.fields[k]).length;
+  const fields = Object.entries(r.fields || {}).filter(([k]) => k !== "Kind" && !isRead(k));
   const value = (k, v) => {
     if (CODE_FIELDS.includes(k)) return String(v).split(/,\s*/).map((p) => codeLink(p) ? `<a href="${esc(codeLink(p))}" target="_blank" rel="noopener"><code>${esc(p)}</code></a>` : `<code>${esc(p)}</code>`).join(" ");
     return /^\S+$/.test(String(v)) && /[/_.:]/.test(String(v)) ? `<code>${esc(v)}</code>` : esc(v);
   };
+  const read = CODE_FIELDS.filter(isRead).map((k) => `<h4>${icon(k === "Code" ? "code" : "file-text", 12)}${k}</h4>` + sourcesOf(r.fields[k]).map((s, i) =>
+    `<button class="rel" data-code="${esc(id)}" data-code-field="${k}" data-code-at="${i}">${icon(k === "Code" ? "file-code" : "file-text", 14)}<span>${esc(s.path.split("/").pop())}</span><em>${esc(s.symbol || (s.from ? `${s.from}–${s.to}` : s.path.split("/").slice(0, -1).pop() || ""))}</em></button>`).join("")).join("");
   const out = view.lines.filter((l) => l.from === id), inn = view.lines.filter((l) => l.to === id);
   const relBtn = (other, label) => `<button class="rel" data-select="${esc(other)}">${icon(rec(other).icon, 14)}<span>${esc(rec(other).name)}</span>${label ? `<em>${esc(label)}</em>` : ""}</button>`;
   const flows = view.flows.map((f) => [f, f.steps.findIndex((s) => s.from === id || s.to === id || s.at === id)]).filter(([, i]) => i >= 0);
   const rows = r.rows?.items?.length ? `<h4>${icon("layers", 12)}${esc(r.rows.title || "Rows")}</h4><table class="rows">${r.rows.items.map((row) =>
-    `<tr><td>${esc(row.name)}</td>${row.type != null ? `<td class="ty">${esc(row.type)}</td>` : ""}<td class="nt">${esc(row.note || "")}</td></tr>`).join("")}</table>` : "";
+    `<tr><td>${esc(row.name)}</td>${row.type != null ? `<td class="ty">${esc(row.type)}</td>` : ""}<td class="nt">${esc(row.note || "")}</td>${sourcesOf(row.code).length ? `<td class="cd"><button class="act" data-code-ref="${esc(row.code)}" title="Code" aria-label="Code">${icon("code", 14)}</button></td>` : ""}</tr>`).join("")}</table>` : "";
   $("#panel").innerHTML = `
-    <header><span class="bi ${tone(r)}">${icon(r.icon, 18)}</span><div><h3>${esc(r.name)}</h3><p>${esc(r.fields?.Kind || "")}</p></div>
+    <header><span class="bi ${tone(r)}">${icon(r.icon, 18)}</span><div><h3>${esc(r.name)}</h3><p>${esc([r.fields?.Kind, r.sub].filter(Boolean).join(", "))}</p></div>
       <button class="x" id="panel-close" title="Close (Esc)">${icon("x", 16)}</button></header>
     ${r.about ? `<p class="about">${esc(r.about)}</p>` : ""}
     ${link && views[link] ? `<button class="primary" data-open-view="${esc(link)}">${icon("arrow-down-right", 15)}${esc(views[link].title)}</button>` : ""}
+    ${read}
     ${fields.length ? `<dl>${fields.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${value(k, v)}</dd>`).join("")}</dl>` : ""}
     ${rows}
     ${out.length ? `<h4>${icon("arrow-right", 12)}Outgoing</h4>${out.map((l) => relBtn(l.to, l.label)).join("")}` : ""}
@@ -476,29 +624,134 @@ function openPanel(id) {
     ${flows.length ? `<h4>${icon("workflow", 12)}Flows</h4>${flows.map(([f, i]) => `<button class="rel" data-flow="${esc(f.id)}" data-step="${i}">${icon("play", 14)}<span>${esc(f.title)}</span><em>step ${i + 1}</em></button>`).join("")}` : ""}`;
   $("#panel").hidden = false;
   $("#panel").scrollTop = 0;
+  keepInSight([id]);
+  if (write) writeHash();
 }
-function closePanel() {
+function closePanel(write = true) {
+  if (!S.selected) return;
   S.selected = null;
+  near(null, false);
+  document.body.classList.remove("focused");
   $("#panel").hidden = true;
   $$(".box.selected, .group.selected").forEach((el) => el.classList.remove("selected"));
+  if (write) writeHash();
+}
+
+// ── Code reader ────────────────────────────────────────────────────
+const words = (text) => new Set(text.split(" "));
+const KEYWORDS = words("abstract and as assert async await bool boolean break case catch char class const continue def default defer del do double elif else end enum except export extends False false final finally float fn for from func function global go if impl implements import in int interface is lambda let long match mod module mut namespace new nil None nonlocal not null or package pass private protected pub public raise readonly return self static string struct super switch this throw trait True true try type typeof undefined use var void where while with yield");
+const SQL_KEYWORDS = words("add all alter and as asc begin between by cascade case check commit constraint create default delete desc distinct drop else end exists foreign from function group having if in index insert into is join key left like limit not null on or order primary references returning right select set table then trigger union unique update using values view when where with");
+/** HTML lines with comment, string, number and keyword spans. Independent of the language grammar. */
+function highlight(path, text) {
+  const ext = (/[^./]+$/.exec(path) || [""])[0].toLowerCase();
+  const comment = /^(py|sh|bash|zsh|ya?ml|toml|rb|tf|hcl|r|pl|conf|ini|env|dockerfile|makefile)$/.test(ext) ? "#[^\\n]*"
+    : /^(sql|psql|lua|hs)$/.test(ext) ? "--[^\\n]*|/\\*[\\s\\S]*?\\*/"
+    : /^(html?|xml|svg|vue|md|mdx)$/.test(ext) ? "<!--[\\s\\S]*?-->"
+    : /^(css|scss|less)$/.test(ext) ? "/\\*[\\s\\S]*?\\*/"
+    : /^(json|txt|csv)$/.test(ext) ? "(?!)" : "//[^\\n]*|/\\*[\\s\\S]*?\\*/";
+  if (/^(md|mdx|txt|csv)$/.test(ext)) return text.split("\n").map(esc);
+  const token = new RegExp(`(${comment})|("{3}[\\s\\S]*?"{3}|'''[\\s\\S]*?'''|\`(?:\\\\.|[^\`\\\\])*\`|"(?:\\\\.|[^"\\\\\\n])*"|'(?:\\\\.|[^'\\\\\\n])*')|(\\b\\d[\\w.]*\\b)|([A-Za-z_$][\\w$]*)`, "g");
+  let out = "", at = 0;
+  const span = (cls, part) => part.split("\n").map((line) => `<span class="${cls}">${esc(line)}</span>`).join("\n");
+  for (const m of text.matchAll(token)) {
+    out += esc(text.slice(at, m.index));
+    at = m.index + m[0].length;
+    const isKeyword = m[4] && (/^(sql|psql)$/.test(ext) ? SQL_KEYWORDS.has(m[4].toLowerCase()) : KEYWORDS.has(m[4])) && text[m.index - 1] !== "." && !/^\s*:/.test(/^(ya?ml|json|css)$/.test(ext) ? text.slice(at, at + 2) : "");
+    out += m[1] ? span("tc", m[1]) : m[2] ? span("ts", m[2]) : m[3] ? span("tn", m[3]) : isKeyword ? span("tk", m[4]) : esc(m[4]);
+  }
+  return (out + esc(text.slice(at))).split("\n");
+}
+function snippet(ref) {
+  const [s] = sourcesOf(ref);
+  if (!s) return "";
+  const lines = highlight(s.path, MAP.code.files[s.path]).slice((s.from || 1) - 1, s.to);
+  const pad = Math.min(...MAP.code.files[s.path].split("\n").slice((s.from || 1) - 1, s.to).filter((l) => l.trim()).map((l) => l.search(/\S/)));
+  return `<button class="snip" data-code-ref="${esc(ref)}" aria-label="Code, ${esc(s.path)}"><span class="sh">${icon("file-code", 13)}${esc(s.path.split("/").pop())}${icon("maximize", 12)}</span><pre class="${lines.length <= 11 ? "short" : ""}">${lines.slice(0, 14).map((l) => l.slice(Number.isFinite(pad) ? pad : 0)).join("\n")}</pre></button>`;
+}
+/** Reader for `refs`, one tab per file section. */
+function openCode(refs, at = 0, write = true) {
+  const sources = refs.flatMap(sourcesOf);
+  if (!sources.length) return;
+  S.code = { refs, sources, at: clamp(at, 0, sources.length - 1) };
+  $("#code").hidden = false;
+  showSource(write);
+}
+function showSource(write = true) {
+  const { sources, at } = S.code, s = sources[at];
+  const name = (x) => x.path.split("/").pop();
+  $("#c-name").textContent = s.symbol || name(s);
+  $("#c-path").innerHTML = `<bdi>${esc(s.path)}${s.from ? `:${s.from}–${s.to}` : ""}</bdi>`;
+  $("#c-tabs").hidden = sources.length < 2;
+  $("#c-tabs").innerHTML = sources.map((x, i) => `<button class="${i === at ? "on" : ""}" data-tab="${i}" title="${esc(x.path)}">${esc(x.symbol || name(x))}</button>`).join("");
+  $("#c-tabs .on")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  $("#c-body").innerHTML = `<pre>${highlight(s.path, MAP.code.files[s.path]).map((line, i) =>
+    `<span class="ln${s.from && i + 1 >= s.from && i + 1 <= s.to ? " hl" : ""}">${line}</span>`).join("")}</pre>`;
+  const body = $("#c-body"), first = $(".hl", body);
+  body.scrollLeft = 0;
+  body.scrollTop = first ? Math.max(0, first.offsetTop - body.offsetTop - 60) : 0;
+  const link = codeLink(s.path, s.from, s.to);
+  $("#c-link").hidden = !link;
+  if (link) $("#c-link").href = link;
+  if (S.selected) keepInSight([S.selected]);
+  if (write) writeHash();
+}
+function closeCode(write = true) {
+  if (!S.code) return;
+  S.code = null;
+  $("#code").hidden = true;
+  if (write) writeHash();
+}
+async function copyCode() {
+  const { sources, at } = S.code, s = sources[at];
+  const text = MAP.code.files[s.path].split("\n").slice((s.from || 1) - 1, s.to).join("\n");
+  try { await navigator.clipboard.writeText(text); } catch {
+    const area = Object.assign(document.createElement("textarea"), { value: text });
+    document.body.append(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+  }
+  $("#c-copy").innerHTML = icon("check", 15);
+  setTimeout(() => { $("#c-copy").innerHTML = icon("copy", 15); }, 1400);
 }
 
 // ── Flows ──────────────────────────────────────────────────────────
 let anim = 0;
-function startFlow(flowId, at = 0) {
+function startFlow(flowId, at = 0, play = false) {
   const flow = S.view.flows.find((f) => f.id === flowId);
   if (!flow) return;
-  closePanel();
+  closeCode(false);
+  closePanel(false);
   S.filter = null;
   applyFilter();
-  S.flow = { flow, i: -1, playing: true, timer: 0 };
+  S.flow = { flow, i: -1, playing: play, timer: 0 };
   document.body.classList.add("flowing");
   $("#player").hidden = false;
   $("#p-title").textContent = flow.title;
-  fit();
-  $("#p-dots").innerHTML = flow.steps.map((s, i) => `<button data-goto="${i}" title="${esc(s.title)}"></button>`).join("");
+  const name = (id) => esc(rec(id).name);
+  $("#p-list").innerHTML = flow.steps.map((s, i) => `<li>
+    <button class="st" data-goto="${i}"><i>${i + 1}</i><span><b>${esc(s.title)}</b><small>${s.at ? name(s.at) : `${name(s.from)}${icon("arrow-right", 11)}${name(s.to)}`}</small></span></button>
+    <div class="sb" ${s.about || s.code ? "" : "hidden"}>${s.about ? `<p>${esc(s.about)}</p>` : ""}${s.code ? snippet(s.code) : ""}</div></li>`).join("");
+  $("#stage").classList.remove("far"); // Label widths required
+  $("#nums").innerHTML = stepNumbers(flow);
   renderSide();
+  camera(fitted(), 300);
   goStep(at);
+}
+/** Step numbers on the map: next to the line label, or on the box corner. */
+function stepNumbers(flow) {
+  const spots = {};
+  flow.steps.forEach((s, i) => { (spots[s.line || s.at] ||= { at: s.at, steps: [] }).steps.push(i); });
+  return Object.entries(spots).map(([id, spot]) => {
+    let x, y;
+    if (spot.at) { const n = S.L.nodes[id]; x = n.x + 4; y = n.y + 2; }
+    else {
+      const label = $(`.elabel${sel("data-line", id)}`), path = $(`.line${sel("data-id", id)} path`);
+      const p = label ? S.L.labels[id] : path.getPointAtLength(path.getTotalLength() / 2);
+      x = p.x - (label ? label.offsetWidth / 2 + 5 : 0); y = p.y;
+    }
+    return spot.steps.map((i, n) => `<span class="num" data-num="${i}" style="left:${x - (spot.at ? 0 : (spot.steps.length - 1 - n) * 21) + (spot.at ? n * 21 : 0)}px;top:${y}px">${i + 1}</span>`).join("");
+  }).join("");
 }
 function stopFlow(write = true) {
   if (!S.flow) return;
@@ -508,8 +761,8 @@ function stopFlow(write = true) {
   document.body.classList.remove("flowing");
   $("#player").hidden = true;
   $$(".lit, .current").forEach((el) => el.classList.remove("lit", "current"));
-  $("#fx").innerHTML = "";
-  if (write && S.view) { renderSide(); writeHash(); }
+  $("#fx").innerHTML = $("#nums").innerHTML = "";
+  if (write && S.view) { renderSide(); camera(fitted(), 300); writeHash(); }
 }
 function goStep(i) {
   const F = S.flow;
@@ -524,10 +777,15 @@ function goStep(i) {
     if (s.line) { light(`.line${sel("data-id", s.line)}`); light(`.elabel${sel("data-line", s.line)}`); }
   });
   const s = steps[F.i];
-  $("#p-step").textContent = s.title;
-  $("#p-about").textContent = s.about || "";
+  $("#p-live").textContent = `${s.title}. ${s.about || ""}`;
   $("#p-count").textContent = `${F.i + 1} / ${steps.length}`;
-  $$("#p-dots button").forEach((b, k) => { b.className = k < F.i ? "done" : k === F.i ? "on" : ""; });
+  $$("#p-list li").forEach((li, k) => { li.className = k < F.i ? "done" : k === F.i ? "on" : ""; });
+  const list = $("#p-list"), on = $("#p-list .on");
+  list.scrollTop += Math.min(0, on.offsetTop - list.offsetTop - list.scrollTop) || Math.max(0, on.offsetTop + on.offsetHeight - list.offsetTop - list.scrollTop - list.clientHeight);
+  $$(".num").forEach((el) => { el.classList.toggle("lit", +el.dataset.num < F.i); el.classList.toggle("current", +el.dataset.num === F.i); });
+  $("#p-prev").disabled = F.i === 0;
+  $("#p-next").disabled = F.i === steps.length - 1;
+  if (S.code) { if (s.code && sourcesOf(s.code).length) openCode([s.code], 0, false); else closeCode(false); }
   $("#p-play").innerHTML = icon(F.playing ? "pause" : "play", 16);
   writeHash();
   const target = s.to || s.at;
@@ -536,20 +794,31 @@ function goStep(i) {
     $(`.line${sel("data-id", s.line)}`)?.classList.add("current");
     travel(s.line, s.from !== S.view.lines.find((l) => l.id === s.line).from, () => pulse(target));
   } else pulse(target);
-  if (F.playing) F.timer = setTimeout(() => (F.i < steps.length - 1 ? goStep(F.i + 1) : setPlaying(false)), 2700);
+  if (F.playing) F.timer = setTimeout(() => (F.i < steps.length - 1 ? goStep(F.i + 1) : setPlaying(false)), 2200 + 160 * `${s.title} ${s.about || ""}`.split(/\s+/).length);
 }
-function keepInSight(ids) {
-  const r = canvas.getBoundingClientRect(), z = S.z, top = 60, bottom = $("#player").offsetHeight + 30;
+/** Canvas area without panels: side panels on the right, sheets at the bottom. */
+function freeArea() {
+  const r = canvas.getBoundingClientRect(), area = { left: 0, top: 56, right: r.width, bottom: r.height };
+  if (document.body.matches(".embedded.side-open") && innerWidth > 760) area.left = 284;
+  for (const el of $$("#panel, #player, #code")) {
+    if (el.hidden) continue;
+    const p = el.getBoundingClientRect();
+    if (p.height >= r.height - 1) continue;
+    if (p.width > r.width * 0.7 || p.left - r.left < r.width * 0.3 && p.top - r.top > 80) area.bottom = Math.min(area.bottom, p.top - r.top);
+    else area.right = Math.min(area.right, p.left - r.left);
+  }
+  return area;
+}
+function keepInSight(ids, ms = 320) {
+  const a = freeArea(), z = S.z, pad = 14;
   const ns = ids.map((id) => S.L.nodes[id]).filter(Boolean);
   if (!ns.length) return;
   const x0 = Math.min(...ns.map((n) => n.x)) * z.k + z.x, x1 = Math.max(...ns.map((n) => n.x + n.w)) * z.k + z.x;
   const y0 = Math.min(...ns.map((n) => n.y)) * z.k + z.y, y1 = Math.max(...ns.map((n) => n.y + n.h)) * z.k + z.y;
-  if (x0 >= 8 && x1 <= r.width - 8 && y0 >= top && y1 <= r.height - bottom) return;
-  S.z.x += r.width / 2 - (x0 + x1) / 2;
-  S.z.y += (top + (r.height - bottom)) / 2 - (y0 + y1) / 2;
-  $("#stage").style.transition = "transform .35s ease";
-  applyZoom();
-  setTimeout(() => { $("#stage").style.transition = ""; }, 380);
+  // Smallest move into the free area, centred without enough room
+  const shift = (lo, hi, min, max) => (hi - lo > max - min ? (min + max - lo - hi) / 2 : lo < min ? min - lo : hi > max ? max - hi : 0);
+  const dx = shift(x0, x1, a.left + pad, a.right - pad), dy = shift(y0, y1, a.top + pad, a.bottom - pad);
+  if (dx || dy) camera({ k: z.k, x: z.x + dx, y: z.y + dy }, ms);
 }
 function setPlaying(on) {
   const F = S.flow;
@@ -595,15 +864,35 @@ function applyZoom() {
   canvas.style.backgroundPosition = `${x}px ${y}px`;
   canvas.style.backgroundSize = `${20 * k}px ${20 * k}px`;
   $("#zoom-pct").textContent = Math.round(k * 100) + "%";
+  $("#stage").classList.toggle("far", k < 0.62);
+  $("#stage").style.setProperty("--far", `${clamp(12.5 / k, 14, 26)}px`);
 }
-function fit() {
-  const r = canvas.getBoundingClientRect(), L = S.L;
-  if (!L) return;
-  const side = document.body.classList.contains("embedded") && document.body.classList.contains("side-open") ? 284 : 0;
-  const top = 56, bottom = S.flow ? $("#player").offsetHeight + 36 : 24, width = r.width - side;
-  const k = clamp(Math.min((width - 48) / L.w, (r.height - top - bottom) / L.h), S.flow ? 0.55 : 0.2, 1.2);
-  S.z = { k, x: side + (width - L.w * k) / 2, y: top + (r.height - top - bottom - L.h * k) / 2 };
+/** Animated move to a position and scale. */
+let cameraTimer = 0;
+function camera(z, ms = 0) {
+  const stage = $("#stage");
+  clearTimeout(cameraTimer);
+  stage.style.transition = ms ? `transform ${ms}ms cubic-bezier(.3, 0, .15, 1), opacity .18s` : "";
+  S.z = z;
   applyZoom();
+  if (ms) cameraTimer = setTimeout(() => { stage.style.transition = ""; }, ms + 30);
+}
+/** Position with one box across the canvas. */
+function closeUp(id) {
+  const r = canvas.getBoundingClientRect(), n = S.L.nodes[id], k = clamp(Math.min(r.width / n.w, r.height / n.h) * 0.8, 0.5, 4);
+  return { k, x: r.width / 2 - (n.x + n.w / 2) * k, y: r.height / 2 - (n.y + n.h / 2) * k };
+}
+function fitted() {
+  const a = freeArea(), L = S.L, width = a.right - a.left, height = a.bottom - a.top - 20;
+  const k = clamp(Math.min((width - 40) / L.w, height / L.h), S.flow ? (narrow.matches ? 0.62 : 0.85) : 0.2, 1.15);
+  return { k, x: a.left + Math.max(0, (width - L.w * k) / 2), y: a.top + Math.max(0, (height - L.h * k) / 2) };
+}
+function fit(ms = 220) {
+  if (!S.L) return;
+  camera(fitted(), ms);
+  S.fitted = S.z.k;
+  const step = S.flow?.flow.steps[S.flow.i];
+  if (step || S.selected) keepInSight(step ? [step.from, step.to, step.at] : [S.selected], ms);
 }
 function zoomAt(factor, cx, cy) {
   const z = S.z, k = clamp(z.k * factor, 0.2, 3);
@@ -611,13 +900,37 @@ function zoomAt(factor, cx, cy) {
   S.z = { k, x: cx - ((cx - z.x) * k) / z.k, y: cy - ((cy - z.y) * k) / z.k };
   applyZoom();
 }
+/** Zoom past the limits: into the linked box under the pointer, or out to the parent view. */
+let hold = 0;
+function zoomThrough(factor, cx, cy) {
+  if (S.flow || S.code) return false;
+  const r = canvas.getBoundingClientRect(), k = S.z.k * factor;
+  let target = null;
+  if (factor > 1 && k > Math.max(2, S.fitted * 1.8)) {
+    const box = document.elementsFromPoint(cx + r.left, cy + r.top).map((el) => el.closest(".box, .group")).find(Boolean);
+    target = box && S.view.links[box.dataset.id];
+  } else if (factor < 1 && k < S.fitted * 0.6) {
+    const root = maps[S.view.map].views[0];
+    target = S.view.parent || (S.view !== root && root.id);
+  }
+  if (!target || !views[target]) return false;
+  hold = performance.now() + 700;
+  show(target);
+  return true;
+}
 canvas.addEventListener("wheel", (e) => {
+  if (e.target.closest("#panel, #player, #code, #side")) return;
   e.preventDefault();
+  const now = performance.now();
+  if (now < hold) { hold = Math.max(hold, now + 140); return; }
   const r = canvas.getBoundingClientRect();
-  if (e.ctrlKey || e.metaKey || Math.abs(e.deltaY) > Math.abs(e.deltaX)) zoomAt(Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)), e.clientX - r.left, e.clientY - r.top);
+  if (e.ctrlKey || e.metaKey || Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+    const factor = Math.exp(-clamp(e.deltaY, -240, 240) * (e.ctrlKey ? 0.01 : 0.0015)), x = e.clientX - r.left, y = e.clientY - r.top;
+    if (!zoomThrough(factor, x, y)) zoomAt(factor, x, y);
+  }
   else { S.z.x -= e.deltaX; applyZoom(); }
 }, { passive: false });
-let drag = null;
+let drag = null, dragged = false;
 const touches = new Map();
 let pinch = null;
 canvas.addEventListener("pointerdown", (e) => {
@@ -630,9 +943,8 @@ canvas.addEventListener("pointerdown", (e) => {
       return;
     }
   }
-  if (e.button !== 0 || e.target.closest(".box, button, #player, #panel, #topbar, #side, .elabel")) return;
-  drag = { x: e.clientX, y: e.clientY, zx: S.z.x, zy: S.z.y, moved: false };
-  canvas.setPointerCapture(e.pointerId);
+  if (e.button !== 0 || e.target.closest("button, #player, #panel, #code, #topbar, #side")) return;
+  drag = { x: e.clientX, y: e.clientY, zx: S.z.x, zy: S.z.y, moved: false, box: e.target.closest(".box") };
 });
 const endTouch = (e) => { touches.delete(e.pointerId); if (touches.size < 2) pinch = null; };
 canvas.addEventListener("pointercancel", endTouch);
@@ -640,13 +952,16 @@ canvas.addEventListener("pointermove", (e) => {
   if (pinch && touches.has(e.pointerId)) {
     touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
     const [a, b] = [...touches.values()], d = Math.hypot(a.x - b.x, a.y - b.y), r = canvas.getBoundingClientRect();
-    zoomAt(d / pinch.d, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top);
+    const factor = d / pinch.d, x = (a.x + b.x) / 2 - r.left, y = (a.y + b.y) / 2 - r.top;
+    if (zoomThrough(factor, x, y)) { touches.clear(); pinch = null; return; }
+    zoomAt(factor, x, y);
     pinch.d = d;
     return;
   }
   if (!drag) return;
   const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
   if (!drag.moved && Math.hypot(dx, dy) < 4) return;
+  if (!drag.moved) { try { canvas.setPointerCapture(e.pointerId); } catch { /* pointer released */ } }
   drag.moved = true;
   canvas.classList.add("panning");
   S.z.x = drag.zx + dx;
@@ -655,9 +970,16 @@ canvas.addEventListener("pointermove", (e) => {
 });
 canvas.addEventListener("pointerup", (e) => {
   endTouch(e);
-  if (drag && !drag.moved) closePanel();
+  if (drag && !drag.moved && !drag.box) { closePanel(); closeCode(); }
+  if (drag?.moved) { dragged = true; setTimeout(() => { dragged = false; }, 0); }
   drag = null;
   canvas.classList.remove("panning");
+});
+
+canvas.addEventListener("pointerover", (e) => {
+  if (e.pointerType === "touch" || S.selected || S.flow || drag) return;
+  const box = e.target.closest(".box");
+  near(box?.dataset.id, !!box);
 });
 
 // ── Palette ────────────────────────────────────────────────────────
@@ -668,9 +990,11 @@ function paletteItems() {
     ...view.flows.map((flow) => ({ icon: "play", name: flow.title, hint: view.title, type: "Flow", run: () => show(view.id, { flow: flow.id }) })),
     ...Object.keys(MAP.layouts.wide[view.id].nodes).map((id) => {
       const r = maps[view.map].records[id];
-      return { icon: r.icon, name: r.name, hint: view.title, text: r.sub, type: "Box", run: async () => { if (S.view !== view) await show(view.id); openPanel(id); pulse(id); } };
+      return { icon: r.icon, name: r.name, hint: view.title, text: [r.sub, ...(r.rows?.items || []).map((row) => row.name)].join(" "), type: "Box", run: async () => { if (S.view !== view) await show(view.id); openPanel(id); pulse(id); } };
     }),
-  ]);
+  ]).concat(Object.keys(MAP.code?.files || {}).map((path) => ({
+    icon: "file-code", name: path.split("/").pop(), hint: path.split("/").slice(0, -1).join("/"), type: "File", run: () => { MAP.code.refs[path] ||= [{ path }]; openCode([path]); },
+  })));
 }
 function renderHits() {
   const words = $("#q").value.toLowerCase().split(/\s+/).filter(Boolean);
@@ -712,11 +1036,14 @@ $("#palette").addEventListener("click", (e) => {
 
 // ── Clicks and keys ────────────────────────────────────────────────
 document.addEventListener("click", (e) => {
-  const t = e.target.closest("[data-open-view], [data-flow], [data-select], [data-field], [data-goto], .box, button");
-  if (!t) return;
+  const t = e.target.closest("[data-open-view], [data-flow], [data-select], [data-field], [data-goto], [data-code], [data-code-ref], [data-tab], .box, button");
+  if (!t || dragged) return;
   if (t.dataset.openView) { if (!document.body.classList.contains("embedded")) document.body.classList.remove("side-open"); return show(t.dataset.openView); }
   if (t.dataset.flow) { if (!document.body.classList.contains("embedded")) document.body.classList.remove("side-open"); return startFlow(t.dataset.flow, +(t.dataset.step || 0)); }
-  if (t.dataset.goto) return goStep(+t.dataset.goto);
+  if (t.dataset.goto) { setPlaying(false); return goStep(+t.dataset.goto); }
+  if (t.dataset.code) return openCode([rec(t.dataset.code).fields[t.dataset.codeField || "Code"]], +(t.dataset.codeAt || 0));
+  if (t.dataset.codeRef) { if (S.flow) setPlaying(false); return openCode([t.dataset.codeRef]); }
+  if (t.dataset.tab) { S.code.at = +t.dataset.tab; return showSource(); }
   if (t.dataset.select) { openPanel(t.dataset.select); return pulse(t.dataset.select); }
   if (t.dataset.field) {
     const same = S.filter && S.filter.field === t.dataset.field && S.filter.value === t.dataset.value;
@@ -726,21 +1053,26 @@ document.addEventListener("click", (e) => {
   }
   if (t.classList.contains("box")) { if (S.flow) stopFlow(); return openPanel(t.dataset.id); }
   const actions = {
-    search: openPalette, "zoom-in": () => zoomAt(1.2), "zoom-out": () => zoomAt(1 / 1.2), fit, theme: toggleTheme,
+    search: openPalette, "zoom-in": () => zoomAt(1.2), "zoom-out": () => zoomAt(1 / 1.2), fit: () => fit(), theme: toggleTheme,
+    "c-close": () => closeCode(), "c-copy": copyCode,
+    "c-wrap": () => $("#c-wrap").setAttribute("aria-pressed", $("#code").classList.toggle("wrap")),
     "p-close": () => stopFlow(), "p-prev": () => goStep(S.flow.i - 1), "p-next": () => goStep(S.flow.i + 1),
-    "p-play": () => setPlaying(!S.flow.playing), "panel-close": closePanel,
+    "p-play": () => setPlaying(!S.flow.playing), "panel-close": () => closePanel(),
     "clear-filter": () => { S.filter = null; applyFilter(); },
     menu: () => { document.body.classList.toggle("side-open"); },
     download: () => post({ type: "map-download" }),
   };
   actions[t.id]?.();
 });
-canvas.addEventListener("dblclick", (e) => {
-  if (e.target.closest("button")) return;
-  const box = e.target.closest(".box, .group");
-  const link = box && S.view.links[box.dataset.id];
-  if (link && views[link]) show(link);
-});
+// Double click on a linked box. The panel of the first click may cover the box.
+let lastBox = null;
+canvas.addEventListener("click", (e) => {
+  const link = e.detail === 2 && lastBox && S.view.links[lastBox];
+  lastBox = e.detail === 1 && !e.target.closest(".act") ? e.target.closest(".box, .group")?.dataset.id : null;
+  if (!views[link]) return;
+  e.stopPropagation();
+  show(link);
+}, true);
 document.addEventListener("keydown", (e) => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); return openPalette(); }
   if (e.ctrlKey || e.metaKey || e.altKey || $("#palette").open) return;
@@ -748,12 +1080,13 @@ document.addEventListener("keydown", (e) => {
   if (S.flow && e.key === "ArrowRight") return goStep(S.flow.i + 1);
   if (S.flow && e.key === "ArrowLeft") return goStep(S.flow.i - 1);
   if (S.flow && e.key === " ") { e.preventDefault(); return setPlaying(!S.flow.playing); }
-  if (e.key === "Escape") return S.flow ? stopFlow() : closePanel();
+  if (e.key === "Escape") return S.code ? closeCode() : S.flow ? stopFlow() : closePanel();
+  if (e.key === "Backspace" && S.view !== maps[S.view.map].views[0]) return show(S.view.parent || maps[S.view.map].views[0].id);
   if (e.key === "f" || e.key === "F") return fit();
   if (e.key === "+" || e.key === "=") return zoomAt(1.2);
   if (e.key === "-") return zoomAt(1 / 1.2);
 });
-window.addEventListener("resize", () => S.L && fit());
+window.addEventListener("resize", () => S.L && fit(0));
 narrow.addEventListener("change", () => S.view && show(S.view.id, { push: false }));
 
 // ── Theme, URL state, host messages ────────────────────────────────────
@@ -772,6 +1105,8 @@ let lastHash = null;
 function writeHash(push = false) {
   const p = new URLSearchParams({ v: S.view.id });
   if (S.flow) { p.set("f", S.flow.flow.id); p.set("s", String(S.flow.i + 1)); }
+  else if (S.selected) p.set("b", S.selected);
+  if (S.code) p.set("c", S.code.sources[S.code.at].ref);
   lastHash = "#" + p.toString();
   if (START) return post({ type: "map-route", hash: p.toString(), push });
   try { history[push ? "pushState" : "replaceState"](null, "", lastHash); } catch { /* restricted frame */ }
@@ -780,7 +1115,7 @@ function route(hash) {
   if (hash === lastHash) return; // popstate and hashchange on Back
   lastHash = hash;
   const h = new URLSearchParams(hash.replace(/^#/, ""));
-  show(h.get("v") || MAP.maps[0].views[0].id, { flow: h.get("f"), step: Math.max(0, (+h.get("s") || 1) - 1), push: false });
+  show(h.get("v") || MAP.maps[0].views[0].id, { flow: h.get("f"), step: Math.max(0, (+h.get("s") || 1) - 1), box: h.get("b"), code: h.get("c"), play: !!START?.play, push: false });
 }
 window.addEventListener("popstate", () => route(location.hash));
 window.addEventListener("hashchange", () => route(location.hash));
@@ -820,11 +1155,12 @@ async function unpack(b64) {
   }
   document.title = MAP.title;
   $("#map-title").textContent = MAP.title;
-  for (const [id, name] of [["zoom-in", "plus"], ["zoom-out", "minus"], ["fit", "maximize"], ["p-close", "x"], ["p-prev", "chevron-left"], ["p-next", "chevron-right"], ["menu", "panel-left"], ["search", "search"], ["download", "download"]]) $("#" + id).innerHTML = icon(name, 15);
+  for (const [id, name] of [["zoom-in", "plus"], ["zoom-out", "minus"], ["fit", "maximize"], ["p-close", "x"], ["p-prev", "chevron-left"], ["p-next", "chevron-right"], ["menu", "panel-left"], ["search", "search"], ["download", "download"], ["c-close", "x"], ["c-copy", "copy"], ["c-wrap", "wrap-text"], ["c-link", "external-link"]]) $("#" + id).innerHTML = icon(name, 15);
   $("#download").hidden = !START;
   paintIcons();
   paintTheme();
   for (const b of $$("button[title]")) if (!b.getAttribute("aria-label")) b.setAttribute("aria-label", b.title);
+  if (narrow.matches) { $("#code").classList.add("wrap"); $("#c-wrap").setAttribute("aria-pressed", "true"); }
   $("#loading").remove();
   $("#app").hidden = false;
   route(START ? "#" + (START.hash || "") : location.hash);

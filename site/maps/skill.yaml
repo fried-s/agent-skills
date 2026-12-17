@@ -3,11 +3,11 @@ icon: compass
 about: Request to HTML output
 records:
   user: {name: User, icon: user, sub: Map request, fields: {Kind: Person}}
-  agent: {name: AI agent, icon: bot, sub: Skill execution, about: 'Claude Code, Codex, Cursor or another skill-compatible agent', fields: {Kind: Agent}}
-  source: {name: Source code and docs, icon: folder-code, sub: Input, about: Source of all records and lines, fields: {Kind: Database}}
+  agent: {name: AI agent, icon: bot, sub: Skill execution, about: Any agent with skill support, fields: {Kind: Agent}}
+  source: {name: Source, icon: folder-open, sub: Code or documents, about: 'Repository, documents or conversation', fields: {Kind: Database}}
   yaml: {name: map.yaml, icon: file-text, sub: Map definition, about: 'Records, views, lines and flows', fields: {Kind: File}}
   build: {name: build-map.mjs, icon: hammer, sub: Validation and layout, about: 'Schema validation, ELK layout, HTML output', fields: {Kind: Service}}
-  page: {name: maps.html, icon: map, sub: Self-contained output, about: 'Viewer, layouts and icons in one file', fields: {Kind: File}}
+  page: {name: maps.html, icon: map, sub: Self-contained output, about: 'Viewer, layouts, icons and source code in one file', fields: {Kind: File}}
 views:
 - id: overview
   title: Skill workflow

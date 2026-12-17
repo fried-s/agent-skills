@@ -1,8 +1,8 @@
 - name: interactive-maps
-  about: System maps as a single HTML file, built from YAML or JSON
-  use: [Architecture, Data model, Process, Codebase]
+  about: Interactive maps as a single HTML file, with or without source code
+  use: [Architecture, Data model, Codebase, Use case, Process, Organisation]
   not: Geographic maps, static diagrams
-  files: [SKILL.md, references/map-format.md, references/code-generation.md, examples/web-shop.yaml]
+  files: [SKILL.md, references/map-format.md, references/code-generation.md, examples/web-shop.yaml, examples/organisation.yaml]
   needs: Node.js 20+
 - name: taste
   about: Minimal style for wording and design

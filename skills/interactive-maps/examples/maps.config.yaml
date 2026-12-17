@@ -1,5 +1,6 @@
 title: Web shop maps
-code_url: https://github.com/example/shop/blob/main/{path}
+code_root: shop
+code_url: https://github.com/friett/agent-skills/blob/main/skills/interactive-maps/examples/shop/{path}
 filters: [Kind, Owner]
 tones:
   Person: external

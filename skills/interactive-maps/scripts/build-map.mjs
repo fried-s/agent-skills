@@ -7,17 +7,18 @@ import { basename, dirname, extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { parse } from 'yaml';
+import { embedCode } from './code.mjs';
 import { MapError, checkLinks, normalise } from './core/spec.mjs';
 
 const USAGE = `Usage: node build-map.mjs <map files> [options]
 
-  --config <file>  Title, accent, code_url, filters, tones
+  --config <file>  Title, accent, code_root, code_url, filters, tones
   --out <file>     HTML output (default: maps.html)
   --json <file>    JSON export of the validated maps
-  --check          Validation only
+  --check          Validation only, code references included
   --help           Usage`;
 const VIEWER = resolve(dirname(fileURLToPath(import.meta.url)), '../assets/viewer.html');
-const CONFIG_KEYS = ['title', 'accent', 'code_url', 'filters', 'tones'];
+const CONFIG_KEYS = ['title', 'accent', 'code_root', 'code_url', 'filters', 'tones'];
 const TONES = ['external', 'infra', 'data', 'app'];
 
 function exit(message, code = 1) {
@@ -73,8 +74,11 @@ function load({ files, config: configFile }) {
     return normalise(raw, String(raw?.id ?? basename(file, extname(file))));
   }));
   if (!problems.length) attempt(() => checkLinks(maps));
+  const code = !problems.length && config.code_root
+    ? attempt(() => embedCode(maps, resolve(dirname(configFile), config.code_root)))
+    : null;
   if (problems.length) exit(`Invalid maps\n${problems.join('\n')}`);
-  return { config, maps };
+  return { config, maps, code };
 }
 
 function commit(cwd) {
@@ -105,7 +109,7 @@ const opts = options();
 if (opts.help) { console.log(USAGE); process.exit(0); }
 if (!opts.files.length) exit(USAGE, 2);
 
-const { config, maps } = load(opts);
+const { config, maps, code } = load(opts);
 const bundle = {
   title: config.title ?? (maps.length === 1 ? maps[0].title : 'Maps'),
   accent: config.accent ?? null,
@@ -113,10 +117,11 @@ const bundle = {
   filters: config.filters ?? null,
   tones: config.tones ?? null,
   built: { date: new Date().toISOString().slice(0, 10), commit: commit(dirname(resolve(opts.files[0]))) },
+  code,
   maps,
 };
 const views = maps.flatMap((map) => map.views);
-const summary = `${maps.length} maps, ${views.length} views, ${views.flatMap((view) => view.flows).length} flows`;
+const summary = `${maps.length} maps, ${views.length} views, ${views.flatMap((view) => view.flows).length} flows${code ? `, ${Object.keys(code.files).length} code files` : ''}`;
 
 if (opts.json) write(opts.json, JSON.stringify(bundle));
 if (opts.check) {

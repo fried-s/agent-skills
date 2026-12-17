@@ -51,3 +51,10 @@ test('broken view link', () => {
 test('duplicate map id', () => {
   assert.throws(() => checkLinks([normalise(map(), 'm'), normalise(map(), 'm')]), /duplicate map id/);
 });
+
+test('direction and rows', () => {
+  assert.throws(() => normalise(map({ direction: 'up' }), 'm'), /direction "up"/);
+  assert.throws(() => normalise(map({ rows: 0 }), 'm'), /positive whole number/);
+  const { views: [view] } = normalise(map({ direction: 'down', rows: 4 }), 'm');
+  assert.deepEqual([view.direction, view.rows], ['down', 4]);
+});

@@ -1,7 +1,9 @@
 // View layout with ELK (elkjs). Environment: Node or browser.
 
-export const BOX_W = 214;
-export const BOX_H = 62;
+const BOX_W = { min: 184, max: 300 };
+const BOX_H = 64;
+const ROW_H = 22;
+const PHONE = { w: 366, h: 700 };
 const GROUP_HEADER = 46;
 
 const ROOT_OPTIONS = {
@@ -15,6 +17,8 @@ const ROOT_OPTIONS = {
   'elk.spacing.edgeEdge': '12',
   'elk.layered.spacing.edgeNodeBetweenLayers': '24',
   'elk.layered.nodePlacement.strategy': 'NETWORK_SIMPLEX',
+  'elk.layered.cycleBreaking.strategy': 'MODEL_ORDER',
+  'elk.layered.considerModelOrder.strategy': 'NODES_AND_EDGES',
   'elk.layered.crossingMinimization.strategy': 'LAYER_SWEEP',
   'elk.padding': '[top=30,left=30,bottom=30,right=30]',
 };
@@ -23,13 +27,42 @@ const labelWidth = (label) => label.length * 6 + 16;
 const layerGap = (lines) => Math.max(56, ...lines.filter((line) => line.label).map((line) => labelWidth(line.label) + 28));
 const packed = (ratio, gap) => ({ 'elk.algorithm': 'rectpacking', 'elk.aspectRatio': String(ratio), 'elk.spacing.nodeNode': String(gap) });
 
-function toElk(node) {
-  if (typeof node === 'string') return { id: node, width: BOX_W, height: BOX_H };
+/** Text width estimate, independent of the installed font. */
+const textWidth = (text, size) => size * [...String(text ?? '')].reduce((sum, c) => sum + (/[\siljtf.,:'|()]/.test(c) ? 0.34 : /[A-Zmw@]/.test(c) ? 0.74 : 0.58), 0);
+
+/** One box width per view, from the longest text. */
+function boxWidth(view, records, ids) {
+  const widths = ids.map((id) => {
+    const record = records[id];
+    const actions = (view.links[id] ? 1 : 0) + (record.fields?.Code ? 1 : 0);
+    const icons = 74 + (actions && 9 + 29 * actions);
+    const rows = view.rows ? (record.rows?.items ?? []).slice(0, view.rows) : [];
+    return Math.max(
+      icons + Math.max(textWidth(record.name, 14), textWidth(record.sub, 12)),
+      ...rows.map((row) => 48 + textWidth(row.name, 12.5) + textWidth(row.type, 12)),
+    );
+  });
+  return Math.round(Math.min(BOX_W.max, Math.max(BOX_W.min, ...widths)));
+}
+
+function boxHeight(view, record) {
+  const count = view.rows ? record.rows?.items?.length ?? 0 : 0;
+  if (!count) return BOX_H;
+  return BOX_H + 12 + ROW_H * (Math.min(count, view.rows) + (count > view.rows ? 1 : 0));
+}
+
+const leaves = (nodes) => nodes.flatMap((node) => (typeof node === 'string' ? [node] : leaves(node.nodes)));
+
+function toElk(node, view, records, width) {
+  if (typeof node === 'string') return { id: node, width, height: boxHeight(view, records[node]) };
+  const header = 90 + textWidth(records[node.id].name, 13) + textWidth(records[node.id].sub, 12);
   return {
     id: node.id,
-    children: node.nodes.map(toElk),
+    children: node.nodes.map((child) => toElk(child, view, records, width)),
     layoutOptions: {
-      'elk.padding': '[top=52,left=22,bottom=22,right=22]',
+      'elk.padding': '[top=54,left=22,bottom=22,right=22]',
+      'elk.nodeSize.constraints': 'MINIMUM_SIZE',
+      'elk.nodeSize.minimum': `(${Math.round(Math.min(header, 420))}, 0)`,
       ...(node.grid && packed(node.grid, 18)),
     },
   };
@@ -38,23 +71,24 @@ function toElk(node) {
 const r = (n) => Math.round(n);
 
 /** Box positions, line routes as [x, y, x, y, …] and label positions of one view. */
-export async function layoutView(elk, view, direction = 'RIGHT') {
+export async function layoutView(elk, view, records, direction = 'RIGHT') {
+  const width = boxWidth(view, records, leaves(view.nodes));
   const out = await elk.layout({
     id: '__root',
     layoutOptions: {
       ...ROOT_OPTIONS,
       'elk.direction': direction,
-      'elk.layered.spacing.nodeNodeBetweenLayers': String(direction === 'DOWN' ? 44 : layerGap(view.lines)),
+      'elk.layered.spacing.nodeNodeBetweenLayers': String(direction === 'DOWN' ? 52 : layerGap(view.lines)),
       ...(view.grid && packed(view.grid, 28)),
     },
-    children: view.nodes.map(toElk),
+    children: view.nodes.map((node) => toElk(node, view, records, width)),
     edges: view.lines.map((l) => ({ id: l.id, sources: [l.from], targets: [l.to] })),
   });
   const nodes = {};
   const edges = {};
   const walk = (n, depth) => {
     for (const c of n.children ?? []) {
-      const box = { x: r(c.x ?? 0), y: r(c.y ?? 0), w: r(c.width ?? BOX_W), h: r(c.height ?? BOX_H), depth };
+      const box = { x: r(c.x ?? 0), y: r(c.y ?? 0), w: r(c.width ?? 0), h: r(c.height ?? 0), depth };
       if (c.children?.length) box.group = 1;
       nodes[c.id] = box;
       walk(c, depth + 1);
@@ -70,12 +104,16 @@ export async function layoutView(elk, view, direction = 'RIGHT') {
   return layout;
 }
 
-/** Layouts of all views by view id: `wide` for desktop, `tall` for phone. */
+const phoneScale = (layout) => Math.min(PHONE.w / layout.w, PHONE.h / layout.h);
+
+/** Layouts of all views by view id: `wide` for desktop, `tall` for phone, with the direction of the largest scale. */
 export async function layoutAll(elk, bundle) {
   const layouts = { wide: {}, tall: {} };
-  for (const view of bundle.maps.flatMap((map) => map.views)) {
-    layouts.wide[view.id] = await layoutView(elk, view);
-    layouts.tall[view.id] = await layoutView(elk, view, 'DOWN');
+  for (const { records, views } of bundle.maps) for (const view of views) {
+    const right = await layoutView(elk, view, records, 'RIGHT');
+    const down = await layoutView(elk, view, records, 'DOWN');
+    layouts.wide[view.id] = view.direction === 'down' ? down : right;
+    layouts.tall[view.id] = phoneScale(right) > phoneScale(down) ? right : down;
   }
   return layouts;
 }

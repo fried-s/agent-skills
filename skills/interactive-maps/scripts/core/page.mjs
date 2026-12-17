@@ -4,7 +4,7 @@
 export const UI_ICONS = [
   'map', 'layers', 'workflow', 'filter', 'play', 'pause', 'chevron-left', 'chevron-right', 'x', 'plus', 'minus',
   'maximize', 'sun', 'moon', 'panel-left', 'arrow-down-right', 'arrow-right', 'arrow-left', 'corner-down-right',
-  'box', 'search', 'download',
+  'box', 'search', 'download', 'code', 'file-code', 'file-text', 'copy', 'check', 'external-link', 'wrap-text', 'chevron-down',
 ];
 
 const pascal = (name) => name.replace(/(^|-)([a-z0-9])/g, (_, __, c) => c.toUpperCase());
@@ -39,7 +39,7 @@ export async function gzipBase64(text) {
   return btoa(bin);
 }
 
-/** HTML page. `start`, embedded pages only: { embedded: true, hash, theme }. */
+/** HTML page. `start`, embedded pages only: { embedded: true, hash, theme, play }. */
 export async function buildPage(template, { bundle, layouts, icons }, start = null) {
   const payload = await gzipBase64(JSON.stringify({ ...bundle, layouts, icons }));
   const title = String(bundle.title ?? 'Maps').replace(/</g, '&lt;');

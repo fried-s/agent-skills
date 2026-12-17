@@ -1,7 +1,7 @@
 """Headless browser test of a built maps page.
 
 Usage: uv run --with playwright python check-map.py maps.html [--out shots] [--theme dark] [--channel chrome]
-Scope: line ends, box overlap, label overlap, minimum zoom, flow playback, search, console errors
+Scope: line ends, box overlap, label overlap, minimum zoom, flow playback, search, code reader, console errors
 Viewports: desktop and phone
 Output: one screenshot per view and viewport, exit code 1 on failure
 """
@@ -40,7 +40,7 @@ LAYOUT_PROBLEMS = """() => {
 
 def check_view(page, view: str, shot: Path) -> list[str]:
     page.evaluate(f"show({json.dumps(view)})")
-    page.wait_for_timeout(250)
+    page.wait_for_timeout(450)
     problems = page.evaluate(LAYOUT_PROBLEMS)
     zoom = round(page.evaluate("S.z.k") * 100)
     if zoom < MIN_ZOOM:
@@ -57,6 +57,18 @@ def check_palette(page, name: str) -> list[str]:
     panel = page.inner_text("#panel h3") if page.is_visible("#panel") else None
     page.keyboard.press("Escape")
     return [] if panel else [f"search: no result for {name}"]
+
+
+def check_code(page) -> list[str]:
+    """Every embedded reference: visible reader, highlighted lines for a range."""
+    return page.evaluate("""() => Object.entries(MAP.code?.refs ?? {}).flatMap(([ref, [source]]) => {
+      openCode([ref], 0, false);
+      const lines = document.querySelectorAll('#c-body .ln').length, marked = document.querySelectorAll('#c-body .hl').length;
+      const expected = source.from ? source.to - source.from + 1 : 0;
+      const open = !document.querySelector('#code').hidden;
+      closeCode(false);
+      return open && lines && marked === expected ? [] : [`code reader: ${ref}`];
+    })""")
 
 
 def check_flow(page, view: str, flow: str, steps: int) -> list[str]:
@@ -96,6 +108,7 @@ def main() -> int:
                 for flow, steps in flows:
                     found += check_flow(page, view, flow, steps)
             found += check_palette(page, page.evaluate("Object.values(MAP.maps[0].records)[0].name"))
+            found += check_code(page)
             problems += [f"{device}: {problem}" for problem in found]
         browser.close()
 

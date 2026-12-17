@@ -23,14 +23,17 @@ const { buildPage, iconMarkup, iconNames } = await tool('page.mjs');
 
 const read = (path) => readFileSync(resolve(ROOT, path), 'utf8');
 const config = parse(read('site/maps/config.yaml'));
-const maps = ['site/maps/skill.yaml', 'site/maps/web-page.yaml', 'skills/interactive-maps/examples/web-shop.yaml']
+const maps = ['site/maps/skill.yaml', 'site/maps/web-page.yaml', 'skills/interactive-maps/examples/web-shop.yaml', 'skills/interactive-maps/examples/organisation.yaml']
   .map((file) => normalise(parse(read(file)), basename(file, '.yaml')));
 checkLinks(maps);
-const bundle = { title: config.title, accent: config.accent, codeUrl: null, filters: config.filters, tones: null, built: null, maps };
+const { embedCode } = await import(pathToFileURL(resolve(SKILL, 'scripts/code.mjs')));
+const shop = parse(read('skills/interactive-maps/examples/maps.config.yaml'));
+const code = embedCode(maps, resolve(SKILL, 'examples', shop.code_root));
+const bundle = { title: config.title, accent: config.accent, codeUrl: shop.code_url, code, filters: config.filters, tones: null, built: null, maps };
 const marks = iconMarkup(icons, iconNames(bundle));
 const viewer = read('skills/interactive-maps/assets/viewer.html');
 
-const start = { embedded: true, hash: 'v=skill/overview', theme: 'light' };
+const start = { embedded: true, hash: 'v=skill/overview', theme: 'light', play: true };
 const layouts = await layoutAll(new ELK(), bundle);
 const openSidebar = 'if (innerWidth > 1100) document.body.classList.add("side-open");';
 const page = (options) => buildPage(options ? viewer.replace(openSidebar, '') : viewer, { bundle, layouts, icons: marks }, options);
@@ -121,7 +124,7 @@ const install = (skill) => {
 
 const layout = read('site/layout.html');
 // New address per change: no old style with a new page
-const version = createHash('sha256').update(read('site/style.css') + read('site/site.js')).digest('hex').slice(0, 8);
+const version = createHash('sha256').update(read('site/style.css') + read('site/site.js') + embed).digest('hex').slice(0, 8);
 const render = (values) => layout.replace(/\{\{(\w+)\}\}/g, (_, key) => {
   const value = { site: SITE, repo: REPO, github: ICON.github, version, ...values }[key];
   if (value === undefined) throw new Error(`layout.html: no value for ${key}`);
@@ -138,7 +141,7 @@ write('maps.html', full);
 write('embed.html', embed);
 for (const file of ['icon.svg', 'style.css', 'site.js', 'fonts/instrument-serif.woff2', 'fonts/inter.woff2']) write(file, readFileSync(resolve(HERE, file)));
 
-const about = 'Open-source agent skills for system maps, wording and design';
+const about = 'Open-source agent skills for interactive maps, wording and design';
 const row = (skill) => `      <li>
         <a class="item" href="${skill.name}/">
           <div><h2>${skill.name}</h2><p>${esc(skill.about)}</p><p class="for">${skill.use.join(', ')}</p></div>
@@ -154,7 +157,7 @@ write('index.html', render({
     <div class="hero">
       <div>
         <h1>Agent skills</h1>
-        <p class="role">System maps, wording and design</p>
+        <p class="role">Interactive maps, wording and design</p>
         <ul class="agents" aria-label="Agents">${AGENTS.map(({ name, svg }) => `<li role="img" aria-label="${name}">${svg}</li>`).join('')}</ul>
       </div>
       <div>

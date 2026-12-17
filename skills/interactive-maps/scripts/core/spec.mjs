@@ -6,14 +6,15 @@ const SHAPES = {
   map: { required: ['title', 'records', 'views'], optional: ['id', 'icon', 'about'] },
   record: { required: ['name'], optional: ['sub', 'icon', 'about', 'badge', 'fields', 'rows'] },
   rows: { required: ['items'], optional: ['title'] },
-  row: { required: ['name'], optional: ['type', 'note'] },
-  view: { required: ['id', 'title', 'nodes'], optional: ['about', 'lines', 'links', 'flows', 'grid'] },
+  row: { required: ['name'], optional: ['type', 'note', 'code'] },
+  view: { required: ['id', 'title', 'nodes'], optional: ['about', 'lines', 'links', 'flows', 'grid', 'direction', 'rows'] },
   group: { required: ['id', 'nodes'], optional: ['grid'] },
   flow: { required: ['id', 'title', 'steps'], optional: ['about'] },
-  step: { required: ['title'], optional: ['go', 'at', 'about'] },
+  step: { required: ['title'], optional: ['go', 'at', 'about', 'code'] },
 };
 const WORD_LIMITS = { name: 6, title: 8, sub: 6, about: 20, note: 10 };
 const LABEL_WORDS = 3;
+const DIRECTIONS = ['right', 'down'];
 const SENTENCE = /[.!?]$|[.!?]\s+\p{Lu}/u;
 const LINE = /^\s*([\w.:-]+)\s*->\s*([\w.:-]+)\s*(?::\s*(.+))?$/;
 
@@ -24,6 +25,9 @@ export function parseLine(text) {
   const match = LINE.exec(String(text));
   return match && { from: match[1], to: match[2], label: match[3] ?? null };
 }
+
+/** Path list of a `Code` or `Docs` field. */
+export const paths = (value) => String(value ?? '').split(',').map((path) => path.trim()).filter(Boolean);
 
 /** Box ids of a view, groups included, depth first. */
 export function nodeIds(nodes) {
@@ -82,6 +86,8 @@ export function normalise(raw, mapId) {
   const normaliseView = (view, i) => {
     const path = [view?.id ?? `view ${i + 1}`];
     if (!check(path, 'view', view)) return null;
+    if (view.direction != null && !DIRECTIONS.includes(view.direction)) fail(path, `direction "${view.direction}", expected ${DIRECTIONS.join(' or ')}`);
+    if (view.rows != null && !(Number.isInteger(view.rows) && view.rows > 0)) fail(path, 'rows: positive whole number required');
     checkNodes(path, view.nodes);
     const ids = nodeIds(Array.isArray(view.nodes) ? view.nodes : []);
     if (!ids.length) fail(path, 'no boxes');
@@ -107,7 +113,7 @@ export function normalise(raw, mapId) {
     const normaliseStep = (flowPath) => (step, n) => {
       const stepPath = [...flowPath, n + 1];
       if (!check(stepPath, 'step', step)) return null;
-      const text = { title: step.title, about: step.about ?? null };
+      const text = { title: step.title, about: step.about ?? null, ...(step.code && { code: String(step.code) }) };
       if ((step.go == null) === (step.at == null)) { fail(stepPath, 'exactly one of "go" and "at" required'); return null; }
       if (step.at != null) {
         if (!ids.includes(step.at)) fail(stepPath, `box "${step.at}" not in view`);
@@ -129,7 +135,8 @@ export function normalise(raw, mapId) {
 
     return {
       id: `${mapId}/${view.id}`, map: mapId, title: view.title, about: view.about ?? null,
-      nodes: view.nodes, lines, links, flows, ...(view.grid && { grid: view.grid }),
+      nodes: view.nodes, lines, links, flows,
+      ...Object.fromEntries(['grid', 'direction', 'rows'].filter((key) => view[key]).map((key) => [key, view[key]])),
     };
   };
   const views = list([], 'views', raw.views).map(normaliseView);

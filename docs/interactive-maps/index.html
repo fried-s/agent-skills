@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>interactive-maps</title>
-<meta name="description" content="Agent skill. System maps as a single HTML file, built from YAML or JSON.">
+<meta name="description" content="Agent skill. Interactive maps as a single HTML file, with or without source code.">
 <meta property="og:title" content="interactive-maps">
-<meta property="og:description" content="Agent skill. System maps as a single HTML file, built from YAML or JSON.">
+<meta property="og:description" content="Agent skill. Interactive maps as a single HTML file, with or without source code.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://friett.github.io/agent-skills/interactive-maps/">
 <meta property="og:image" content="https://friett.github.io/agent-skills/preview.png">
@@ -16,9 +16,9 @@
 <link rel="describedby" type="text/plain" href="../llms.txt">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=c06809ff">
+<link rel="stylesheet" href="../style.css?v=e5edf475">
 <script>try { const t = localStorage.getItem("skills-theme"); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
-<script type="module" src="../site.js?v=c06809ff"></script>
+<script type="module" src="../site.js?v=e5edf475"></script>
 </head>
 <body class="page" data-base="../">
 <div id="bar" aria-hidden="true"></div>
@@ -35,13 +35,13 @@
     <div class="hero">
       <div>
         <h1 class="id">interactive-maps</h1>
-        <p class="lead">System maps as a single HTML file, built from YAML or JSON</p>
+        <p class="lead">Interactive maps as a single HTML file, with or without source code</p>
       </div>
     </div>
 
     <div class="facts">
       <dl>
-        <div><dt>Use</dt><dd>Architecture, Data model, Process, Codebase</dd></div>
+        <div><dt>Use</dt><dd>Architecture, Data model, Codebase, Use case, Process, Organisation</dd></div>
         <div><dt>Not for</dt><dd>Geographic maps, static diagrams</dd></div>
         <div><dt>Required</dt><dd>Node.js 20+</dd></div>
         <div><dt>Files</dt><dd><a href="https://github.com/friett/agent-skills/tree/main/skills/interactive-maps">skills/interactive-maps</a></dd></div>
@@ -66,6 +66,8 @@
           <button type="button" class="chip lit" data-go="v=skill/overview&amp;f=make&amp;s=1" data-about="Request to HTML output" aria-pressed="true">Skill workflow</button>
           <button type="button" class="chip lit" data-go="v=web-page/overview&amp;f=load&amp;s=1" data-about="DNS, CDN, origin, database" aria-pressed="false">Page request</button>
           <button type="button" class="chip lit" data-go="v=web-shop/overview&amp;f=checkout&amp;s=1" data-about="Checkout to shipment" aria-pressed="false">Order fulfilment</button>
+          <button type="button" class="chip lit" data-go="v=organisation/claim&amp;f=approved&amp;s=1" data-about="Receipt to reimbursement, no code" aria-pressed="false">Expense claim</button>
+          <button type="button" class="chip lit" data-go="v=organisation/teams" data-about="Organisation chart, no code" aria-pressed="false">Teams</button>
         </div>
       </div>
     </div>
@@ -74,30 +76,100 @@
     <div class="doc" id="files">
       <div class="card lit">
         <div class="bar">
-          <nav class="tabs" aria-label="Files"><a href="#skill">SKILL.md</a><a href="#map-format">map-format.md</a><a href="#code-generation">code-generation.md</a><a href="#web-shop-yaml">web-shop.yaml</a></nav>
+          <nav class="tabs" aria-label="Files"><a href="#skill">SKILL.md</a><a href="#map-format">map-format.md</a><a href="#code-generation">code-generation.md</a><a href="#web-shop-yaml">web-shop.yaml</a><a href="#organisation-yaml">organisation.yaml</a></nav>
           <button type="button" class="icon" id="copy-file" aria-label="Copy file" title="Copy file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="13" height="13" x="8" y="8" rx="2.5"/><path d="M4.500 16A2 2 0 0 1 3 14V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 1.500"/></svg><span class="sr" role="status">Copy file</span></button>
           <a class="icon" id="raw" href="SKILL.md" aria-label="Plain text" title="Plain text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2.500H6.500a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"/><path d="M14 2.500V8h5.500M8.500 13h7M8.500 17h5"/></svg></a>
           <a class="icon" id="source" href="https://github.com/friett/agent-skills/blob/main/skills/interactive-maps/SKILL.md" aria-label="File on GitHub" title="File on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
         </div>
-        <div class="file" id="skill" data-raw="SKILL.md" data-source="https://github.com/friett/agent-skills/blob/main/skills/interactive-maps/SKILL.md"><nav class="toc" aria-label="Sections of SKILL.md"><a href="#skill-workflow">Workflow</a><a href="#skill-text-rules">Text rules</a><a href="#skill-design-rules">Design rules</a><a href="#skill-further-topics">Further topics</a></nav><article class="md"><p>Input: YAML or JSON map files. Output: one self-contained HTML file.
+        <div class="file" id="skill" data-raw="SKILL.md" data-source="https://github.com/friett/agent-skills/blob/main/skills/interactive-maps/SKILL.md"><nav class="toc" aria-label="Sections of SKILL.md"><a href="#skill-sources">Sources</a><a href="#skill-workflow">Workflow</a><a href="#skill-view-types">View types</a><a href="#skill-code-reader">Code reader</a><a href="#skill-text-rules">Text rules</a><a href="#skill-design-rules">Design rules</a><a href="#skill-further-topics">Further topics</a></nav><article class="md"><p>Input: YAML or JSON map files. Output: one self-contained HTML file.
 <code>&lt;skill&gt;</code>: directory of this file.</p>
+<h2 id="skill-sources">Sources</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Facts from</th>
+<th>Records</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Code</td>
+<td>Repository, configuration, docs</td>
+<td><code>Code</code> field per record, code in the reader</td>
+<td><a href="#web-shop-yaml">web-shop.yaml</a></td>
+</tr>
+<tr>
+<td>No code</td>
+<td>Conversation, documents, spreadsheets, cloud console, interviews</td>
+<td><code>Source</code> field for the origin of a fact</td>
+<td><a href="#organisation-yaml">organisation.yaml</a></td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Mixed maps: both sources, such as a use case with links to the services behind it</li>
+<li>Sync with the code in CI: <a href="#code-generation">references/code-generation.md</a></li>
+<li>No repository search for a subject without code</li>
+</ul>
 <h2 id="skill-workflow">Workflow</h2>
 <ol>
-<li><strong>Source analysis:</strong> code, configuration, docs. Verified facts only. Open points as questions to the user.</li>
+<li><strong>Subject and source:</strong> purpose, reader, code or no code.</li>
+<li><strong>Facts:</strong> verified facts only. Open points as questions to the user, no invented names, numbers or steps.</li>
 <li><strong>View selection:</strong> one overview, one detail view per dense area, a link from each overview box to its detail view.</li>
-<li><strong>Map definition:</strong> one file per map. Format: <a href="#map-format">references/map-format.md</a>. Template: <a href="#web-shop-yaml">examples/web-shop.yaml</a>.</li>
+<li><strong>Map definition:</strong> one file per map. Format: <a href="#map-format">references/map-format.md</a>. Template: the example of the source.</li>
 <li><strong>Setup, once:</strong> <code>npm install --prefix &lt;skill&gt;/scripts</code></li>
 <li><strong>Validation:</strong> <code>node &lt;skill&gt;/scripts/build-map.mjs map.yaml --check</code>. Full problem list per run. Repeat until <code>OK</code>.</li>
 <li><strong>Build:</strong> <code>node &lt;skill&gt;/scripts/build-map.mjs map.yaml --out maps.html</code>. Multiple map files: one page. Optional: <code>--config maps.config.yaml</code>.</li>
 <li><strong>Browser test:</strong> <code>uv run --with playwright python &lt;skill&gt;/scripts/check-map.py maps.html --out shots</code>. Installed Chrome: <code>--channel chrome</code>. Visual review of all screenshots.</li>
 <li><strong>Delivery:</strong> <code>maps.html</code> plus map files.</li>
 </ol>
+<h2 id="skill-view-types">View types</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Subject</th>
+<th>View</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Architecture, infrastructure</td>
+<td>Groups for hosts, networks or accounts, protocol as line label</td>
+</tr>
+<tr>
+<td>Use case, business process</td>
+<td>Actors and documents as boxes, first actor first, one flow per scenario</td>
+</tr>
+<tr>
+<td>Organisation chart, hierarchy</td>
+<td><code>direction: down</code>, lines without labels</td>
+</tr>
+<tr>
+<td>Data model</td>
+<td><code>rows: 6</code> for columns on the boxes, foreign key as line label</td>
+</tr>
+<tr>
+<td>API, codebase</td>
+<td>Functions or endpoints as <code>rows</code> with <code>code</code></td>
+</tr>
+<tr>
+<td>Inventory</td>
+<td><code>grid</code>, no lines</td>
+</tr>
+</tbody></table></div>
+<h2 id="skill-code-reader">Code reader</h2>
+<ul>
+<li>Config key <code>code_root</code>: project folder. Content of all referenced files inside <code>maps.html</code>.</li>
+<li>References: <code>path</code>, <code>path#symbol</code>, <code>path#L10-L20</code>. <code>path#symbol</code> preferred, line numbers stay correct after code changes.</li>
+<li>Positions: <code>Code</code> and <code>Docs</code> field, <code>code</code> of a row, <code>code</code> of a flow step.</li>
+<li>Flow through code: <code>code</code> on every step with a function behind it.</li>
+<li>Output with source code: same access as the repository. Publication of private code only after approval by the user.</li>
+</ul>
 <h2 id="skill-text-rules">Text rules</h2>
 <p>Scope: every <code>name</code>, <code>title</code>, <code>sub</code>, <code>about</code>, <code>note</code> and line label. Enforcement: validator.</p>
 <ul>
 <li>Noun phrases in standard technical terms, no sentences, no final punctuation</li>
 <li>No marketing language, no second person</li>
-<li>Existing names from the code and the team</li>
+<li>Existing names from the code, the documents and the team</li>
 </ul>
 <div class="scroll"><table>
 <thead>
@@ -124,6 +196,7 @@
 <li>Overview: 15 boxes maximum. Larger sets: detail views, or <code>grid</code> for groups without lines.</li>
 <li>Line label: transferred object or protocol, one or two words, such as <code>orders</code> or <code>HTTPS</code>. Not <code>uses</code>.</li>
 <li>Flows: one to three per main view. One transfer or action per step.</li>
+<li>Box text: <code>name</code> for the subject, <code>sub</code> for its role. No repetition of <code>Kind</code>.</li>
 <li><code>Kind</code> field on every record, for filters.</li>
 <li>Monochrome by default. One <code>accent</code>, and <code>tones</code> only for a distinction with meaning, such as external systems.</li>
 <li>No secrets, tokens or personal data.</li>
@@ -135,7 +208,7 @@
 <li>Title, accent colour, code links, filters, tones: config section of <a href="#map-format">references/map-format.md</a></li>
 </ul>
 </article></div>
-        <div class="file" id="map-format" data-raw="references/map-format.md" data-source="https://github.com/friett/agent-skills/blob/main/skills/interactive-maps/references/map-format.md"><nav class="toc" aria-label="Sections of map-format.md"><a href="#map-format-map">Map</a><a href="#map-format-record">Record</a><a href="#map-format-view">View</a><a href="#map-format-flow">Flow</a><a href="#map-format-text-limits">Text limits</a><a href="#map-format-config">Config</a><a href="#map-format-url-state">URL state</a><a href="#map-format-keyboard-shortcuts">Keyboard shortcuts</a></nav><article class="md"><p>One map per file, YAML or JSON. Unknown keys: validation error.</p>
+        <div class="file" id="map-format" data-raw="references/map-format.md" data-source="https://github.com/friett/agent-skills/blob/main/skills/interactive-maps/references/map-format.md"><nav class="toc" aria-label="Sections of map-format.md"><a href="#map-format-map">Map</a><a href="#map-format-record">Record</a><a href="#map-format-view">View</a><a href="#map-format-flow">Flow</a><a href="#map-format-code-reference">Code reference</a><a href="#map-format-text-limits">Text limits</a><a href="#map-format-config">Config</a><a href="#map-format-url-state">URL state</a><a href="#map-format-navigation">Navigation</a><a href="#map-format-keyboard-shortcuts">Keyboard shortcuts</a></nav><article class="md"><p>One map per file, YAML or JSON. Unknown keys: validation error.</p>
 <h2 id="map-format-map">Map</h2>
 <div class="scroll"><table>
 <thead>
@@ -236,10 +309,11 @@
 </tr>
 <tr>
 <td><code>Code</code>, <code>Docs</code></td>
-<td>Comma-separated paths, links with <code>code_url</code> in the config</td>
+<td>Comma-separated <a href="#code-reference">code references</a></td>
 </tr>
 </tbody></table></div>
-<p>Quotes required for values with a comma inside <code>{...}</code>.</p>
+<p>Row keys: <code>name</code>, optional <code>type</code>, <code>note</code> and <code>code</code>.
+Quotes required for values with a comma or <code>#</code> inside <code>{...}</code>.</p>
 <h2 id="map-format-view">View</h2>
 <div class="scroll"><table>
 <thead>
@@ -285,6 +359,16 @@
 <td>Flows</td>
 </tr>
 <tr>
+<td><code>direction</code></td>
+<td>no</td>
+<td><code>right</code> (default) or <code>down</code>. Phone: direction with the largest scale</td>
+</tr>
+<tr>
+<td><code>rows</code></td>
+<td>no</td>
+<td>Number of <code>rows</code> items on each box, default: detail panel only</td>
+</tr>
+<tr>
 <td><code>grid</code></td>
 <td>no</td>
 <td>Aspect ratio of a row layout, such as <code>1.6</code>, for views without lines</td>
@@ -292,6 +376,7 @@
 </tbody></table></div>
 <ul>
 <li>Id characters: letters, digits, <code>_</code>, <code>.</code>, <code>:</code>, <code>-</code></li>
+<li>Layout order: order of <code>nodes</code>, first box as the start of a loop</li>
 <li>One occurrence per box and view</li>
 <li>One line per direction between two boxes</li>
 <li>Quotes required for lines with a label</li>
@@ -335,7 +420,7 @@
 <td>Flow scope</td>
 </tr>
 </tbody></table></div>
-<p>Step: <code>title</code>, optional <code>about</code>, and exactly one of:</p>
+<p>Step: <code>title</code>, optional <code>about</code> and <code>code</code>, and exactly one of:</p>
 <ul>
 <li><code>go: a -&gt; b</code>: transfer along an existing line, either direction</li>
 <li><code>at: box</code>: action in one box</li>
@@ -347,6 +432,33 @@
   - {go: shopper -&gt; api, title: Order submission}
   - {at: api, title: Stock check}
 </code></pre>
+<h2 id="map-format-code-reference">Code reference</h2>
+<p>Requirement: <code>code_root</code> in the config. Without <code>code_root</code>: links with <code>code_url</code>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Section</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>services/api/orders.py</code></td>
+<td>File</td>
+</tr>
+<tr>
+<td><code>services/api/orders.py#create_order</code></td>
+<td>Definition of a function, class, type or table</td>
+</tr>
+<tr>
+<td><code>services/api/orders.py#L12-L28</code></td>
+<td>Line range</td>
+</tr>
+<tr>
+<td><code>services/api</code></td>
+<td>All text files in the folder, 40 maximum</td>
+</tr>
+</tbody></table></div>
+<p>Validation errors: missing path, missing definition, range outside the file, path outside <code>code_root</code>, file over 400 KB, key file or detected secret. Secret detection: common formats only.</p>
 <h2 id="map-format-text-limits">Text limits</h2>
 <div class="scroll"><table>
 <thead>
@@ -395,8 +507,12 @@
 <td>Accent colour for flows and active items, default: black or white by theme</td>
 </tr>
 <tr>
+<td><code>code_root</code></td>
+<td>Project folder for the code reader, relative to the config file</td>
+</tr>
+<tr>
 <td><code>code_url</code></td>
-<td>URL template for <code>Code</code> and <code>Docs</code>, placeholder <code>{path}</code></td>
+<td>Repository link, URL template for <code>Code</code> and <code>Docs</code>, placeholder <code>{path}</code></td>
 </tr>
 <tr>
 <td><code>filters</code></td>
@@ -409,7 +525,37 @@
 </tbody></table></div>
 <p>Example: <a href="https://github.com/friett/agent-skills/blob/main/skills/interactive-maps/examples/maps.config.yaml">maps.config.yaml</a></p>
 <h2 id="map-format-url-state">URL state</h2>
-<p><code>maps.html#v=&lt;map&gt;/&lt;view&gt;&amp;f=&lt;flow&gt;&amp;s=&lt;step&gt;</code></p>
+<p><code>maps.html#v=&lt;map&gt;/&lt;view&gt;&amp;f=&lt;flow&gt;&amp;s=&lt;step&gt;</code>
+<code>maps.html#v=&lt;map&gt;/&lt;view&gt;&amp;b=&lt;box&gt;&amp;c=&lt;code reference&gt;</code></p>
+<h2 id="map-format-navigation">Navigation</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Click on a box</td>
+<td>Detail panel, emphasis on its lines</td>
+</tr>
+<tr>
+<td>Double click, or zoom into a linked box</td>
+<td>Detail view</td>
+</tr>
+<tr>
+<td>Zoom out past the full view</td>
+<td>Parent view</td>
+</tr>
+<tr>
+<td>Code icon</td>
+<td>Code reader</td>
+</tr>
+<tr>
+<td>Zoom below 62%</td>
+<td>Names only</td>
+</tr>
+</tbody></table></div>
 <h2 id="map-format-keyboard-shortcuts">Keyboard shortcuts</h2>
 <div class="scroll"><table>
 <thead>
@@ -420,7 +566,7 @@
 </thead>
 <tbody><tr>
 <td>⌘K, Ctrl+K</td>
-<td>Search in views, flows and boxes</td>
+<td>Search in views, flows, boxes, rows and files</td>
 </tr>
 <tr>
 <td>Space</td>
@@ -432,7 +578,11 @@
 </tr>
 <tr>
 <td>Esc</td>
-<td>Flow stop, panel close</td>
+<td>Close of code reader, flow or panel</td>
+</tr>
+<tr>
+<td>Backspace</td>
+<td>Parent view</td>
 </tr>
 <tr>
 <td>F</td>
@@ -458,13 +608,13 @@
 <ul>
 <li>Code element without record</li>
 <li>Record without code element</li>
-<li>Invalid <code>Code</code> or <code>Docs</code> path</li>
+<li>Invalid code reference: <code>build-map.mjs --check</code> with <code>code_root</code></li>
 <li>Outdated <code>maps.html</code></li>
 </ul>
 <p>CI without a browser: <code>build-map.mjs --check</code></p>
 <h2 id="code-generation-viewer-embedding">Viewer embedding</h2>
-<p><code>buildPage(template, data, start)</code> in <code>scripts/core/page.mjs</code>, with a sandboxed frame:</p>
-<pre><code class="language-js">{ embedded: true, hash: &#39;v=map/view&amp;f=flow&amp;s=1&#39;, theme: &#39;light&#39; }
+<p><code>buildPage(template, data, start)</code> in <code>scripts/core/page.mjs</code>, with a sandboxed frame. <code>play</code>: automatic flow playback.</p>
+<pre><code class="language-js">{ embedded: true, hash: &#39;v=map/view&amp;f=flow&amp;s=1&#39;, theme: &#39;light&#39;, play: false }
 </code></pre>
 <p>Validated maps for a custom layout step: <code>--json maps.json</code>. Environment of <code>layout.mjs</code> and <code>page.mjs</code>: Node or browser.</p>
 <div class="scroll"><table>
@@ -503,7 +653,7 @@
 </tbody></table></div>
 <p>Sender verification in the host required.</p>
 </article></div>
-        <div class="file plain" id="web-shop-yaml" data-raw="examples/web-shop.yaml" data-source="https://github.com/friett/agent-skills/blob/main/skills/interactive-maps/examples/web-shop.yaml"><div class="md"><pre tabindex="0"><code># Fictional web shop, template for all format features
+        <div class="file plain" id="web-shop-yaml" data-raw="examples/web-shop.yaml" data-source="https://github.com/friett/agent-skills/blob/main/skills/interactive-maps/examples/web-shop.yaml"><div class="md"><pre tabindex="0"><code># Fictional web shop with source code in shop/, template for all format features
 title: Order fulfilment
 icon: shopping-cart
 about: Checkout to shipment
@@ -517,8 +667,8 @@ records:
   payments:
     name: Payment provider
     icon: credit-card
-    sub: Payment processing
-    fields: {Kind: External}
+    sub: Card payments
+    fields: {Kind: External, Code: 'services/api/payments.py#charge'}
   backend:
     name: Backend
     icon: server
@@ -526,15 +676,16 @@ records:
     fields: {Kind: Host}
   api:
     name: Shop API
-    icon: code
+    icon: globe
     sub: Orders and stock
     about: Public HTTP API
     fields: {Kind: Service, Owner: Shop team, Code: services/api}
     rows:
-      title: Endpoints
+      title: Functions
       items:
-      - {name: /orders, type: POST, note: Order creation}
-      - {name: /products, type: GET, note: Product list with stock}
+      - {name: create_order, note: Stock check and payment, code: 'services/api/orders.py#create_order'}
+      - {name: check_stock, note: Row lock per product, code: 'services/api/orders.py#check_stock'}
+      - {name: charge, note: Payment request, code: 'services/api/payments.py#charge'}
   queue:
     name: Order queue
     icon: list-ordered
@@ -543,40 +694,59 @@ records:
   worker:
     name: Fulfilment worker
     icon: package
-    sub: Shipment processing
-    fields: {Kind: Service, Owner: Warehouse team, Code: services/worker}
+    sub: Shipment booking
+    fields: {Kind: Service, Owner: Warehouse team, Code: services/worker/main.py}
   db:
     name: Shop database
     icon: database
-    sub: Orders, customers, products
+    sub: Four tables
     about: Relational database
-    fields: {Kind: Database, Owner: Platform team}
+    fields: {Kind: Database, Owner: Platform team, Code: db/schema.sql}
   t.orders:
     name: orders
     icon: table
     sub: One row per order
-    fields: {Kind: Table}
+    fields: {Kind: Table, Code: 'db/schema.sql#orders'}
     rows:
       title: Columns
       items:
       - {name: id, type: uuid, note: Primary key}
       - {name: customer_id, type: uuid, note: Foreign key to customers}
       - {name: status, type: text, note: 'new, paid or shipped'}
+      - {name: created_at, type: timestamptz, note: Time of submission}
   t.customers:
     name: customers
     icon: table
     sub: One row per customer
-    fields: {Kind: Table}
+    fields: {Kind: Table, Code: 'db/schema.sql#customers'}
+    rows:
+      title: Columns
+      items:
+      - {name: id, type: uuid, note: Primary key}
+      - {name: email, type: text, note: Unique address}
   t.products:
     name: products
     icon: table
     sub: One row per product
-    fields: {Kind: Table}
+    fields: {Kind: Table, Code: 'db/schema.sql#products'}
+    rows:
+      title: Columns
+      items:
+      - {name: id, type: uuid, note: Primary key}
+      - {name: name, type: text, note: Product name}
+      - {name: price_cents, type: integer, note: Price in cents}
+      - {name: stock, type: integer, note: Available items}
   t.order_lines:
     name: order_lines
     icon: table
-    sub: One row per product per order
-    fields: {Kind: Table}
+    sub: One row per ordered product
+    fields: {Kind: Table, Code: 'db/schema.sql#order_lines'}
+    rows:
+      title: Columns
+      items:
+      - {name: order_id, type: uuid, note: Foreign key to orders}
+      - {name: product_id, type: uuid, note: Foreign key to products}
+      - {name: quantity, type: integer, note: Ordered items}
 
 views:
 - id: overview
@@ -586,8 +756,8 @@ views:
   - shopper
   - id: backend
     nodes: [api, queue, worker]
-  - db
   - payments
+  - db
   lines:
   - 'shopper -&gt; api: HTTPS'
   - 'api -&gt; payments: payment'
@@ -604,28 +774,89 @@ views:
     steps:
     - go: shopper -&gt; api
       title: Order submission
+      code: services/api/orders.py#create_order
     - at: api
       title: Stock check
+      about: Row lock per product until commit
+      code: services/api/orders.py#check_stock
     - go: api -&gt; payments
       title: Payment request
+      about: Order id as idempotency key
+      code: services/api/payments.py#charge
     - go: payments -&gt; api
       title: Payment confirmation
       about: Response, opposite to the line direction
     - go: api -&gt; queue
       title: Queue message
+      code: services/api/orders.py#L26-L28
     - go: queue -&gt; worker
       title: Message consumption
+      code: services/worker/main.py#run
     - go: worker -&gt; db
       title: Shipped status update
+      code: services/worker/main.py#ship
 
 - id: tables
   title: Tables
   about: Tables and foreign keys
+  rows: 6
   nodes: [t.order_lines, t.orders, t.customers, t.products]
   lines:
   - 't.order_lines -&gt; t.orders: order_id'
   - 't.order_lines -&gt; t.products: product_id'
   - 't.orders -&gt; t.customers: customer_id'</code></pre></div></div>
+        <div class="file plain" id="organisation-yaml" data-raw="examples/organisation.yaml" data-source="https://github.com/friett/agent-skills/blob/main/skills/interactive-maps/examples/organisation.yaml"><div class="md"><pre tabindex="0"><code># Fictional company without source code: organisation chart and use case
+title: Organisation
+icon: users
+about: Teams and the expense claim process
+
+records:
+  director: {name: Director, icon: user, sub: General management, fields: {Kind: Role}}
+  product: {name: Product, icon: package, sub: Web shop and data, fields: {Kind: Department, Location: Amsterdam}}
+  sales: {name: Sales, icon: handshake, sub: Client contracts, fields: {Kind: Department, Location: Utrecht}}
+  finance:
+    name: Finance
+    icon: landmark
+    sub: Payments and reporting
+    fields: {Kind: Department, Location: Amsterdam, Source: 'Interview, 12 December'}
+  shop: {name: Shop team, icon: shopping-cart, sub: Checkout and catalogue, fields: {Kind: Team, Location: Amsterdam}}
+  data: {name: Data team, icon: chart-no-axes-column, sub: Reports and forecasts, fields: {Kind: Team, Location: Amsterdam}}
+  employee: {name: Employee, icon: user, sub: Claim submission, fields: {Kind: Role}}
+  manager: {name: Manager, icon: user-check, sub: Approval up to €500, fields: {Kind: Role}}
+  payroll: {name: Payroll provider, icon: building-2, sub: Monthly salary run, fields: {Kind: External}}
+
+views:
+- id: teams
+  title: Teams
+  direction: down
+  nodes: [director, product, sales, finance, shop, data]
+  lines:
+  - director -&gt; product
+  - director -&gt; sales
+  - director -&gt; finance
+  - product -&gt; shop
+  - product -&gt; data
+  links:
+    finance: claim
+
+- id: claim
+  title: Expense claim
+  about: Receipt to reimbursement
+  nodes: [employee, manager, finance, payroll]
+  lines:
+  - 'employee -&gt; manager: receipt'
+  - 'manager -&gt; finance: approval'
+  - 'finance -&gt; payroll: amount'
+  - 'payroll -&gt; employee: payment'
+  flows:
+  - id: approved
+    title: Approved claim
+    steps:
+    - {go: employee -&gt; manager, title: Receipt submission, about: Photo and cost centre}
+    - {at: manager, title: Policy check, about: Finance approval above €500}
+    - {go: manager -&gt; finance, title: Approval}
+    - {go: finance -&gt; payroll, title: Addition to the salary run, about: 'Deadline: day 20'}
+    - {go: payroll -&gt; employee, title: Reimbursement}</code></pre></div></div>
       </div>
     </div>
 

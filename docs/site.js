@@ -84,8 +84,8 @@ if (view) {
     if (e.data.type === "map-download") { const a = document.createElement("a"); a.href = `${base}maps.html`; a.download = "maps.html"; a.click(); return; }
     if (e.data.type !== "map-route") return;
     if (ready) {
-      const at = new URLSearchParams(e.data.hash).get("v")?.split("/")[0];
-      const button = plays.find((b) => b.dataset.go.startsWith(`v=${at}/`));
+      const at = new URLSearchParams(e.data.hash).get("v") ?? "";
+      const button = plays.find((b) => b.dataset.go.split("&")[0] === `v=${at}`) ?? plays.find((b) => b.dataset.go.startsWith(`v=${at.split("/")[0]}/`));
       if (button) mark(button);
       return;
     }
@@ -102,7 +102,7 @@ if (view) {
   frame = document.createElement("iframe");
   frame.title = "Example of an interactive map";
   frame.tabIndex = -1;
-  frame.src = `${base}embed.html`;
+  frame.src = `${base}embed.html?v=${new URL(import.meta.url).searchParams.get("v")}`;
   view.prepend(frame);
   themed.add(() => ready && tell({ type: "map-theme", theme: theme() }));
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); if (!calm.matches) go(plays[0].dataset.go); } }, { threshold: .35 }).observe(view);

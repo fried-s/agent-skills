@@ -1,0 +1,52 @@
+# Fictional company without source code: organisation chart and use case
+title: Organisation
+icon: users
+about: Teams and the expense claim process
+
+records:
+  director: {name: Director, icon: user, sub: General management, fields: {Kind: Role}}
+  product: {name: Product, icon: package, sub: Web shop and data, fields: {Kind: Department, Location: Amsterdam}}
+  sales: {name: Sales, icon: handshake, sub: Client contracts, fields: {Kind: Department, Location: Utrecht}}
+  finance:
+    name: Finance
+    icon: landmark
+    sub: Payments and reporting
+    fields: {Kind: Department, Location: Amsterdam, Source: 'Interview, 12 December'}
+  shop: {name: Shop team, icon: shopping-cart, sub: Checkout and catalogue, fields: {Kind: Team, Location: Amsterdam}}
+  data: {name: Data team, icon: chart-no-axes-column, sub: Reports and forecasts, fields: {Kind: Team, Location: Amsterdam}}
+  employee: {name: Employee, icon: user, sub: Claim submission, fields: {Kind: Role}}
+  manager: {name: Manager, icon: user-check, sub: Approval up to €500, fields: {Kind: Role}}
+  payroll: {name: Payroll provider, icon: building-2, sub: Monthly salary run, fields: {Kind: External}}
+
+views:
+- id: teams
+  title: Teams
+  direction: down
+  nodes: [director, product, sales, finance, shop, data]
+  lines:
+  - director -> product
+  - director -> sales
+  - director -> finance
+  - product -> shop
+  - product -> data
+  links:
+    finance: claim
+
+- id: claim
+  title: Expense claim
+  about: Receipt to reimbursement
+  nodes: [employee, manager, finance, payroll]
+  lines:
+  - 'employee -> manager: receipt'
+  - 'manager -> finance: approval'
+  - 'finance -> payroll: amount'
+  - 'payroll -> employee: payment'
+  flows:
+  - id: approved
+    title: Approved claim
+    steps:
+    - {go: employee -> manager, title: Receipt submission, about: Photo and cost centre}
+    - {at: manager, title: Policy check, about: Finance approval above €500}
+    - {go: manager -> finance, title: Approval}
+    - {go: finance -> payroll, title: Addition to the salary run, about: 'Deadline: day 20'}
+    - {go: payroll -> employee, title: Reimbursement}

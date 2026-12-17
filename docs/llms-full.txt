@@ -1,6 +1,6 @@
 # Agent skills
 
-> Open-source agent skills for system maps, wording and design.
+> Open-source agent skills for interactive maps, wording and design.
 
 A skill is a folder with a `SKILL.md` file: instructions for one type of task. Two ways of use:
 
@@ -12,7 +12,7 @@ A skill is a folder with a `SKILL.md` file: instructions for one type of task. T
 <file path="skills/interactive-maps/SKILL.md" url="https://friett.github.io/agent-skills/interactive-maps/SKILL.md">
 ---
 name: interactive-maps
-description: Interactive system maps (architecture, data model, process, codebase) as one self-contained HTML file, with linked views, record details and step-by-step flows. Use for an interactive map, an explorable architecture diagram, a clickable system overview, or a walkthrough of a request, change or record through a system. Not for geographic maps or static diagrams.
+description: Interactive map of any system or structure as one self-contained HTML file, with linked views, zoom into details, record details, step-by-step flows and readable source code. Subjects with code, such as architecture, data model, API or codebase, and subjects without code, such as a use case, business process, organisation chart, infrastructure, customer journey or supply chain. Use for an interactive map, clickable overview, explorable diagram, org chart, process map or walkthrough. Not for geographic maps or static diagrams.
 ---
 
 # interactive-maps
@@ -20,16 +20,47 @@ description: Interactive system maps (architecture, data model, process, codebas
 Input: YAML or JSON map files. Output: one self-contained HTML file.
 `<skill>`: directory of this file.
 
+## Sources
+
+| Source | Facts from | Records | Example |
+|---|---|---|---|
+| Code | Repository, configuration, docs | `Code` field per record, code in the reader | [web-shop.yaml](examples/web-shop.yaml) |
+| No code | Conversation, documents, spreadsheets, cloud console, interviews | `Source` field for the origin of a fact | [organisation.yaml](examples/organisation.yaml) |
+
+- Mixed maps: both sources, such as a use case with links to the services behind it
+- Sync with the code in CI: [references/code-generation.md](references/code-generation.md)
+- No repository search for a subject without code
+
 ## Workflow
 
-1. **Source analysis:** code, configuration, docs. Verified facts only. Open points as questions to the user.
-2. **View selection:** one overview, one detail view per dense area, a link from each overview box to its detail view.
-3. **Map definition:** one file per map. Format: [references/map-format.md](references/map-format.md). Template: [examples/web-shop.yaml](examples/web-shop.yaml).
-4. **Setup, once:** `npm install --prefix <skill>/scripts`
-5. **Validation:** `node <skill>/scripts/build-map.mjs map.yaml --check`. Full problem list per run. Repeat until `OK`.
-6. **Build:** `node <skill>/scripts/build-map.mjs map.yaml --out maps.html`. Multiple map files: one page. Optional: `--config maps.config.yaml`.
-7. **Browser test:** `uv run --with playwright python <skill>/scripts/check-map.py maps.html --out shots`. Installed Chrome: `--channel chrome`. Visual review of all screenshots.
-8. **Delivery:** `maps.html` plus map files.
+1. **Subject and source:** purpose, reader, code or no code.
+2. **Facts:** verified facts only. Open points as questions to the user, no invented names, numbers or steps.
+3. **View selection:** one overview, one detail view per dense area, a link from each overview box to its detail view.
+4. **Map definition:** one file per map. Format: [references/map-format.md](references/map-format.md). Template: the example of the source.
+5. **Setup, once:** `npm install --prefix <skill>/scripts`
+6. **Validation:** `node <skill>/scripts/build-map.mjs map.yaml --check`. Full problem list per run. Repeat until `OK`.
+7. **Build:** `node <skill>/scripts/build-map.mjs map.yaml --out maps.html`. Multiple map files: one page. Optional: `--config maps.config.yaml`.
+8. **Browser test:** `uv run --with playwright python <skill>/scripts/check-map.py maps.html --out shots`. Installed Chrome: `--channel chrome`. Visual review of all screenshots.
+9. **Delivery:** `maps.html` plus map files.
+
+## View types
+
+| Subject | View |
+|---|---|
+| Architecture, infrastructure | Groups for hosts, networks or accounts, protocol as line label |
+| Use case, business process | Actors and documents as boxes, first actor first, one flow per scenario |
+| Organisation chart, hierarchy | `direction: down`, lines without labels |
+| Data model | `rows: 6` for columns on the boxes, foreign key as line label |
+| API, codebase | Functions or endpoints as `rows` with `code` |
+| Inventory | `grid`, no lines |
+
+## Code reader
+
+- Config key `code_root`: project folder. Content of all referenced files inside `maps.html`.
+- References: `path`, `path#symbol`, `path#L10-L20`. `path#symbol` preferred, line numbers stay correct after code changes.
+- Positions: `Code` and `Docs` field, `code` of a row, `code` of a flow step.
+- Flow through code: `code` on every step with a function behind it.
+- Output with source code: same access as the repository. Publication of private code only after approval by the user.
 
 ## Text rules
 
@@ -37,7 +68,7 @@ Scope: every `name`, `title`, `sub`, `about`, `note` and line label. Enforcement
 
 - Noun phrases in standard technical terms, no sentences, no final punctuation
 - No marketing language, no second person
-- Existing names from the code and the team
+- Existing names from the code, the documents and the team
 
 | Correct | Incorrect |
 |---|---|
@@ -50,6 +81,7 @@ Scope: every `name`, `title`, `sub`, `about`, `note` and line label. Enforcement
 - Overview: 15 boxes maximum. Larger sets: detail views, or `grid` for groups without lines.
 - Line label: transferred object or protocol, one or two words, such as `orders` or `HTTPS`. Not `uses`.
 - Flows: one to three per main view. One transfer or action per step.
+- Box text: `name` for the subject, `sub` for its role. No repetition of `Kind`.
 - `Kind` field on every record, for filters.
 - Monochrome by default. One `accent`, and `tones` only for a distinction with meaning, such as external systems.
 - No secrets, tokens or personal data.
@@ -96,9 +128,10 @@ Reserved fields:
 | Field | Description |
 |---|---|
 | `Kind` | Record type, for filters and optional icon colour |
-| `Code`, `Docs` | Comma-separated paths, links with `code_url` in the config |
+| `Code`, `Docs` | Comma-separated [code references](#code-reference) |
 
-Quotes required for values with a comma inside `{...}`.
+Row keys: `name`, optional `type`, `note` and `code`.
+Quotes required for values with a comma or `#` inside `{...}`.
 
 ## View
 
@@ -111,9 +144,12 @@ Quotes required for values with a comma inside `{...}`.
 | `lines` | no | `'from -> to'` or `'from -> to: label'` |
 | `links` | no | Detail views: `box: view` or `box: map/view` |
 | `flows` | no | Flows |
+| `direction` | no | `right` (default) or `down`. Phone: direction with the largest scale |
+| `rows` | no | Number of `rows` items on each box, default: detail panel only |
 | `grid` | no | Aspect ratio of a row layout, such as `1.6`, for views without lines |
 
 - Id characters: letters, digits, `_`, `.`, `:`, `-`
+- Layout order: order of `nodes`, first box as the start of a loop
 - One occurrence per box and view
 - One line per direction between two boxes
 - Quotes required for lines with a label
@@ -139,7 +175,7 @@ nodes:
 | `steps` | yes | Ordered steps |
 | `about` | no | Flow scope |
 
-Step: `title`, optional `about`, and exactly one of:
+Step: `title`, optional `about` and `code`, and exactly one of:
 
 - `go: a -> b`: transfer along an existing line, either direction
 - `at: box`: action in one box
@@ -152,6 +188,19 @@ flows:
   - {go: shopper -> api, title: Order submission}
   - {at: api, title: Stock check}
 ```
+
+## Code reference
+
+Requirement: `code_root` in the config. Without `code_root`: links with `code_url`.
+
+| Form | Section |
+|---|---|
+| `services/api/orders.py` | File |
+| `services/api/orders.py#create_order` | Definition of a function, class, type or table |
+| `services/api/orders.py#L12-L28` | Line range |
+| `services/api` | All text files in the folder, 40 maximum |
+
+Validation errors: missing path, missing definition, range outside the file, path outside `code_root`, file over 400 KB, key file or detected secret. Secret detection: common formats only.
 
 ## Text limits
 
@@ -173,7 +222,8 @@ Optional YAML file, argument `--config`.
 |---|---|
 | `title` | Page title |
 | `accent` | Accent colour for flows and active items, default: black or white by theme |
-| `code_url` | URL template for `Code` and `Docs`, placeholder `{path}` |
+| `code_root` | Project folder for the code reader, relative to the config file |
+| `code_url` | Repository link, URL template for `Code` and `Docs`, placeholder `{path}` |
 | `filters` | Filter fields, default: fields with 2 to 8 distinct short values |
 | `tones` | Icon colour per `Kind`: `external` (blue), `infra` (teal), `data` (green), `app` (accent). Default: monochrome |
 
@@ -182,15 +232,27 @@ Example: [maps.config.yaml](../examples/maps.config.yaml)
 ## URL state
 
 `maps.html#v=<map>/<view>&f=<flow>&s=<step>`
+`maps.html#v=<map>/<view>&b=<box>&c=<code reference>`
+
+## Navigation
+
+| Action | Result |
+|---|---|
+| Click on a box | Detail panel, emphasis on its lines |
+| Double click, or zoom into a linked box | Detail view |
+| Zoom out past the full view | Parent view |
+| Code icon | Code reader |
+| Zoom below 62% | Names only |
 
 ## Keyboard shortcuts
 
 | Key | Action |
 |---|---|
-| ⌘K, Ctrl+K | Search in views, flows and boxes |
+| ⌘K, Ctrl+K | Search in views, flows, boxes, rows and files |
 | Space | Flow playback |
 | Left, Right | Previous step, next step |
-| Esc | Flow stop, panel close |
+| Esc | Close of code reader, flow or panel |
+| Backspace | Parent view |
 | F | Full view |
 | +, - | Zoom |
 </file>
@@ -214,17 +276,17 @@ Failure conditions:
 
 - Code element without record
 - Record without code element
-- Invalid `Code` or `Docs` path
+- Invalid code reference: `build-map.mjs --check` with `code_root`
 - Outdated `maps.html`
 
 CI without a browser: `build-map.mjs --check`
 
 ## Viewer embedding
 
-`buildPage(template, data, start)` in `scripts/core/page.mjs`, with a sandboxed frame:
+`buildPage(template, data, start)` in `scripts/core/page.mjs`, with a sandboxed frame. `play`: automatic flow playback.
 
 ```js
-{ embedded: true, hash: 'v=map/view&f=flow&s=1', theme: 'light' }
+{ embedded: true, hash: 'v=map/view&f=flow&s=1', theme: 'light', play: false }
 ```
 
 Validated maps for a custom layout step: `--json maps.json`. Environment of `layout.mjs` and `page.mjs`: Node or browser.
@@ -240,7 +302,7 @@ Sender verification in the host required.
 </file>
 
 <file path="skills/interactive-maps/examples/web-shop.yaml" url="https://friett.github.io/agent-skills/interactive-maps/examples/web-shop.yaml">
-# Fictional web shop, template for all format features
+# Fictional web shop with source code in shop/, template for all format features
 title: Order fulfilment
 icon: shopping-cart
 about: Checkout to shipment
@@ -254,8 +316,8 @@ records:
   payments:
     name: Payment provider
     icon: credit-card
-    sub: Payment processing
-    fields: {Kind: External}
+    sub: Card payments
+    fields: {Kind: External, Code: 'services/api/payments.py#charge'}
   backend:
     name: Backend
     icon: server
@@ -263,15 +325,16 @@ records:
     fields: {Kind: Host}
   api:
     name: Shop API
-    icon: code
+    icon: globe
     sub: Orders and stock
     about: Public HTTP API
     fields: {Kind: Service, Owner: Shop team, Code: services/api}
     rows:
-      title: Endpoints
+      title: Functions
       items:
-      - {name: /orders, type: POST, note: Order creation}
-      - {name: /products, type: GET, note: Product list with stock}
+      - {name: create_order, note: Stock check and payment, code: 'services/api/orders.py#create_order'}
+      - {name: check_stock, note: Row lock per product, code: 'services/api/orders.py#check_stock'}
+      - {name: charge, note: Payment request, code: 'services/api/payments.py#charge'}
   queue:
     name: Order queue
     icon: list-ordered
@@ -280,40 +343,59 @@ records:
   worker:
     name: Fulfilment worker
     icon: package
-    sub: Shipment processing
-    fields: {Kind: Service, Owner: Warehouse team, Code: services/worker}
+    sub: Shipment booking
+    fields: {Kind: Service, Owner: Warehouse team, Code: services/worker/main.py}
   db:
     name: Shop database
     icon: database
-    sub: Orders, customers, products
+    sub: Four tables
     about: Relational database
-    fields: {Kind: Database, Owner: Platform team}
+    fields: {Kind: Database, Owner: Platform team, Code: db/schema.sql}
   t.orders:
     name: orders
     icon: table
     sub: One row per order
-    fields: {Kind: Table}
+    fields: {Kind: Table, Code: 'db/schema.sql#orders'}
     rows:
       title: Columns
       items:
       - {name: id, type: uuid, note: Primary key}
       - {name: customer_id, type: uuid, note: Foreign key to customers}
       - {name: status, type: text, note: 'new, paid or shipped'}
+      - {name: created_at, type: timestamptz, note: Time of submission}
   t.customers:
     name: customers
     icon: table
     sub: One row per customer
-    fields: {Kind: Table}
+    fields: {Kind: Table, Code: 'db/schema.sql#customers'}
+    rows:
+      title: Columns
+      items:
+      - {name: id, type: uuid, note: Primary key}
+      - {name: email, type: text, note: Unique address}
   t.products:
     name: products
     icon: table
     sub: One row per product
-    fields: {Kind: Table}
+    fields: {Kind: Table, Code: 'db/schema.sql#products'}
+    rows:
+      title: Columns
+      items:
+      - {name: id, type: uuid, note: Primary key}
+      - {name: name, type: text, note: Product name}
+      - {name: price_cents, type: integer, note: Price in cents}
+      - {name: stock, type: integer, note: Available items}
   t.order_lines:
     name: order_lines
     icon: table
-    sub: One row per product per order
-    fields: {Kind: Table}
+    sub: One row per ordered product
+    fields: {Kind: Table, Code: 'db/schema.sql#order_lines'}
+    rows:
+      title: Columns
+      items:
+      - {name: order_id, type: uuid, note: Foreign key to orders}
+      - {name: product_id, type: uuid, note: Foreign key to products}
+      - {name: quantity, type: integer, note: Ordered items}
 
 views:
 - id: overview
@@ -323,8 +405,8 @@ views:
   - shopper
   - id: backend
     nodes: [api, queue, worker]
-  - db
   - payments
+  - db
   lines:
   - 'shopper -> api: HTTPS'
   - 'api -> payments: payment'
@@ -341,28 +423,92 @@ views:
     steps:
     - go: shopper -> api
       title: Order submission
+      code: services/api/orders.py#create_order
     - at: api
       title: Stock check
+      about: Row lock per product until commit
+      code: services/api/orders.py#check_stock
     - go: api -> payments
       title: Payment request
+      about: Order id as idempotency key
+      code: services/api/payments.py#charge
     - go: payments -> api
       title: Payment confirmation
       about: Response, opposite to the line direction
     - go: api -> queue
       title: Queue message
+      code: services/api/orders.py#L26-L28
     - go: queue -> worker
       title: Message consumption
+      code: services/worker/main.py#run
     - go: worker -> db
       title: Shipped status update
+      code: services/worker/main.py#ship
 
 - id: tables
   title: Tables
   about: Tables and foreign keys
+  rows: 6
   nodes: [t.order_lines, t.orders, t.customers, t.products]
   lines:
   - 't.order_lines -> t.orders: order_id'
   - 't.order_lines -> t.products: product_id'
   - 't.orders -> t.customers: customer_id'
+</file>
+
+<file path="skills/interactive-maps/examples/organisation.yaml" url="https://friett.github.io/agent-skills/interactive-maps/examples/organisation.yaml">
+# Fictional company without source code: organisation chart and use case
+title: Organisation
+icon: users
+about: Teams and the expense claim process
+
+records:
+  director: {name: Director, icon: user, sub: General management, fields: {Kind: Role}}
+  product: {name: Product, icon: package, sub: Web shop and data, fields: {Kind: Department, Location: Amsterdam}}
+  sales: {name: Sales, icon: handshake, sub: Client contracts, fields: {Kind: Department, Location: Utrecht}}
+  finance:
+    name: Finance
+    icon: landmark
+    sub: Payments and reporting
+    fields: {Kind: Department, Location: Amsterdam, Source: 'Interview, 12 December'}
+  shop: {name: Shop team, icon: shopping-cart, sub: Checkout and catalogue, fields: {Kind: Team, Location: Amsterdam}}
+  data: {name: Data team, icon: chart-no-axes-column, sub: Reports and forecasts, fields: {Kind: Team, Location: Amsterdam}}
+  employee: {name: Employee, icon: user, sub: Claim submission, fields: {Kind: Role}}
+  manager: {name: Manager, icon: user-check, sub: Approval up to €500, fields: {Kind: Role}}
+  payroll: {name: Payroll provider, icon: building-2, sub: Monthly salary run, fields: {Kind: External}}
+
+views:
+- id: teams
+  title: Teams
+  direction: down
+  nodes: [director, product, sales, finance, shop, data]
+  lines:
+  - director -> product
+  - director -> sales
+  - director -> finance
+  - product -> shop
+  - product -> data
+  links:
+    finance: claim
+
+- id: claim
+  title: Expense claim
+  about: Receipt to reimbursement
+  nodes: [employee, manager, finance, payroll]
+  lines:
+  - 'employee -> manager: receipt'
+  - 'manager -> finance: approval'
+  - 'finance -> payroll: amount'
+  - 'payroll -> employee: payment'
+  flows:
+  - id: approved
+    title: Approved claim
+    steps:
+    - {go: employee -> manager, title: Receipt submission, about: Photo and cost centre}
+    - {at: manager, title: Policy check, about: Finance approval above €500}
+    - {go: manager -> finance, title: Approval}
+    - {go: finance -> payroll, title: Addition to the salary run, about: 'Deadline: day 20'}
+    - {go: payroll -> employee, title: Reimbursement}
 </file>
 
 <file path="skills/taste/SKILL.md" url="https://friett.github.io/agent-skills/taste/SKILL.md">

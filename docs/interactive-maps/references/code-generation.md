@@ -16,17 +16,17 @@ Failure conditions:
 
 - Code element without record
 - Record without code element
-- Invalid `Code` or `Docs` path
+- Invalid code reference: `build-map.mjs --check` with `code_root`
 - Outdated `maps.html`
 
 CI without a browser: `build-map.mjs --check`
 
 ## Viewer embedding
 
-`buildPage(template, data, start)` in `scripts/core/page.mjs`, with a sandboxed frame:
+`buildPage(template, data, start)` in `scripts/core/page.mjs`, with a sandboxed frame. `play`: automatic flow playback.
 
 ```js
-{ embedded: true, hash: 'v=map/view&f=flow&s=1', theme: 'light' }
+{ embedded: true, hash: 'v=map/view&f=flow&s=1', theme: 'light', play: false }
 ```
 
 Validated maps for a custom layout step: `--json maps.json`. Environment of `layout.mjs` and `page.mjs`: Node or browser.

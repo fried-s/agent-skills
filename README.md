@@ -7,7 +7,7 @@
   </a>
 </p>
 
-<p align="center">Skills for system maps, wording and design</p>
+<p align="center">Skills for interactive maps, wording and design</p>
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/agents-dark.svg"><img src=".github/agents-light.svg" alt="Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode" height="26"></picture></p>
 
@@ -22,7 +22,7 @@
 
 | Skill | Description | Source |
 |---|---|---|
-| [interactive-maps](https://friett.github.io/agent-skills/interactive-maps/) | System maps as a single HTML file, built from YAML or JSON | [SKILL.md](skills/interactive-maps/SKILL.md) |
+| [interactive-maps](https://friett.github.io/agent-skills/interactive-maps/) | Interactive maps as a single HTML file, with or without source code: architecture, codebase, use case, process, organisation | [SKILL.md](skills/interactive-maps/SKILL.md) |
 | [taste](https://friett.github.io/agent-skills/taste/) | Minimal style for wording and design: text, websites, applications, slides | [SKILL.md](skills/taste/SKILL.md) |
 
 Text version for language models: [llms.txt](https://friett.github.io/agent-skills/llms.txt)
@@ -61,7 +61,7 @@ Command `Chat: Install Plugin from Source`, source `https://github.com/friett/ag
 | `plugin.json` | [Agent Plugins](https://agent-plugins.org) manifest |
 | `site/` | Website source |
 | `docs/` | Website build, GitHub Pages root |
-| `tests/` | Validator tests |
+| `tests/` | Tests of validation and code references |
 | `.github/` | README images |
 
 ## Development

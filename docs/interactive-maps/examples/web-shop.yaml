@@ -1,4 +1,4 @@
-# Fictional web shop, template for all format features
+# Fictional web shop with source code in shop/, template for all format features
 title: Order fulfilment
 icon: shopping-cart
 about: Checkout to shipment
@@ -12,8 +12,8 @@ records:
   payments:
     name: Payment provider
     icon: credit-card
-    sub: Payment processing
-    fields: {Kind: External}
+    sub: Card payments
+    fields: {Kind: External, Code: 'services/api/payments.py#charge'}
   backend:
     name: Backend
     icon: server
@@ -21,15 +21,16 @@ records:
     fields: {Kind: Host}
   api:
     name: Shop API
-    icon: code
+    icon: globe
     sub: Orders and stock
     about: Public HTTP API
     fields: {Kind: Service, Owner: Shop team, Code: services/api}
     rows:
-      title: Endpoints
+      title: Functions
       items:
-      - {name: /orders, type: POST, note: Order creation}
-      - {name: /products, type: GET, note: Product list with stock}
+      - {name: create_order, note: Stock check and payment, code: 'services/api/orders.py#create_order'}
+      - {name: check_stock, note: Row lock per product, code: 'services/api/orders.py#check_stock'}
+      - {name: charge, note: Payment request, code: 'services/api/payments.py#charge'}
   queue:
     name: Order queue
     icon: list-ordered
@@ -38,40 +39,59 @@ records:
   worker:
     name: Fulfilment worker
     icon: package
-    sub: Shipment processing
-    fields: {Kind: Service, Owner: Warehouse team, Code: services/worker}
+    sub: Shipment booking
+    fields: {Kind: Service, Owner: Warehouse team, Code: services/worker/main.py}
   db:
     name: Shop database
     icon: database
-    sub: Orders, customers, products
+    sub: Four tables
     about: Relational database
-    fields: {Kind: Database, Owner: Platform team}
+    fields: {Kind: Database, Owner: Platform team, Code: db/schema.sql}
   t.orders:
     name: orders
     icon: table
     sub: One row per order
-    fields: {Kind: Table}
+    fields: {Kind: Table, Code: 'db/schema.sql#orders'}
     rows:
       title: Columns
       items:
       - {name: id, type: uuid, note: Primary key}
       - {name: customer_id, type: uuid, note: Foreign key to customers}
       - {name: status, type: text, note: 'new, paid or shipped'}
+      - {name: created_at, type: timestamptz, note: Time of submission}
   t.customers:
     name: customers
     icon: table
     sub: One row per customer
-    fields: {Kind: Table}
+    fields: {Kind: Table, Code: 'db/schema.sql#customers'}
+    rows:
+      title: Columns
+      items:
+      - {name: id, type: uuid, note: Primary key}
+      - {name: email, type: text, note: Unique address}
   t.products:
     name: products
     icon: table
     sub: One row per product
-    fields: {Kind: Table}
+    fields: {Kind: Table, Code: 'db/schema.sql#products'}
+    rows:
+      title: Columns
+      items:
+      - {name: id, type: uuid, note: Primary key}
+      - {name: name, type: text, note: Product name}
+      - {name: price_cents, type: integer, note: Price in cents}
+      - {name: stock, type: integer, note: Available items}
   t.order_lines:
     name: order_lines
     icon: table
-    sub: One row per product per order
-    fields: {Kind: Table}
+    sub: One row per ordered product
+    fields: {Kind: Table, Code: 'db/schema.sql#order_lines'}
+    rows:
+      title: Columns
+      items:
+      - {name: order_id, type: uuid, note: Foreign key to orders}
+      - {name: product_id, type: uuid, note: Foreign key to products}
+      - {name: quantity, type: integer, note: Ordered items}
 
 views:
 - id: overview
@@ -81,8 +101,8 @@ views:
   - shopper
   - id: backend
     nodes: [api, queue, worker]
-  - db
   - payments
+  - db
   lines:
   - 'shopper -> api: HTTPS'
   - 'api -> payments: payment'
@@ -99,23 +119,32 @@ views:
     steps:
     - go: shopper -> api
       title: Order submission
+      code: services/api/orders.py#create_order
     - at: api
       title: Stock check
+      about: Row lock per product until commit
+      code: services/api/orders.py#check_stock
     - go: api -> payments
       title: Payment request
+      about: Order id as idempotency key
+      code: services/api/payments.py#charge
     - go: payments -> api
       title: Payment confirmation
       about: Response, opposite to the line direction
     - go: api -> queue
       title: Queue message
+      code: services/api/orders.py#L26-L28
     - go: queue -> worker
       title: Message consumption
+      code: services/worker/main.py#run
     - go: worker -> db
       title: Shipped status update
+      code: services/worker/main.py#ship
 
 - id: tables
   title: Tables
   about: Tables and foreign keys
+  rows: 6
   nodes: [t.order_lines, t.orders, t.customers, t.products]
   lines:
   - 't.order_lines -> t.orders: order_id'
