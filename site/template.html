@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>interactive-maps</title>
+<meta name="description" content="Agent skill. System maps as a single HTML file, built from YAML or JSON. Linked views, record details, filters, step-by-step flows.">
+<meta property="og:title" content="interactive-maps">
+<meta property="og:description" content="Agent skill for system maps. YAML source, single HTML output.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://friett.github.io/agent-skills/">
+<meta property="og:image" content="https://friett.github.io/agent-skills/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script>try { const t = localStorage.getItem("skills-theme"); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+<style>
+@font-face { font-family: "Instrument Serif"; src: url(data:font/woff2;base64,{{SERIF}}) format("woff2"); font-display: swap; }
+@font-face { font-family: Inter; src: url(data:font/woff2;base64,{{SANS}}) format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  color-scheme: light;
+  --bg: #fff; --ink: #000; --grey: #6d6d6d; --glass: rgba(0,0,0,.035); --glass-2: rgba(0,0,0,.07);
+  --hi: rgba(0,0,0,.24); --mid: rgba(0,0,0,.12); --lo: rgba(0,0,0,.07); --card: #fff; --lift: 0 30px 70px -44px rgba(0,0,0,.4);
+  --serif: "Instrument Serif", "Times New Roman", serif; --out: cubic-bezier(.23,1,.32,1);
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #000; --ink: #fff; --grey: #9a9a9a; --glass: rgba(255,255,255,.06); --glass-2: rgba(255,255,255,.12);
+  --hi: rgba(255,255,255,.42); --mid: rgba(255,255,255,.16); --lo: rgba(255,255,255,.1); --card: #0e0e0e; --lift: none;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) {
+  color-scheme: dark;
+  --bg: #000; --ink: #fff; --grey: #9a9a9a; --glass: rgba(255,255,255,.06); --glass-2: rgba(255,255,255,.12);
+  --hi: rgba(255,255,255,.42); --mid: rgba(255,255,255,.16); --lo: rgba(255,255,255,.1); --card: #0e0e0e; --lift: none;
+} }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 Inter, system-ui, sans-serif; font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; text-decoration-color: var(--grey); }
+a:hover { text-decoration-color: currentColor; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+h1, h2, .name { font-family: var(--serif); font-weight: 400; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.in { width: 100%; max-width: 1222px; margin: 0 auto; padding-inline: clamp(20px, 4vw, 40px); }
+#bar { position: fixed; inset: 0 auto auto 0; z-index: 9; height: 3px; width: 100%; background: var(--ink); transform: scaleX(0); transform-origin: 0 0; }
+
+.top { display: flex; align-items: center; gap: 6px; padding-block: 18px; font-size: 15px; }
+.top a { text-decoration: none; display: inline-flex; align-items: center; min-height: 40px; }
+.top .me { gap: 10px; margin-right: auto; }
+.top .gh, #theme { padding: 0 14px; border-radius: 999px; color: var(--grey); transition: color .2s, background-color .2s; }
+#theme { border: 0; background: none; width: 40px; height: 40px; padding: 0; display: grid; place-items: center; }
+#theme svg { width: 18px; height: 18px; }
+.top .gh:hover, #theme:hover { color: var(--ink); background: var(--glass); }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 430px); gap: 28px 56px; align-items: end; padding-block: clamp(36px, 9vh, 104px) clamp(36px, 6vh, 64px); }
+h1 { font-size: clamp(3.7rem, 10.6vw, 8.6rem); line-height: .88; letter-spacing: -.045em; }
+.role { color: var(--grey); font-size: 13px; letter-spacing: .06em; margin-top: 22px; }
+.lead { font-size: clamp(18px, 1.5vw, 20px); line-height: 1.45; letter-spacing: -.01em; }
+.act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+.lit { position: relative; }
+.lit::before { content: ""; position: absolute; inset: 0; padding: 1px; border-radius: inherit; pointer-events: none; z-index: 3; background: linear-gradient(150deg, var(--hi), var(--lo) 28%, var(--lo) 72%, var(--mid)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 24px; border: 0; border-radius: 999px; background: none; text-decoration: none; font-size: 15px; white-space: nowrap; transition: transform .14s var(--out), background-color .2s; }
+.btn:hover { background: var(--glass); }
+.btn:active, .chip:active { transform: scale(.97); }
+.btn.full { background: var(--ink); color: var(--bg); }
+.btn.full::before { display: none; }
+.btn.full:hover { background: color-mix(in srgb, var(--ink) 82%, var(--bg)); }
+
+.card { border-radius: 28px; background: var(--card); box-shadow: var(--lift); overflow: hidden; isolation: isolate; }
+.view { position: relative; height: clamp(420px, 56vh, 540px); background: var(--card); }
+.view iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity .28s; }
+.view iframe.on { opacity: 1; }
+#shield { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: none; }
+#shield[hidden] { display: none; }
+#shield span { position: absolute; inset: 0 0 auto; height: 64px; display: flex; align-items: center; justify-content: flex-end; padding: 0 16px; background: var(--card); }
+#shield b { font-weight: 400; font-size: 14px; background: var(--ink); color: var(--bg); border-radius: 999px; padding: 9px 18px; }
+.foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 32px; padding: 24px 28px 28px; background: linear-gradient(var(--glass), transparent); }
+.name { font-size: clamp(1.9rem, 2.6vw, 2.3rem); line-height: 1.05; }
+.foot p { color: var(--grey); margin-top: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 0; border-radius: 999px; min-height: 38px; padding: 0 16px; background: none; font-size: 14px; transition: transform .14s var(--out), background-color .2s; }
+.chip:hover { background: var(--glass); }
+.chip[aria-pressed=true] { background: var(--ink); color: var(--bg); }
+
+section > dl { margin-top: 28px; }
+section { padding-top: clamp(88px, 12vw, 168px); }
+h2 { font-size: clamp(2.8rem, 6vw, 4.8rem); line-height: .95; }
+.text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px clamp(40px, 7vw, 96px); align-items: center; margin-top: clamp(28px, 4vw, 52px); }
+dl { margin: 0; }
+dl > div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 16px; padding: 13px 0; border-top: 1px solid var(--lo); }
+dt { color: var(--grey); }
+dd { margin: 0; }
+code { font: .88em/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.scroll { overflow-x: auto; margin-top: clamp(24px, 3vw, 44px); }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th { font-weight: 400; color: var(--grey); }
+th, td { padding: 13px 24px 13px 0; border-bottom: 1px solid var(--lo); vertical-align: top; }
+pre { margin: 0; font: 13.5px/1.75 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-x: auto; }
+.code { background: var(--glass); box-shadow: none; }
+.code pre { padding: 28px 30px; color: var(--grey); }
+.code b { font-weight: 400; color: var(--ink); }
+
+.asks { list-style: none; margin: clamp(24px, 3vw, 44px) -24px 0; padding: 0; }
+.asks button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 24px; text-align: left; border: 0; background: none; padding: 15px 24px; border-radius: 28px; transition: background-color .2s; }
+.asks button:hover { background: var(--glass); }
+.asks .q { font-family: var(--serif); font-size: clamp(1.55rem, 2.9vw, 2.35rem); line-height: 1.08; letter-spacing: -.025em; }
+.asks .c { flex: none; font-size: 14px; color: var(--grey); min-width: 4.2em; text-align: right; }
+
+.get { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px clamp(40px, 7vw, 96px); align-items: start; }
+.get .side dl { margin-top: 28px; }
+.box { padding: 18px 18px 22px; }
+.box .chips { padding-bottom: 6px; }
+.type { padding: 18px 12px 0; color: var(--grey); font-size: 13px; }
+#cmd { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 5.2em; padding: 8px 12px 20px; font-size: 14px; color: var(--ink); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 28px; margin-top: clamp(88px, 12vw, 168px); padding-bottom: 36px; color: var(--grey); font-size: 14px; }
+
+@media (max-width: 860px) {
+  .hero, .text, .get { grid-template-columns: minmax(0, 1fr); }
+  .view { height: min(600px, 76vh); }
+  .foot { padding: 22px 20px 22px; }
+  .asks { margin-inline: -20px; }
+  .asks button { padding: 14px 20px; }
+  .code pre { padding: 22px; font-size: 12px; }
+  thead { display: none; } tr { display: block; padding: 13px 0; border-bottom: 1px solid var(--lo); } td { display: block; padding: 0; border: 0; } td + td { color: var(--grey); margin-top: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<div id="bar" aria-hidden="true"></div>
+<div class="in">
+  <header class="top">
+    <a class="me" href="https://fried.scholvinck.me"><img src="icon.svg" alt="" width="22" height="22">fried</a>
+    <a class="gh" href="https://github.com/friett/agent-skills">GitHub</a>
+    <button type="button" id="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Interactive<br>maps</h1>
+        <p class="role">Agent skill</p>
+      </div>
+      <div>
+        <p class="lead">System maps as a single HTML file, built from YAML or JSON. Linked views, record details, filters, step-by-step flows.</p>
+        <p class="act"><a class="btn full" href="#install">Installation</a><a class="btn lit" href="maps.html">Full-screen example</a></p>
+      </div>
+    </div>
+
+    <div class="card lit" id="card">
+      <div class="view" id="view"><button type="button" id="shield"><span><b>Interactive mode</b></span></button></div>
+      <div class="foot">
+        <div><h2 class="name" id="name"></h2><p id="about"></p></div>
+        <div class="chips" role="group" aria-label="Examples">
+          <button type="button" class="chip lit" data-go="v=skill/overview&amp;f=make&amp;s=1" data-about="Request to HTML output" aria-pressed="true">Skill workflow</button>
+          <button type="button" class="chip lit" data-go="v=web-page/overview&amp;f=load&amp;s=1" data-about="DNS, CDN, origin, database" aria-pressed="false">Page request</button>
+          <button type="button" class="chip lit" data-go="v=web-shop/overview&amp;f=checkout&amp;s=1" data-about="Checkout to shipment" aria-pressed="false">Order fulfilment</button>
+        </div>
+      </div>
+    </div>
+
+    <section id="install" class="get">
+      <div class="side">
+        <h2>Installation</h2>
+        <dl>
+          <div><dt>Required</dt><dd>Node.js 20+</dd></div>
+          <div><dt>Optional</dt><dd><a href="https://docs.astral.sh/uv/">uv</a>, for the browser test</dd></div>
+        </dl>
+      </div>
+      <div class="card code lit box">
+        <div class="chips" role="group" aria-label="Agent">
+          <button type="button" class="chip" data-cmd="npx skills@latest add friett/agent-skills" data-type="Shell" aria-pressed="true">All agents</button>
+          <button type="button" class="chip" data-cmd="/plugin marketplace add friett/agent-skills&#10;/plugin install fried@friett" data-type="Claude Code prompt" aria-pressed="false">Claude Code</button>
+          <button type="button" class="chip" data-cmd="codex plugin marketplace add friett/agent-skills" data-type="Shell" aria-pressed="false">Codex</button>
+          <button type="button" class="chip" data-cmd="https://github.com/friett/agent-skills" data-type="Command palette: Chat: Install Plugin from Source" aria-pressed="false">VS Code</button>
+        </div>
+        <p class="type" id="type"></p>
+        <pre id="cmd"></pre>
+        <div class="row"><button type="button" class="btn full" id="copy">Copy</button><a class="btn lit" href="interactive-maps.zip" download>Zip archive</a></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Example prompts</h2>
+      <ul class="asks">
+        <li><button type="button"><span class="q">Interactive map of this repository</span><span class="c">Copy</span></button></li>
+        <li><button type="button"><span class="q">Payment flow, checkout to database</span><span class="c">Copy</span></button></li>
+        <li><button type="button"><span class="q">Database schema with joins</span><span class="c">Copy</span></button></li>
+        <li><button type="button"><span class="q">Deployment pipeline, pull request to production</span><span class="c">Copy</span></button></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Map format</h2>
+      <div class="text">
+        <dl>
+          <div><dt>Source</dt><dd>YAML or JSON, one file per map</dd></div>
+          <div><dt>Structure</dt><dd>Records, views, lines, flows</dd></div>
+          <div><dt>Layout</dt><dd>ELK layered layout, orthogonal edge routing</dd></div>
+          <div><dt>Validation</dt><dd>Structure, references, duplicates, text rules</dd></div>
+          <div><dt>Output</dt><dd>Self-contained HTML, no network requests</dd></div>
+          <div><dt>URL state</dt><dd><code>#v=map/view&amp;f=flow&amp;s=step</code></dd></div>
+        </dl>
+        <div class="card code lit"><pre tabindex="0" aria-label="Example of a map file">records:
+  browser: {name: <b>Browser</b>, icon: app-window}
+  cdn: {name: <b>CDN</b>, icon: cloud}
+
+views:
+- id: overview
+  title: <b>Page request</b>
+  nodes: [browser, cdn]
+  lines:
+  - '<b>browser -&gt; cdn: HTTPS</b>'
+  flows:
+  - id: load
+    title: <b>Cache miss</b>
+    steps:
+    - go: browser -&gt; cdn
+      title: <b>HTTPS request</b></pre></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Commands</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Command</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>npm install --prefix scripts</code></td><td>Dependency installation</td></tr>
+          <tr><td><code>node scripts/build-map.mjs map.yaml --check</code></td><td>Validation only</td></tr>
+          <tr><td><code>node scripts/build-map.mjs map.yaml --out maps.html</code></td><td>HTML build</td></tr>
+          <tr><td><code>node scripts/build-map.mjs map.yaml --json maps.json</code></td><td>HTML build with JSON export</td></tr>
+          <tr><td><code>uv run --with playwright python scripts/check-map.py maps.html</code></td><td>Headless browser test</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section>
+      <h2>Related skills</h2>
+      <dl>
+        <div><dt><a href="https://github.com/friett/agent-skills/blob/main/skills/taste/SKILL.md">taste</a></dt><dd>Minimal style for design and wording, shared principles</dd></div>
+        <div><dt><a href="https://github.com/friett/agent-skills/blob/main/skills/taste-text/SKILL.md">taste-text</a></dt><dd>Wording for documentation, blogs, emails, slides and UI text</dd></div>
+        <div><dt><a href="https://github.com/friett/agent-skills/blob/main/skills/taste-design/SKILL.md">taste-design</a></dt><dd>Visual pointers for slides, documents, diagrams and interfaces</dd></div>
+        <div><dt><a href="https://github.com/friett/agent-skills/blob/main/skills/taste-web/SKILL.md">taste-web</a></dt><dd>Layout and motion for minimal, scroll-driven websites</dd></div>
+        <div><dt><a href="https://github.com/friett/agent-skills/blob/main/skills/taste-app/SKILL.md">taste-app</a></dt><dd>Layout and interaction for functional applications</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer><a href="https://fried.scholvinck.me">Fried Schölvinck</a><a href="https://github.com/friett/agent-skills/blob/main/LICENSE">MIT license</a></footer>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+const root = document.documentElement, view = $("#view"), shield = $("#shield"), plays = $$("[data-go]");
+const calm = matchMedia("(prefers-reduced-motion: reduce)"), night = matchMedia("(prefers-color-scheme: dark)");
+const theme = () => root.dataset.theme || (night.matches ? "dark" : "light");
+let frame, ready = false, next = null;
+
+const tell = (message) => frame.contentWindow.postMessage({ source: "maps-host", ...message }, "*");
+const go = (hash) => { if (ready) tell({ type: "map-go", hash }); else next = hash; };
+function mount() {
+  ready = false;
+  frame?.remove();
+  frame = document.createElement("iframe");
+  frame.title = "Example of an interactive map";
+  frame.tabIndex = -1;
+  frame.src = "embed.html";
+  view.prepend(frame);
+}
+function mark(button) {
+  plays.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+  $("#name").textContent = button.textContent;
+  $("#about").textContent = button.dataset.about;
+}
+addEventListener("message", (e) => {
+  if (e.source !== frame?.contentWindow || e.data?.source !== "maps-viewer") return;
+  if (e.data.type === "map-download") { const a = document.createElement("a"); a.href = "maps.html"; a.download = "maps.html"; a.click(); return; }
+  if (e.data.type !== "map-route") return;
+  if (ready) {
+    const at = new URLSearchParams(e.data.hash).get("v")?.split("/")[0];
+    const button = plays.find((b) => b.dataset.go.startsWith(`v=${at}/`));
+    if (button) mark(button);
+    return;
+  }
+  ready = true;
+  tell({ type: "map-theme", theme: theme() });
+  frame.classList.add("on");
+  if (next) { const hash = next; next = null; go(hash); }
+});
+plays.forEach((b) => b.addEventListener("click", () => { mark(b); go(b.dataset.go); }));
+// No scroll capture before activation
+shield.addEventListener("click", () => { shield.hidden = true; frame.tabIndex = 0; frame.focus(); });
+document.addEventListener("pointerdown", (e) => { if (!e.target.closest("#card")) { shield.hidden = false; frame.tabIndex = -1; } });
+mark(plays[0]);
+mount();
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); if (!calm.matches) go(plays[0].dataset.go); } }, { threshold: .35 }).observe(view);
+
+$("#theme").addEventListener("click", () => {
+  root.dataset.theme = theme() === "dark" ? "light" : "dark";
+  try { localStorage.setItem("skills-theme", root.dataset.theme); } catch {}
+  if (ready) tell({ type: "map-theme", theme: theme() });
+});
+night.addEventListener("change", () => ready && tell({ type: "map-theme", theme: theme() }));
+
+let due = false;
+function paint() {
+  due = false;
+  const end = document.documentElement.scrollHeight - innerHeight;
+  $("#bar").style.transform = `scaleX(${end > 0 ? Math.min(1, scrollY / end) : 0})`;
+}
+const ask = () => { if (!due) { due = true; requestAnimationFrame(paint); } };
+addEventListener("scroll", ask, { passive: true });
+addEventListener("resize", ask);
+paint();
+
+const picks = $$("[data-cmd]");
+function pick(b) {
+  picks.forEach((p) => p.setAttribute("aria-pressed", String(p === b)));
+  $("#cmd").textContent = b.dataset.cmd;
+  $("#type").textContent = b.dataset.type;
+}
+picks.forEach((b) => b.addEventListener("click", () => pick(b)));
+pick(picks[0]);
+
+async function copy(text, label) {
+  const was = label.dataset.was ??= label.textContent;
+  try { await navigator.clipboard.writeText(text); label.textContent = "Copied"; } catch { label.textContent = "Not copied"; }
+  setTimeout(() => { label.textContent = was; }, 1800);
+}
+$$(".asks button").forEach((b) => b.addEventListener("click", () => copy(b.querySelector(".q").textContent, b.querySelector(".c"))));
+$("#copy").addEventListener("click", (e) => copy($("#cmd").textContent, e.currentTarget));
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+title: Web shop maps
+code_url: https://github.com/example/shop/blob/main/{path}
+filters: [Kind, Owner]
+tones:
+  Person: external
+  External: external

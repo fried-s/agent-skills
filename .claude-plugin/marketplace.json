@@ -1,0 +1,12 @@
+{
+  "name": "friett",
+  "description": "Agent skills by Fried Schölvinck",
+  "owner": { "name": "Fried Schölvinck", "url": "https://fried.scholvinck.me" },
+  "plugins": [
+    {
+      "name": "fried",
+      "source": "./",
+      "description": "Agent skills for system maps, wording and web design"
+    }
+  ]
+}

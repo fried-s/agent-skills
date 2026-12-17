@@ -1,0 +1,123 @@
+# Fictional web shop, template for all format features
+title: Order fulfilment
+icon: shopping-cart
+about: Checkout to shipment
+
+records:
+  shopper:
+    name: Shopper
+    icon: user
+    sub: Web client
+    fields: {Kind: Person}
+  payments:
+    name: Payment provider
+    icon: credit-card
+    sub: Payment processing
+    fields: {Kind: External}
+  backend:
+    name: Backend
+    icon: server
+    sub: Single cluster
+    fields: {Kind: Host}
+  api:
+    name: Shop API
+    icon: code
+    sub: Orders and stock
+    about: Public HTTP API
+    fields: {Kind: Service, Owner: Shop team, Code: services/api}
+    rows:
+      title: Endpoints
+      items:
+      - {name: /orders, type: POST, note: Order creation}
+      - {name: /products, type: GET, note: Product list with stock}
+  queue:
+    name: Order queue
+    icon: list-ordered
+    sub: Paid orders
+    fields: {Kind: Queue, Owner: Platform team}
+  worker:
+    name: Fulfilment worker
+    icon: package
+    sub: Shipment processing
+    fields: {Kind: Service, Owner: Warehouse team, Code: services/worker}
+  db:
+    name: Shop database
+    icon: database
+    sub: Orders, customers, products
+    about: Relational database
+    fields: {Kind: Database, Owner: Platform team}
+  t.orders:
+    name: orders
+    icon: table
+    sub: One row per order
+    fields: {Kind: Table}
+    rows:
+      title: Columns
+      items:
+      - {name: id, type: uuid, note: Primary key}
+      - {name: customer_id, type: uuid, note: Foreign key to customers}
+      - {name: status, type: text, note: 'new, paid or shipped'}
+  t.customers:
+    name: customers
+    icon: table
+    sub: One row per customer
+    fields: {Kind: Table}
+  t.products:
+    name: products
+    icon: table
+    sub: One row per product
+    fields: {Kind: Table}
+  t.order_lines:
+    name: order_lines
+    icon: table
+    sub: One row per product per order
+    fields: {Kind: Table}
+
+views:
+- id: overview
+  title: Overview
+  about: Services, queue and database
+  nodes:
+  - shopper
+  - id: backend
+    nodes: [api, queue, worker]
+  - db
+  - payments
+  lines:
+  - 'shopper -> api: HTTPS'
+  - 'api -> payments: payment'
+  - api -> queue
+  - queue -> worker
+  - 'api -> db: orders'
+  - 'worker -> db: status'
+  links:
+    db: tables
+  flows:
+  - id: checkout
+    title: Paid order
+    about: Checkout to shipment
+    steps:
+    - go: shopper -> api
+      title: Order submission
+    - at: api
+      title: Stock check
+    - go: api -> payments
+      title: Payment request
+    - go: payments -> api
+      title: Payment confirmation
+      about: Response, opposite to the line direction
+    - go: api -> queue
+      title: Queue message
+    - go: queue -> worker
+      title: Message consumption
+    - go: worker -> db
+      title: Shipped status update
+
+- id: tables
+  title: Tables
+  about: Tables and foreign keys
+  nodes: [t.order_lines, t.orders, t.customers, t.products]
+  lines:
+  - 't.order_lines -> t.orders: order_id'
+  - 't.order_lines -> t.products: product_id'
+  - 't.orders -> t.customers: customer_id'

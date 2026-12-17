@@ -1,0 +1,29 @@
+title: Page request
+icon: globe
+about: DNS, CDN, origin, database
+records:
+  browser: {name: Browser, icon: app-window, sub: HTTP client, fields: {Kind: Person}}
+  dns: {name: DNS resolver, icon: book-open, sub: Name resolution, fields: {Kind: External}}
+  cdn: {name: CDN, icon: cloud, sub: Edge cache, fields: {Kind: Service}}
+  server: {name: Origin server, icon: server, sub: Page rendering, fields: {Kind: Host}}
+  db: {name: Database, icon: database, sub: Content storage, fields: {Kind: Database}}
+views:
+- id: overview
+  title: Page request
+  nodes: [browser, dns, cdn, server, db]
+  lines:
+  - 'browser -> dns: lookup'
+  - 'browser -> cdn: HTTPS'
+  - 'cdn -> server: miss'
+  - 'server -> db: query'
+  flows:
+  - id: load
+    title: Cache miss
+    steps:
+    - {go: browser -> dns, title: DNS lookup}
+    - {go: dns -> browser, title: IP address response}
+    - {go: browser -> cdn, title: TLS handshake and HTTPS request}
+    - {go: cdn -> server, title: Cache miss, about: Request forwarding to origin}
+    - {go: server -> db, title: Content query}
+    - {go: server -> cdn, title: Origin response, about: Edge cache write}
+    - {go: cdn -> browser, title: Page response}
