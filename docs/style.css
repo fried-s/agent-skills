@@ -167,7 +167,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6p
 .tabs a { white-space: nowrap; text-decoration: none; color: var(--grey); font-size: 14px; min-height: 38px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px; transition: color .2s, background-color .2s; }
 .tabs a:hover { color: var(--ink); }
 .tabs a[aria-current] { color: var(--ink); background: var(--glass-2); }
-.file { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 0 clamp(32px, 5vw, 72px); padding: clamp(28px, 4vw, 52px) clamp(22px, 4vw, 52px) clamp(36px, 5vw, 64px); }
+.file { scroll-margin-top: 72px; display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 0 clamp(32px, 5vw, 72px); padding: clamp(28px, 4vw, 52px) clamp(22px, 4vw, 52px) clamp(36px, 5vw, 64px); }
 .file[hidden] { display: none; }
 .toc { position: sticky; top: 88px; align-self: start; font-size: 14px; }
 .toc a { display: block; padding: 6px 0; color: var(--grey); text-decoration: none; }
