@@ -23,11 +23,7 @@
 | Skill | Description | Source |
 |---|---|---|
 | [interactive-maps](https://friett.github.io/agent-skills/interactive-maps/) | System maps as a single HTML file, built from YAML or JSON | [SKILL.md](skills/interactive-maps/SKILL.md) |
-| [taste](https://friett.github.io/agent-skills/taste/) | Minimal style for design and wording, shared principles | [SKILL.md](skills/taste/SKILL.md) |
-| [taste-text](https://friett.github.io/agent-skills/taste-text/) | Wording for documentation, blogs, emails, slides and UI text | [SKILL.md](skills/taste-text/SKILL.md) |
-| [taste-design](https://friett.github.io/agent-skills/taste-design/) | Visual pointers for slides, documents, diagrams and interfaces | [SKILL.md](skills/taste-design/SKILL.md) |
-| [taste-web](https://friett.github.io/agent-skills/taste-web/) | Layout and motion for minimal, scroll-driven websites | [SKILL.md](skills/taste-web/SKILL.md) |
-| [taste-app](https://friett.github.io/agent-skills/taste-app/) | Layout and interaction for functional applications | [SKILL.md](skills/taste-app/SKILL.md) |
+| [taste](https://friett.github.io/agent-skills/taste/) | Minimal style for wording and design: text, websites, applications, slides | [SKILL.md](skills/taste/SKILL.md) |
 
 Text version for language models: [llms.txt](https://friett.github.io/agent-skills/llms.txt)
 

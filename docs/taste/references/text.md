@@ -1,11 +1,6 @@
----
-name: taste-text
-description: Wording for documentation, blogs, emails, slides, websites, artifacts, UI text and diagrams, in the style of plain developer documentation. Noun phrases and standard terms, no sentences in titles or descriptions, no sales language. Use when writing or rewriting any of these, and for requests such as "formal terms", "docs style", "no sales talk" or "geen zinnen". Not for private messages, fiction or requested marketing copy.
----
+# Text
 
-# taste-text
-
-Text part of `taste`. Model: reference documentation of a good developer tool. Precise, neutral, easy to scan. Any language.
+Model: reference documentation of a good developer tool. Precise, neutral, easy to scan. Any language. Not for private messages, fiction or requested marketing copy.
 
 ## Rules
 

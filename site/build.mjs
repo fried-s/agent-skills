@@ -144,7 +144,8 @@ const row = (skill) => `      <li>
           <div><h2>${skill.name}</h2><p>${esc(skill.about)}</p><p class="for">${skill.use.join(', ')}</p></div>
           <div class="art">${read(`site/art/${skill.name}.svg`).trim()}</div>
         </a>
-        <a class="icon" href="${REPO}/tree/main/skills/${skill.name}" aria-label="${skill.name} on GitHub" title="${skill.name} on GitHub">${ICON.github}</a>
+        <a class="icon" href="${REPO}/tree/main/skills/${skill.name}" aria-label="${skill.name} on GitHub" title="${skill.name} on GitHub">${ICON.github}</a>${skill.parts ? `
+        <ul class="parts">${skill.parts.map((part) => `<li><a href="${skill.name}/#${part.id}"><div class="art">${read(`site/art/${part.id}.svg`).trim()}</div><h3>${part.name}</h3><p>${esc(part.about)}</p></a></li>`).join('')}</ul>` : ''}
       </li>`;
 write('index.html', render({
   title: 'Agent skills', description: about, url: SITE, base: '', markdown: 'llms-full.txt', class: 'home',
@@ -169,8 +170,8 @@ ${skills.map(row).join('\n')}
       <div class="side">
         <h2>Installation</h2>
         <dl>
-          <div><dt>Content</dt><dd>All ${skills.length} skills</dd></div>
-          <div><dt>Single skill</dt><dd><code>--skill taste-web</code></dd></div>
+          <div><dt>Content</dt><dd>${skills.length} skills</dd></div>
+          <div><dt>Single skill</dt><dd><code>--skill taste</code></dd></div>
           <div><dt>License</dt><dd>MIT</dd></div>
         </dl>
       </div>
@@ -179,6 +180,11 @@ ${skills.map(row).join('\n')}
   </main>
 `,
 }));
+
+// Former pages of the merged skills
+for (const [from, to] of [['taste-text', '#text'], ['taste-web', '#web'], ['taste-app', '#app'], ['taste-design', '#skill-look']]) {
+  write(`${from}/index.html`, `<!doctype html><meta charset="utf-8"><title>taste</title><link rel="canonical" href="${SITE}taste/"><meta http-equiv="refresh" content="0; url=../taste/${to}"><a href="../taste/${to}">taste</a>\n`);
+}
 
 const full_text = [];
 for (const [index, skill] of skills.entries()) {
@@ -250,7 +256,7 @@ A skill is a folder with a \`SKILL.md\` file: instructions for one type of task.
 - Direct: read the \`SKILL.md\` below that fits the task and follow it
 - Installed: \`npx skills@latest add friett/agent-skills\`, or one skill with \`--skill <name>\`. Plugin: \`/plugin marketplace add friett/agent-skills\`, then \`/plugin install fried@friett\`
 
-\`interactive-maps\` also needs its scripts: installation, or the [zip archive](${SITE}interactive-maps.zip). The \`taste\` skills are text only.
+\`interactive-maps\` also needs its scripts: installation, or the [zip archive](${SITE}interactive-maps.zip). \`taste\` is text only: read the references that fit the task.
 `;
 const link = (skill) => `- [${skill.name}](${SITE}${skill.name}/SKILL.md): ${skill.about}. Use: ${skill.use.join(', ')}. Not for: ${skill.not}.`;
 const extra = skills.flatMap((skill) => skill.files.slice(1).map((file) => `- [${skill.name}: ${basename(file)}](${SITE}${skill.name}/${file})`));

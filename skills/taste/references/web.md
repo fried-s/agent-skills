@@ -1,19 +1,6 @@
----
-name: taste-web
-description: Layout and motion for minimal websites with impact, such as portfolios, landing pages and product stories. Black and white, large serif titles, generous empty space, one idea per screen, scroll-driven storytelling, equal quality on phones. Use for the design or redesign of a website, landing page, portfolio or web artifact, and for requests such as "my style", "minimal" or "scroll animation". Intended result only, no technical instructions. Not for functional applications (taste-app), slides or an existing brand style.
----
+# Websites
 
-# taste-web
-
-Web part of `taste`, for sites with impact. Functional applications: `taste-app`. Intended result: a calm, almost empty page with one clear idea per screen. Scrolling tells the story. Precision in the details instead of decoration.
-
-## Principles
-
-1. **One idea per screen.** One title, one short text, one visual at most.
-2. **Empty space as the main element.** Removal before addition.
-3. **Content as the only colour.** Interface in black, white and grey.
-4. **Motion with meaning.** Every animation explains, connects or shows progress.
-5. **Phone and desktop as equals.** Same story, same quality, same calm.
+Portfolios, landing pages and product stories. Intended result: a calm, almost empty page with one clear idea per screen. Scrolling tells the story. Precision in the details instead of decoration.
 
 ## Look
 
@@ -55,9 +42,10 @@ Web part of `taste`, for sites with impact. Functional applications: `taste-app`
 - Comfortable touch targets, main action within thumb reach
 - No sideways overflow, no tiny text, no hidden content
 
-## Words
+## Overviews and developer sites
 
-Titles as names of things: `Personal work`, `Digital independence`. No slogans, no sales language. Full rules: `taste-text`.
+- **Overview:** item, readable preview, link to the source
+- **Agents:** `llms.txt`, short prompt to copy, one-click open in an assistant
 
 ## Avoid
 
@@ -69,6 +57,8 @@ Titles as names of things: `Personal work`, `Digital independence`. No slogans, 
 ## Final check
 
 - Purpose of each screen clear within three seconds
-- Nothing left to remove without loss of meaning
+- First screen complete without scrolling
+- No touching letters between title lines
+- Check of the live page, also for returning visitors
 - Calm impression while scrolling, on phone and desktop, in light and dark
 - All content readable without animation

@@ -7,7 +7,7 @@ A skill is a folder with a `SKILL.md` file: instructions for one type of task. T
 - Direct: read the `SKILL.md` below that fits the task and follow it
 - Installed: `npx skills@latest add friett/agent-skills`, or one skill with `--skill <name>`. Plugin: `/plugin marketplace add friett/agent-skills`, then `/plugin install fried@friett`
 
-`interactive-maps` also needs its scripts: installation, or the [zip archive](https://friett.github.io/agent-skills/interactive-maps.zip). The `taste` skills are text only.
+`interactive-maps` also needs its scripts: installation, or the [zip archive](https://friett.github.io/agent-skills/interactive-maps.zip). `taste` is text only: read the references that fit the task.
 
 <file path="skills/interactive-maps/SKILL.md" url="https://friett.github.io/agent-skills/interactive-maps/SKILL.md">
 ---
@@ -56,6 +56,7 @@ Scope: every `name`, `title`, `sub`, `about`, `note` and line label. Enforcement
 
 ## Further topics
 
+- Wording and look outside these rules: `taste`, if installed
 - Generated records, consistency test, viewer embedding: [references/code-generation.md](references/code-generation.md)
 - Title, accent colour, code links, filters, tones: config section of [references/map-format.md](references/map-format.md)
 </file>
@@ -367,41 +368,44 @@ views:
 <file path="skills/taste/SKILL.md" url="https://friett.github.io/agent-skills/taste/SKILL.md">
 ---
 name: taste
-description: Personal style for everything visible to a reader, such as websites, documents, slides, artifacts, diagrams and written text. Minimal, calm, mostly black and white, formal terms instead of sentences, no sales language. Use when creating or redesigning any of these, and for requests such as "my style", "taste" or "minimal". Not for private messages or an existing brand style.
+description: Minimal personal style for everything visible to a reader - websites, landing pages, portfolios, applications, dashboards, slides, documents, diagrams, artifacts, UI text, blogs and emails. Mostly black and white, formal terms instead of sentences, no sales language. Use when creating, rewriting or redesigning any of these, and for requests such as "my style", "minimal", "make it look clean", "docs style", "no sales talk" or "geen zinnen". Not for private messages, fiction or an existing brand style.
 ---
 
 # taste
 
-Shared principles for design and wording. Details per subject in `taste-text`, `taste-design`, `taste-web` and `taste-app`.
+Minimal style for wording and design.
+
+## References
+
+| Work | Reference |
+|---|---|
+| Any text: documentation, blog, email, slides, UI text, labels | [references/text.md](references/text.md) |
+| Website with impact: portfolio, landing page, product story | [references/web.md](references/web.md) |
+| Application with daily use: business app, internal tool, dashboard | [references/app.md](references/app.md) |
+| Slides, documents, diagrams, posters | Look section below, plus `text.md` |
+
+Only the matching references. Website or application: plus `text.md`. Mixed product: public pages as website, the rest as application. Unclear goal: one question to the user.
 
 ## Principles
 
-1. **One idea at a time.** One subject per screen, slide or section.
-2. **Removal before addition.** Empty space over decoration.
+1. **One idea at a time.** One subject and one focus point per screen, slide or section.
+2. **Removal before addition.** Empty space over decoration, at least half of the surface.
 3. **Content as the only colour.** Black, white and grey for everything else.
 4. **Standard terms.** Titles as names of things, no sentences, no slogans.
 5. **Facts only.** Function, values and limits. No persuasion.
 6. **Motion with meaning.** Support for the story, never decoration.
 7. **Equal quality** on phone and desktop, in light and dark.
 
-## Choice of direction
+## Look
 
-| Goal | Direction | Skill |
-|---|---|---|
-| Impression: portfolio, landing page, product story | Scroll story, large serif titles, one memorable moment | `taste-web` |
-| Function: business app, internal tool, dashboard | Command palette, inline editing, small sans serif, one brand colour | `taste-app` |
-| Information: documentation, blog, reference | Reading layout, search, hardly any motion | `taste-design`, `taste-text` |
-
-Mixed product: public pages by impression, application by function. Unclear goal: one question to the user.
-
-## Combinations
-
-- Any text: `taste-text`
-- Slides, documents, diagrams: `taste-design` plus `taste-text`
-- Website or application: `taste-web` or `taste-app`, plus `taste-text`
-- Missing subskill: principles above
-
-Priority: request of the user, then subskill, then principles.
+- **Colour:** one accent at most, with a meaning. Brand icons in their own colours
+- **Brands and tools:** current brand icon instead of the name, name only for screen readers
+- **Type:** large serif for titles, small sans serif for text. Three sizes at most. Applications: sans serif only
+- **Alignment:** one left edge, equal distances
+- **Shapes:** soft corners, thin lines, faint shadow or none
+- **Images:** real content over stock images. Simple line drawings for concepts
+- **Charts:** one message, direct labels, one highlighted value
+- **Own projects:** one shared look, links in both directions
 
 ## Final check
 
@@ -410,15 +414,10 @@ Priority: request of the user, then subskill, then principles.
 - One style across text, layout and motion
 </file>
 
-<file path="skills/taste-text/SKILL.md" url="https://friett.github.io/agent-skills/taste-text/SKILL.md">
----
-name: taste-text
-description: Wording for documentation, blogs, emails, slides, websites, artifacts, UI text and diagrams, in the style of plain developer documentation. Noun phrases and standard terms, no sentences in titles or descriptions, no sales language. Use when writing or rewriting any of these, and for requests such as "formal terms", "docs style", "no sales talk" or "geen zinnen". Not for private messages, fiction or requested marketing copy.
----
+<file path="skills/taste/references/text.md" url="https://friett.github.io/agent-skills/taste/references/text.md">
+# Text
 
-# taste-text
-
-Text part of `taste`. Model: reference documentation of a good developer tool. Precise, neutral, easy to scan. Any language.
+Model: reference documentation of a good developer tool. Precise, neutral, easy to scan. Any language. Not for private messages, fiction or requested marketing copy.
 
 ## Rules
 
@@ -472,46 +471,10 @@ Quotes, names and code: unchanged. Missing facts: a question or a marked gap, no
 - Clear to a reader without prior context
 </file>
 
-<file path="skills/taste-design/SKILL.md" url="https://friett.github.io/agent-skills/taste-design/SKILL.md">
----
-name: taste-design
-description: Simple visual pointers for slides, documents, diagrams, interfaces, posters and other visual output. Black and white, large serif titles, empty space, one focus point. Use for the look of anything visual, and for requests such as "my design style" or "make it look clean". Websites in combination with taste-web. Not for an existing brand style.
----
+<file path="skills/taste/references/web.md" url="https://friett.github.io/agent-skills/taste/references/web.md">
+# Websites
 
-# taste-design
-
-Design part of `taste`. Calm, clear, nothing extra.
-
-- **Focus:** one subject and one focus point per screen, slide or page
-- **Space:** at least half of the surface empty
-- **Colour:** black, white, grey. Colour only in content, or one accent with a meaning
-- **Type:** large serif for titles, small sans serif for text. Three sizes at most. Applications: sans serif only
-- **Alignment:** one left edge, equal distances
-- **Shapes:** soft corners, thin lines, faint shadow or none
-- **Images:** real content over stock images. Simple line drawings for concepts
-- **Charts:** one message, direct labels, one highlighted value
-- **Decoration:** none. No gradients, icons without function or boxes around everything
-
-Check: removal of every element without function.
-</file>
-
-<file path="skills/taste-web/SKILL.md" url="https://friett.github.io/agent-skills/taste-web/SKILL.md">
----
-name: taste-web
-description: Layout and motion for minimal websites with impact, such as portfolios, landing pages and product stories. Black and white, large serif titles, generous empty space, one idea per screen, scroll-driven storytelling, equal quality on phones. Use for the design or redesign of a website, landing page, portfolio or web artifact, and for requests such as "my style", "minimal" or "scroll animation". Intended result only, no technical instructions. Not for functional applications (taste-app), slides or an existing brand style.
----
-
-# taste-web
-
-Web part of `taste`, for sites with impact. Functional applications: `taste-app`. Intended result: a calm, almost empty page with one clear idea per screen. Scrolling tells the story. Precision in the details instead of decoration.
-
-## Principles
-
-1. **One idea per screen.** One title, one short text, one visual at most.
-2. **Empty space as the main element.** Removal before addition.
-3. **Content as the only colour.** Interface in black, white and grey.
-4. **Motion with meaning.** Every animation explains, connects or shows progress.
-5. **Phone and desktop as equals.** Same story, same quality, same calm.
+Portfolios, landing pages and product stories. Intended result: a calm, almost empty page with one clear idea per screen. Scrolling tells the story. Precision in the details instead of decoration.
 
 ## Look
 
@@ -553,9 +516,10 @@ Web part of `taste`, for sites with impact. Functional applications: `taste-app`
 - Comfortable touch targets, main action within thumb reach
 - No sideways overflow, no tiny text, no hidden content
 
-## Words
+## Overviews and developer sites
 
-Titles as names of things: `Personal work`, `Digital independence`. No slogans, no sales language. Full rules: `taste-text`.
+- **Overview:** item, readable preview, link to the source
+- **Agents:** `llms.txt`, short prompt to copy, one-click open in an assistant
 
 ## Avoid
 
@@ -567,20 +531,17 @@ Titles as names of things: `Personal work`, `Digital independence`. No slogans, 
 ## Final check
 
 - Purpose of each screen clear within three seconds
-- Nothing left to remove without loss of meaning
+- First screen complete without scrolling
+- No touching letters between title lines
+- Check of the live page, also for returning visitors
 - Calm impression while scrolling, on phone and desktop, in light and dark
 - All content readable without animation
 </file>
 
-<file path="skills/taste-app/SKILL.md" url="https://friett.github.io/agent-skills/taste-app/SKILL.md">
----
-name: taste-app
-description: Layout and interaction for functional applications, such as business apps, internal tools, admin panels and dashboards. Calm screens, command palette, keyboard shortcuts, inline editing, black and white with one brand colour. Use for the design or redesign of an application with daily use. Intended result only, no technical instructions. Not for portfolios, landing pages or marketing sites.
----
+<file path="skills/taste/references/app.md" url="https://friett.github.io/agent-skills/taste/references/app.md">
+# Applications
 
-# taste-app
-
-Application part of `taste`. Intended result: a quiet tool for daily use. Fast for experts, clear at first use.
+Business apps, internal tools, admin panels and dashboards. Intended result: a quiet tool for daily use. Fast for experts, clear at first use.
 
 ## Principles
 

@@ -7,22 +7,21 @@ A skill is a folder with a `SKILL.md` file: instructions for one type of task. T
 - Direct: read the `SKILL.md` below that fits the task and follow it
 - Installed: `npx skills@latest add friett/agent-skills`, or one skill with `--skill <name>`. Plugin: `/plugin marketplace add friett/agent-skills`, then `/plugin install fried@friett`
 
-`interactive-maps` also needs its scripts: installation, or the [zip archive](https://friett.github.io/agent-skills/interactive-maps.zip). The `taste` skills are text only.
+`interactive-maps` also needs its scripts: installation, or the [zip archive](https://friett.github.io/agent-skills/interactive-maps.zip). `taste` is text only: read the references that fit the task.
 
 ## Skills
 
 - [interactive-maps](https://friett.github.io/agent-skills/interactive-maps/SKILL.md): System maps as a single HTML file, built from YAML or JSON. Use: Architecture, Data model, Process, Codebase. Not for: Geographic maps, static diagrams.
-- [taste](https://friett.github.io/agent-skills/taste/SKILL.md): Minimal style for design and wording, shared principles. Use: Websites, Documents, Slides, Diagrams. Not for: Private messages, existing brand styles.
-- [taste-text](https://friett.github.io/agent-skills/taste-text/SKILL.md): Wording for documentation, blogs, emails, slides and UI text. Use: Documentation, Blogs, Emails, UI text. Not for: Private messages, fiction, marketing copy.
-- [taste-design](https://friett.github.io/agent-skills/taste-design/SKILL.md): Visual pointers for slides, documents, diagrams and interfaces. Use: Slides, Documents, Diagrams, Posters. Not for: Existing brand styles.
-- [taste-web](https://friett.github.io/agent-skills/taste-web/SKILL.md): Layout and motion for minimal, scroll-driven websites. Use: Portfolios, Landing pages, Product stories. Not for: Functional applications, slides.
-- [taste-app](https://friett.github.io/agent-skills/taste-app/SKILL.md): Layout and interaction for functional applications. Use: Business apps, Internal tools, Dashboards. Not for: Portfolios, marketing sites.
+- [taste](https://friett.github.io/agent-skills/taste/SKILL.md): Minimal style for wording and design. Use: Text, Websites, Applications, Slides, Documents. Not for: Private messages, fiction, existing brand styles.
 
 ## References
 
 - [interactive-maps: map-format.md](https://friett.github.io/agent-skills/interactive-maps/references/map-format.md)
 - [interactive-maps: code-generation.md](https://friett.github.io/agent-skills/interactive-maps/references/code-generation.md)
 - [interactive-maps: web-shop.yaml](https://friett.github.io/agent-skills/interactive-maps/examples/web-shop.yaml)
+- [taste: text.md](https://friett.github.io/agent-skills/taste/references/text.md)
+- [taste: web.md](https://friett.github.io/agent-skills/taste/references/web.md)
+- [taste: app.md](https://friett.github.io/agent-skills/taste/references/app.md)
 
 ## Optional
 

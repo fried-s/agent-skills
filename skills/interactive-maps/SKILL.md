@@ -44,5 +44,6 @@ Scope: every `name`, `title`, `sub`, `about`, `note` and line label. Enforcement
 
 ## Further topics
 
+- Wording and look outside these rules: `taste`, if installed
 - Generated records, consistency test, viewer embedding: [references/code-generation.md](references/code-generation.md)
 - Title, accent colour, code links, filters, tones: config section of [references/map-format.md](references/map-format.md)

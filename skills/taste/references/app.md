@@ -1,11 +1,6 @@
----
-name: taste-app
-description: Layout and interaction for functional applications, such as business apps, internal tools, admin panels and dashboards. Calm screens, command palette, keyboard shortcuts, inline editing, black and white with one brand colour. Use for the design or redesign of an application with daily use. Intended result only, no technical instructions. Not for portfolios, landing pages or marketing sites.
----
+# Applications
 
-# taste-app
-
-Application part of `taste`. Intended result: a quiet tool for daily use. Fast for experts, clear at first use.
+Business apps, internal tools, admin panels and dashboards. Intended result: a quiet tool for daily use. Fast for experts, clear at first use.
 
 ## Principles
 

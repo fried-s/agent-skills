@@ -5,22 +5,11 @@
   files: [SKILL.md, references/map-format.md, references/code-generation.md, examples/web-shop.yaml]
   needs: Node.js 20+
 - name: taste
-  about: Minimal style for design and wording, shared principles
-  use: [Websites, Documents, Slides, Diagrams]
-  not: Private messages, existing brand styles
-- name: taste-text
-  about: Wording for documentation, blogs, emails, slides and UI text
-  use: [Documentation, Blogs, Emails, UI text]
-  not: Private messages, fiction, marketing copy
-- name: taste-design
-  about: Visual pointers for slides, documents, diagrams and interfaces
-  use: [Slides, Documents, Diagrams, Posters]
-  not: Existing brand styles
-- name: taste-web
-  about: Layout and motion for minimal, scroll-driven websites
-  use: [Portfolios, Landing pages, Product stories]
-  not: Functional applications, slides
-- name: taste-app
-  about: Layout and interaction for functional applications
-  use: [Business apps, Internal tools, Dashboards]
-  not: Portfolios, marketing sites
+  about: Minimal style for wording and design
+  use: [Text, Websites, Applications, Slides, Documents]
+  not: Private messages, fiction, existing brand styles
+  files: [SKILL.md, references/text.md, references/web.md, references/app.md]
+  parts:
+  - {id: text, name: Text, about: 'Documentation, blogs, emails, UI text'}
+  - {id: web, name: Websites, about: 'Portfolios, landing pages, product stories'}
+  - {id: app, name: Applications, about: 'Business apps, internal tools, dashboards'}
