@@ -36,13 +36,6 @@ Mixed product: public pages by impression, application by function. Unclear goal
 
 Priority: request of the user, then subskill, then principles.
 
-## Feedback
-
-- Correction by the user: fix in the current work first
-- Repeated or general preference: one new rule as a proposal, with the matching subskill
-- Rule as an outcome, one line, replacement of a conflicting rule
-- Change of a skill only after approval
-
 ## Final check
 
 - Nothing left to remove without loss of meaning
