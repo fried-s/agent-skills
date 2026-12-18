@@ -113,7 +113,14 @@ const phoneScale = (layout) => Math.min(PHONE.w / layout.w, PHONE.h / layout.h);
 /** Layouts of all views by view id: `wide` for desktop, `tall` for phone, with the direction of the largest scale. */
 export async function layoutAll(elk, bundle) {
   const layouts = { wide: {}, tall: {} };
-  for (const { records, views } of bundle.maps) for (const view of views) {
+  for (const { records, views } of bundle.maps) for (const original of views) {
+    // Switching language must not change the camera or leave longer labels
+    // on top of a component. Reserve space for both before routing.
+    const lines = original.lines.map(line => {
+      const label = bundle.explorer?.translations?.[line.label];
+      return label && label.length > line.label?.length ? { ...line, label } : line;
+    });
+    const view = { ...original, lines };
     const right = await layoutView(elk, view, records, 'RIGHT');
     const down = await layoutView(elk, view, records, 'DOWN');
     layouts.wide[view.id] = view.direction === 'down' ? down : right;
