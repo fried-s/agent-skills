@@ -63,6 +63,10 @@ def check_code(page) -> list[str]:
     """Every embedded reference: visible reader, highlighted lines for a range."""
     return page.evaluate("""() => Object.entries(MAP.code?.refs ?? {}).flatMap(([ref, [source]]) => {
       openCode([ref], 0, false);
+      if (MAP.code.previews?.[source.path] != null && !source.from) {
+        if (!document.querySelector('#c-body .doc')) return [`Markdown preview: ${ref}`];
+        document.querySelector('#c-mode').click();
+      }
       const lines = document.querySelectorAll('#c-body .ln').length, marked = document.querySelectorAll('#c-body .hl').length;
       const expected = source.from ? source.to - source.from + 1 : 0;
       const open = !document.querySelector('#code').hidden;

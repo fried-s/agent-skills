@@ -72,13 +72,17 @@ const r = (n) => Math.round(n);
 
 /** Box positions, line routes as [x, y, x, y, …] and label positions of one view. */
 export async function layoutView(elk, view, records, direction = 'RIGHT') {
-  const width = boxWidth(view, records, leaves(view.nodes));
+  const dense = view.lines.length > 35;
+  const width = Math.min(dense ? 218 : view.mobile ? 205 : BOX_W.max, boxWidth(view, records, leaves(view.nodes)));
   const out = await elk.layout({
     id: '__root',
     layoutOptions: {
       ...ROOT_OPTIONS,
       'elk.direction': direction,
       'elk.layered.spacing.nodeNodeBetweenLayers': String(direction === 'DOWN' ? 52 : layerGap(view.lines)),
+      ...(dense && { 'elk.spacing.edgeEdge': '6', 'elk.spacing.nodeNode':'16',
+        'elk.layered.spacing.nodeNodeBetweenLayers': '30', 'elk.layered.spacing.edgeEdgeBetweenLayers':'7',
+        'elk.layered.cycleBreaking.strategy':'GREEDY' }),
       ...(view.grid && packed(view.grid, 28)),
     },
     children: view.nodes.map((node) => toElk(node, view, records, width)),
@@ -113,7 +117,10 @@ export async function layoutAll(elk, bundle) {
     const right = await layoutView(elk, view, records, 'RIGHT');
     const down = await layoutView(elk, view, records, 'DOWN');
     layouts.wide[view.id] = view.direction === 'down' ? down : right;
-    layouts.tall[view.id] = phoneScale(right) > phoneScale(down) ? right : down;
+    const mobile = { ...view, mobile: true, grid: view.grid && 0.44 };
+    const portrait = await layoutView(elk, mobile, records, 'DOWN');
+    const landscape = await layoutView(elk, mobile, records, 'RIGHT');
+    layouts.tall[view.id] = phoneScale(landscape) > phoneScale(portrait) ? landscape : portrait;
   }
   return layouts;
 }

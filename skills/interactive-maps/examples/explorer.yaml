@@ -1,0 +1,40 @@
+title: Web shop
+code_root: shop
+explorer:
+  repository: {name: shop, branch: main}
+  paths:
+    api: services/api
+    worker: services/worker
+    db: tables/orders
+    t.orders: tables/orders/schema
+  homes: {t.orders: tables}
+  edges:
+    - [api, t.orders, creates orders]
+  translations: {Orders: Orders, "Bestellingen": "Orders"}
+  codeTours:
+    - nl: Van betaling tot verzending
+      en: From payment to shipment
+      steps:
+        - view: overview
+          title: create_order
+          code: services/api/orders.py#create_order
+          focus: 'if not payment.confirmed:'
+          nl: Bij een geweigerde betaling stopt de aanvraag voordat de bestelling in de wachtrij komt.
+          en: A declined payment stops the request before the order is queued.
+        - view: overview
+          title: order.paid
+          code: services/api/orders.py#create_order
+          focus: 'queue.publish("order.paid"'
+          nl: Na de betaling krijgt de worker het bestelnummer via de wachtrij.
+          en: After payment the worker receives the order ID through the queue.
+        - view: overview
+          title: ship
+          code: services/worker/main.py#ship
+          focus: 'if order["status"] == "shipped":'
+          nl: De worker controleert de status om dubbele verzending te voorkomen.
+          en: The worker checks the status to prevent a duplicate shipment.
+  tour:
+    - {title: Explorer, view: overview, nl: Open een map om de code te vinden., en: Expand a folder to find the code.}
+    - {title: API, view: overview, box: api, nl: De API maakt de bestelling., en: The API creates an order.}
+    - {title: Source, view: overview, box: api, code: 'services/api/orders.py#create_order', nl: Hier begint de verwerking., en: Processing starts here.}
+    - {title: Orders, view: tables, box: t.orders, nl: Bekijk de tabel en de relatie met de klant., en: Inspect the table and the customer relationship.}
