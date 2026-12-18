@@ -16,9 +16,9 @@
 <link rel="describedby" type="text/plain" href="../llms.txt">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=e5edf475">
+<link rel="stylesheet" href="../style.css?v=bbf7be08">
 <script>try { const t = localStorage.getItem("skills-theme"); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
-<script type="module" src="../site.js?v=e5edf475"></script>
+<script type="module" src="../site.js?v=bbf7be08"></script>
 </head>
 <body class="page" data-base="../">
 <div id="bar" aria-hidden="true"></div>
@@ -83,6 +83,8 @@
         </div>
         <div class="file" id="skill" data-raw="SKILL.md" data-source="https://github.com/friett/agent-skills/blob/main/skills/interactive-maps/SKILL.md"><nav class="toc" aria-label="Sections of SKILL.md"><a href="#skill-sources">Sources</a><a href="#skill-workflow">Workflow</a><a href="#skill-view-types">View types</a><a href="#skill-code-reader">Code reader</a><a href="#skill-text-rules">Text rules</a><a href="#skill-design-rules">Design rules</a><a href="#skill-further-topics">Further topics</a></nav><article class="md"><p>Input: YAML or JSON map files. Output: one self-contained HTML file.
 <code>&lt;skill&gt;</code>: directory of this file.</p>
+<p>English by default. Keep original code, identifiers and filenames intact.
+Markdown opens as a rendered preview, with a Source toggle for exact text.</p>
 <h2 id="skill-sources">Sources</h2>
 <div class="scroll"><table>
 <thead>
@@ -109,6 +111,8 @@
 <ul>
 <li>Mixed maps: both sources, such as a use case with links to the services behind it</li>
 <li>Sync with the code in CI: <a href="#code-generation">references/code-generation.md</a></li>
+<li>Repository or Wonderful workspace: read <a href="https://github.com/friett/agent-skills/blob/main/skills/interactive-maps/references/explorer.md">references/explorer.md</a> first. Use the Explorer profile for folders, graph navigation, spotlight tours, bilingual copy and a source reader. Keep the classic profile for subjects without a repository.</li>
+<li>Product tours for code: lead with the execution path, not a tour of the buttons. Trace the data through real calls and branch conditions. Include a stop or retry path. Link every stop to a checked source statement.</li>
 <li>No repository search for a subject without code</li>
 </ul>
 <h2 id="skill-workflow">Workflow</h2>

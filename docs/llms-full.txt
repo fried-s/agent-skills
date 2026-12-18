@@ -20,6 +20,9 @@ description: Interactive map of any system or structure as one self-contained HT
 Input: YAML or JSON map files. Output: one self-contained HTML file.
 `<skill>`: directory of this file.
 
+English by default. Keep original code, identifiers and filenames intact.
+Markdown opens as a rendered preview, with a Source toggle for exact text.
+
 ## Sources
 
 | Source | Facts from | Records | Example |
@@ -29,6 +32,8 @@ Input: YAML or JSON map files. Output: one self-contained HTML file.
 
 - Mixed maps: both sources, such as a use case with links to the services behind it
 - Sync with the code in CI: [references/code-generation.md](references/code-generation.md)
+- Repository or Wonderful workspace: read [references/explorer.md](references/explorer.md) first. Use the Explorer profile for folders, graph navigation, spotlight tours, bilingual copy and a source reader. Keep the classic profile for subjects without a repository.
+- Product tours for code: lead with the execution path, not a tour of the buttons. Trace the data through real calls and branch conditions. Include a stop or retry path. Link every stop to a checked source statement.
 - No repository search for a subject without code
 
 ## Workflow
