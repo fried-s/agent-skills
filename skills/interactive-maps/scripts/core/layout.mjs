@@ -16,7 +16,6 @@ const ROOT_OPTIONS = {
   'elk.spacing.edgeNode': '18',
   'elk.spacing.edgeEdge': '12',
   'elk.layered.spacing.edgeNodeBetweenLayers': '24',
-  'elk.layered.nodePlacement.strategy': 'NETWORK_SIMPLEX',
   'elk.layered.cycleBreaking.strategy': 'MODEL_ORDER',
   'elk.layered.considerModelOrder.strategy': 'NODES_AND_EDGES',
   'elk.layered.crossingMinimization.strategy': 'LAYER_SWEEP',
@@ -72,13 +71,18 @@ const r = (n) => Math.round(n);
 
 /** Box positions, line routes as [x, y, x, y, …] and label positions of one view. */
 export async function layoutView(elk, view, records, direction = 'RIGHT') {
-  const width = boxWidth(view, records, leaves(view.nodes));
+  const dense = view.lines.length > 35;
+  const width = Math.min(dense ? 218 : view.mobile ? 205 : BOX_W.max, boxWidth(view, records, leaves(view.nodes)));
   const out = await elk.layout({
     id: '__root',
     layoutOptions: {
       ...ROOT_OPTIONS,
       'elk.direction': direction,
+      'elk.layered.nodePlacement.strategy': view.placement ?? 'NETWORK_SIMPLEX',
       'elk.layered.spacing.nodeNodeBetweenLayers': String(direction === 'DOWN' ? 52 : layerGap(view.lines)),
+      ...(dense && { 'elk.spacing.edgeEdge': '6', 'elk.spacing.nodeNode':'16',
+        'elk.layered.spacing.nodeNodeBetweenLayers': '30', 'elk.layered.spacing.edgeEdgeBetweenLayers':'7',
+        'elk.layered.cycleBreaking.strategy':'GREEDY' }),
       ...(view.grid && packed(view.grid, 28)),
     },
     children: view.nodes.map((node) => toElk(node, view, records, width)),
@@ -106,14 +110,44 @@ export async function layoutView(elk, view, records, direction = 'RIGHT') {
 
 const phoneScale = (layout) => Math.min(PHONE.w / layout.w, PHONE.h / layout.h);
 
+// A chain of decisions can drift sideways by one column per exit. A nested
+// grid can stay landscape even after its outer grid switches to portrait.
+function portraitAlternative(view) {
+  if (!view.grid && view.flows?.length && new Set(view.lines.map(line => line.from)).size < view.lines.length) {
+    return { ...view, placement: 'SIMPLE' };
+  }
+  const [parent] = view.nodes;
+  if (view.grid && view.nodes.length === 1 && parent.grid && parent.nodes.every(group => group.grid)) {
+    const nodes = parent.nodes.map(group => ({ ...group, grid: 1 }));
+    return { ...view, nodes: [{ ...parent, grid: 0.45, nodes }] };
+  }
+  return null;
+}
+
 /** Layouts of all views by view id: `wide` for desktop, `tall` for phone, with the direction of the largest scale. */
 export async function layoutAll(elk, bundle) {
   const layouts = { wide: {}, tall: {} };
-  for (const { records, views } of bundle.maps) for (const view of views) {
+  for (const { records, views } of bundle.maps) for (const original of views) {
+    // Switching language must not change the camera or leave longer labels
+    // on top of a component. Reserve space for both before routing.
+    const lines = original.lines.map(line => {
+      const label = bundle.explorer?.translations?.[line.label];
+      return label && label.length > line.label?.length ? { ...line, label } : line;
+    });
+    const view = { ...original, lines };
     const right = await layoutView(elk, view, records, 'RIGHT');
     const down = await layoutView(elk, view, records, 'DOWN');
     layouts.wide[view.id] = view.direction === 'down' ? down : right;
-    layouts.tall[view.id] = phoneScale(right) > phoneScale(down) ? right : down;
+    const mobile = { ...view, mobile: true, grid: view.grid && 0.44 };
+    const portrait = await layoutView(elk, mobile, records, 'DOWN');
+    const landscape = await layoutView(elk, mobile, records, 'RIGHT');
+    let best = phoneScale(landscape) > phoneScale(portrait) ? landscape : portrait;
+    const alternative = phoneScale(best) < 0.5 && portraitAlternative(mobile);
+    if (alternative) {
+      const candidate = await layoutView(elk, alternative, records, 'DOWN');
+      if (phoneScale(candidate) > phoneScale(best)) best = candidate;
+    }
+    layouts.tall[view.id] = best;
   }
   return layouts;
 }

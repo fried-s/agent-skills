@@ -136,7 +136,7 @@ button:focus-visible, .box:focus-visible { outline: 2px solid var(--accent); out
 .num.current { background: var(--accent); color: var(--on-accent); }
 /* Low zoom: large names, no details */
 #stage.far .bt small, #stage.far .act, #stage.far .elabel:not(.lit), #stage.far .br span, #stage.far .gh small, #stage.far .bm .bi { display: none; }
-#stage.far .bt b { font-size: var(--far); white-space: normal; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+#stage.far .bt b { font-size: min(var(--far), 23px); white-space: normal; overflow-wrap: anywhere; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 #stage.far .br code { font-size: 17px; }
 #stage.far .gh b { font-size: 19px; }
 #stage.far .num { scale: 1.5; }
@@ -257,6 +257,22 @@ body.focused .box:not(.near):not(.selected), body.focused .line:not(.near), body
 .ln.hl::before { opacity: 1; color: var(--text); }
 #code.wrap #c-body pre { width: auto; }
 #code.wrap .ln { white-space: pre-wrap; overflow-wrap: anywhere; }
+#code header #c-mode {padding:0 10px;width:auto;font-size:12px;border:1px solid var(--border)}
+#c-body .doc {max-width:72ch;margin:0 auto;padding:6px clamp(16px,4vw,42px) 30px;font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+.doc :is(h1,h2,h3,h4) {line-height:1.3;margin:1.5em 0 .6em;letter-spacing:-.02em}
+.doc h1 {font-size:21px}
+.doc h2 {font-size:18px}
+#code .doc h3 {font-size:16px;white-space:normal}
+.doc :first-child {margin-top:0}
+.doc li+li {margin-top:.35em}
+.doc ul,.doc ol {padding-inline-start:1.6em}
+.doc code {font: .9em var(--mono);background:var(--surface-2);padding:.1em .3em;border-radius:4px}
+#c-body .doc pre {width:auto;min-width:0;overflow:auto;background:var(--surface);padding:12px;border-radius:9px}
+.doc pre code {padding:0;background:none}
+.doc table {display:block;overflow:auto;border-collapse:collapse}
+.doc td,.doc th {padding:5px 10px;border:1px solid var(--border);text-align:left}
+.doc blockquote {margin-inline:0;padding-inline-start:16px;border-inline-start:3px solid var(--border);color:var(--text-sec)}
+.doc .doc-link {font-weight:600}
 .tk { font-weight: 600; } .ts { color: var(--k-data); } .tc { color: var(--text-muted); } .tn { color: var(--k-infra); }
 body.flowing #code { right: 384px; width: min(820px, calc(100% - 420px)); }
 
@@ -301,22 +317,149 @@ body.embedded #menu-tools { display: flex; }
   body.flowing #code { right: 12px; width: min(820px, calc(100% - 24px)); z-index: 60; }
 }
 @media (max-width: 760px) { body.flowing #code { inset: 0; width: auto; } }
+body.exploring #app {display:block}
+body.exploring #canvas {height:100%}
+body.exploring #side {
+  position:absolute;left:12px;top:60px;bottom:12px;width:min(282px,calc(100vw - 24px));z-index:48;
+  border-radius:18px;border:1px solid var(--border);box-shadow:0 10px 34px #0000000d;
+  background:color-mix(in srgb,var(--surface) 78%,transparent);backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);padding:10px;overflow:hidden;
+}
+.exploring:not(.side-open) #side {display:none}
+.exploring #menu-tools {display:flex}
+.exploring .brand {padding:5px 6px 12px;gap:8px;border-bottom:1px solid var(--border)}
+#repo {display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+#repo h1 {font:600 14px var(--mono);overflow:hidden;text-overflow:ellipsis}
+#repoInfo {position:absolute;z-index:54;top:115px;left:26px;max-width:min(355px,calc(100vw - 52px));padding:16px;background:var(--elevated);box-shadow:var(--shadow);border:1px solid var(--border);border-radius:14px;overflow-wrap:anywhere}
+#repoInfo dl {display:grid;grid-template-columns:auto 1fr;gap:7px 12px;margin:0}
+#repoInfo dt {color:var(--text-sec)}
+#repoInfo dd {margin:0;font:12px/1.45 var(--mono);min-width:0}
+#repoInfo a {color:inherit}
+.exploring #views {flex:1;min-height:100px;overflow:auto;margin:0 -4px;padding:0 4px 10px}
+#shortcuts {padding-top:9px}
+#shortcuts .nav-item {font-weight:500}
+#views summary {display:flex;list-style:none;align-items:center;cursor:pointer;gap:6px;border-radius:6px;min-height:29px}
+#views summary::-webkit-details-marker {display:none}
+#views summary:hover {background:var(--hover)}
+#views summary small {margin-left:auto;padding-right:9px;font:11px var(--mono);color:var(--text-muted)}
+#views details[open]>summary>.ic:first-child {transform:rotate(90deg)}
+#views details>div {border-left:1px solid var(--border);margin-left:9px;padding-left:8px}
+.exploring #views .entry,.exploring #views summary {font:12px/1.5 var(--mono);padding:4px 3px;color:var(--text)}
+.entry span,summary span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.exploring #views .entry.on {background:var(--accent-bg);font-weight:600}
+#views .ic {color:var(--text-sec)}
+.exploring #views details>summary:focus-visible {outline:2px solid var(--accent)}
+#side .foot {border-top:1px solid var(--border);padding:8px 0 0;display:flex;gap:5px}
+.foot button {display:flex;align-items:center;gap:7px;font-weight:500;border-radius:8px;padding:8px}
+.foot button:hover,#repo:hover {background:var(--hover)}
+.foot #language {margin-left:auto;font:12px var(--mono)}
+.exploring #flows-sec {max-height:28%;overflow:auto}
+.exploring #flows .flow {align-items:center}
+.exploring #flows .flow small {display:none}
+.exploring #panel {width:min(385px,calc(100% - 24px))}
+.exploring .rel span {min-width:0;overflow-wrap:anywhere}
+.exploring #panel .rel em {white-space:normal;max-width:42%;text-align:right;overflow-wrap:anywhere}
+.relations button {line-height:1.4}
+.relations .ic {color:var(--text-muted)}
+.exploring #panel h3 {overflow-wrap:anywhere}
+.exploring #panel header>div {min-width:0}
+.exploring #side .brand .bi {width:24px;height:24px}
+.exploring #menu-tools button:disabled {opacity:.3;cursor:default}
+.exploring #panel .primary {margin-top:12px}
+.exploring .bt b {white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.exploring .bt:has(b+small) {max-height:56px;overflow:hidden}
+.br button {display:flex;font:12px var(--mono);align-items:center;gap:6px;height:22px;max-width:100%}
+.br button:hover {text-decoration:underline}
+.br button code {text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.exploring .box:not(.selected) .br button {color:var(--text-sec)}
+.exploring #stage.far .br button code {font-size:15px}
+.exploring #stage.dense .bm .act,.exploring #stage.dense .bm .bi,.exploring #stage.dense .bt small {display:none}
+.exploring #stage.dense .bt b {font:600 16px/1.22 var(--mono)}
+.exploring #stage.dense .box.selected {box-shadow:0 0 0 5px var(--accent-bg)}
+.exploring #stage.dense .line.near path {stroke:var(--accent);stroke-width:3}
+.exploring #stage.dense .box.near {border-color:var(--accent)}
+#spotlight {position:fixed;z-index:90;pointer-events:none;border-radius:15px;box-shadow:0 0 0 3px var(--elevated),0 0 0 100vmax #0008}
+#coach {position:fixed;z-index:91;max-width:calc(100vw - 24px);width:318px;max-height:calc(100dvh - 24px);overflow:auto;background:var(--elevated);border:1px solid var(--border);padding:18px;box-shadow:var(--shadow);border-radius:16px}
+#coach header,#coach footer {display:flex;align-items:center;gap:7px}
+#coach b {font-size:15px;overflow-wrap:anywhere}
+#coach header button {margin-left:auto}
+#coach p {margin:10px 0 16px;color:var(--text-sec);line-height:1.55}
+#coach small {color:var(--text-muted);margin-right:auto;font-variant-numeric:tabular-nums}
+#coach footer button {font-weight:500;padding:7px 11px;border-radius:8px}
+#coach footer button:hover {background:var(--hover)}
+#coach #tour-next {background:var(--accent);color:var(--on-accent)}
+#tour-menu {width:min(510px,calc(100vw - 24px));max-height:78dvh;overflow:auto;border:1px solid var(--border);border-radius:18px;padding:12px;color:var(--text);background:var(--elevated);box-shadow:var(--shadow)}
+#tour-menu::backdrop {background:#0005;backdrop-filter:blur(3px)}
+#tour-menu header {display:flex;align-items:center;justify-content:space-between;padding:3px 6px}
+#tour-menu header b {font-size:16px}
+#tour-menu h3 {font-size:11px;font-weight:500;color:var(--text-sec);margin:16px 8px 5px}
+#tour-menu .nav-item {padding:10px 8px;color:var(--text)}
+#tour-menu .nav-item small {margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+#tour-menu details {border-block:1px solid var(--border);margin:8px 0;padding-block:6px}
+#tour-menu summary {padding:8px;cursor:pointer}
+#tour-menu .ic {color:var(--text-sec)}
+#tour-caption {color:var(--text-sec);margin:0 0 6px;font-size:12px}
+#tour-caption:empty {display:none}
+#coach #tour-at {font:11.5px var(--mono);margin-bottom:14px;color:var(--text-sec);overflow-wrap:anywhere}
+body.code-tour #c-body .ln.statement {background:color-mix(in srgb,var(--k-external) 24%,var(--bg));box-shadow:inset 5px 0 var(--k-external)}
+#c-body .ln.statement::before {font-weight:700;color:var(--k-external)}
+body.code-tour #code {width:min(940px,calc(100% - 370px))}
+body.code-tour #spotlight {box-shadow:0 0 0 2px var(--border-strong),0 0 0 100vmax #0005}
+body.code-tour #coach {top:84px;left:16px}
+body.code-tour #code header p {white-space:normal;direction:ltr;overflow-wrap:anywhere}
+body.code-tour #c-body pre {width:auto}
+body.code-tour #c-body .ln {white-space:pre-wrap;overflow-wrap:anywhere}
+body.code-tour #theme {position:relative;z-index:92}
+body.code-tour #topbar {z-index:92}
+@media(max-width:800px) {
+  body.code-tour #code {inset:56px 10px var(--coach-space,250px);width:auto}
+  body.code-tour #coach {max-height:42dvh;width:calc(100vw - 20px);max-width:none;bottom:10px;top:auto;left:10px;padding:12px}
+  body.code-tour #coach p {margin:5px 0 9px}
+  body.code-tour #c-body .ln {padding-left:42px;padding-right:10px}
+  body.code-tour #c-body .ln::before {width:31px}
+}
+.tk {color:light-dark(#99378e,#ea9adf)}
+.tf {color:light-dark(#5248b5,#c2b1ff)}
+.tp {color:light-dark(#9c4c10,#ffc18a)}
+.tt {color:light-dark(#01665f,#6dd5ce)}
+.ts {color:light-dark(#167441,#8bd898)}
+.tn {color:light-dark(#1458ae,#8cbcff)}
+#c-body .ln.hl {background:color-mix(in srgb,var(--k-external) 10%,transparent);box-shadow:inset 2px 0 var(--k-external)}
+#c-body .ln:hover {background-color:var(--hover)}
+@media(max-width:760px) {
+  .exploring #crumbs {font-size:12px}
+  .exploring #menu-tools #forward {display:none}
+  .exploring #panel {max-height:57dvh}
+  .exploring #side {background:color-mix(in srgb,var(--surface) 92%,transparent)}
+}
 </style>
 </head>
 <body>
-<div id="loading">Loading</div>
+<div id="loading">Loading map...</div>
 <div id="app" hidden>
   <aside id="side" aria-label="Maps">
-    <div class="brand"><span class="bi" data-icon="map"></span><h1 id="map-title"></h1></div>
-    <h2><span data-icon="layers" data-size="13"></span>Maps</h2>
+    <div class="brand"><button id="repo" aria-describedby="repoInfo"><span class="bi" data-icon="git-branch"></span><h1 id="map-title"></h1></button><button id="collapse" class="act" title="Collapse sidebar (Cmd+B)" data-icon="panel-left"></button></div>
+    <nav id="shortcuts"></nav>
+    <button id="resume" class="nav-item" hidden></button>
+    <div id="flows-sec"><h2><span data-icon="workflow" data-size="13"></span>Walkthroughs</h2><div id="flows"></div></div>
+    <h2><span data-icon="layers" data-size="13"></span>Explorer</h2>
     <nav id="views"></nav>
-    <div id="flows-sec"><h2><span data-icon="workflow" data-size="13"></span>Flows</h2><div id="flows"></div></div>
     <div id="filters-sec"><h2><span data-icon="filter" data-size="13"></span>Filter<button id="clear-filter" title="Clear filter" hidden></button></h2><div id="filters"></div></div>
     <div id="built" hidden></div>
+    <div class="foot" hidden><button id="tour-start"><span data-icon="compass"></span>Product tour</button><button id="language" title="Language"></button></div>
   </aside>
+  <div id="repoInfo" role="tooltip" hidden></div>
+  <div id="spotlight" hidden></div>
+  <section id="coach" role="dialog" aria-labelledby="tour-title" hidden>
+    <div id="tour-caption"></div>
+    <header><b id="tour-title"></b><button id="tour-stop" class="act" title="Close tour (Esc)" data-icon="x"></button></header>
+    <p aria-live="polite"></p>
+    <div id="tour-at" hidden></div>
+    <footer><small></small><button id="tour-prev">Back</button><button id="tour-next">Next</button></footer>
+  </section>
   <main id="canvas" aria-label="Diagram">
     <div id="topbar">
-      <div class="tools" id="menu-tools"><button id="menu" title="Maps, flows and filters"></button></div>
+      <div class="tools" id="menu-tools"><button id="menu" title="Toggle sidebar (Cmd+B)"></button><button id="back" title="Back" data-icon="arrow-left" disabled></button><button id="forward" title="Forward" data-icon="arrow-right" disabled></button></div>
       <nav id="crumbs" aria-label="Breadcrumb"></nav>
       <div class="tools">
         <button id="search" title="Search (⌘K, Ctrl+K)"></button>
@@ -337,7 +480,7 @@ body.embedded #menu-tools { display: flex; }
       <svg id="fx"></svg>
     </div>
     <section id="player" hidden aria-label="Flow">
-      <div class="ph"><div><b id="p-title"></b><p id="p-count"></p></div><button id="p-close" title="Close (Esc)"></button></div>
+      <div class="ph"><div><b id="p-title"></b><p id="p-count"></p></div><button id="p-tour" title="Code tour" hidden data-icon="code"></button><button id="p-close" title="Close (Esc)"></button></div>
       <ol id="p-list"></ol>
       <div class="pc">
         <button id="p-prev" title="Previous step (←)"></button>
@@ -350,6 +493,7 @@ body.embedded #menu-tools { display: flex; }
     <section id="code" hidden aria-label="Code">
       <header>
         <div><h3 id="c-name"></h3><p id="c-path"></p></div>
+        <button id="c-mode" hidden>Source</button>
         <button id="c-wrap" title="Line wrap" aria-pressed="false"></button>
         <button id="c-copy" title="Copy"></button>
         <a id="c-link" title="Source repository" target="_blank" rel="noopener"></a>
@@ -360,8 +504,12 @@ body.embedded #menu-tools { display: flex; }
     </section>
   </main>
 </div>
+<dialog id="tour-menu" aria-label="Product tours">
+  <header><b>Product tours</b><button class="act" id="tour-dismiss" data-icon="x" aria-label="Close"></button></header>
+  <div id="tour-options"></div>
+</dialog>
 <dialog id="palette" aria-label="Search">
-  <input id="q" type="text" placeholder="Views, flows, boxes, files" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="hits" aria-label="Search">
+  <input id="q" type="text" placeholder="Search components, steps or files" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="hits" aria-label="Search">
   <div id="hits" role="listbox"></div>
 </dialog>
 <script>
@@ -420,8 +568,15 @@ function roundedPath(pts, r = 10) {
 
 // ── Drawing a view ─────────────────────────────────────────────────
 let drawing = 0;
+let checkpoint;
 async function show(viewId, { flow, step, box, code, play = false, push = true } = {}) {
   const view = views[viewId] || MAP.maps[0].views[0], prev = S.view !== view && S.view;
+  if (prev && S.flow && !flow && tourIndex<0) {
+    const {flow: active, i} = S.flow;
+    checkpoint = {view: prev.id, flow: active.id, step: i};
+    $("#resume").textContent = `${ui("Verder met","Resume")} ${active.title} (${i + 1}/${active.steps.length})`;
+    $("#resume").hidden = false;
+  }
   const token = ++drawing;
   push = push && !!prev;
   closeCode(false);
@@ -437,6 +592,7 @@ async function show(viewId, { flow, step, box, code, play = false, push = true }
     if (token !== drawing) return;
   }
   S.view = view;
+  stage.classList.toggle("dense",view.lines.length>35);
   const L = (S.L = layoutOf(view));
   stage.style.width = L.w + "px";
   stage.style.height = L.h + "px";
@@ -454,7 +610,8 @@ async function show(viewId, { flow, step, box, code, play = false, push = true }
     } else {
       const badge = r.badge ? `<span class="badge">${esc(r.badge)}</span>` : "";
       const items = r.rows?.items || [], shown = view.rows ? items.slice(0, view.rows) : [];
-      const rows = shown.length ? `<div class="br">${shown.map((row) => `<div><code>${esc(row.name)}</code>${row.type != null ? `<span>${esc(row.type)}</span>` : ""}</div>`).join("")}${items.length > shown.length ? `<div>${items.length - shown.length} more</div>` : ""}</div>` : "";
+      const childIds=MAP.explorer?.groups?.[id];
+      const rows = shown.length ? `<div class="br">${shown.map((row,i) => childIds?.[i] ? `<button data-go="${esc(childIds[i])}">${icon(rec(childIds[i]).icon,12)}<code>${esc(row.name)}</code></button>` : `<div><code>${esc(row.name)}</code>${row.type != null ? `<span>${esc(row.type)}</span>` : ""}</div>`).join("")}${items.length > shown.length ? `<div>${items.length - shown.length} more</div>` : ""}</div>` : "";
       boxesHtml.push(`<div class="box ${tone(r)} ${link ? "linked" : ""}" tabindex="0" role="button" data-id="${esc(id)}" style="${pos}">
         <div class="bm"><span class="bi">${icon(r.icon, 17)}</span><span class="bt"><b title="${esc(r.name)}">${esc(r.name)}</b><small>${esc(r.sub)}</small></span>${acts}</div>${rows}${badge}</div>`);
     }
@@ -497,14 +654,152 @@ async function show(viewId, { flow, step, box, code, play = false, push = true }
   writeHash(push);
 }
 
+// Repository explorer. The graph and the tree share record IDs, not labels.
+let language = "en", originalMaps;
+const folders = new Set(["functions"]);
+const trail = [];
+let cursor = -1;
+const ui = (nl,en) => language === "en" ? en : nl;
+function localize() {
+  const translate = value => language === "en" ? MAP.explorer?.translations?.[value] ?? value : value;
+  document.documentElement.lang = language;
+  MAP.maps = structuredClone(originalMaps);
+  for (const map of MAP.maps) {
+    for (const r of Object.values(map.records)) {
+      for(const key of ["name","sub","about","badge"]) r[key] = translate(r[key]);
+      if (r.rows) {
+        r.rows.title = translate(r.rows.title);
+        for(const row of r.rows.items) for(const key of ["name","note","type"]) row[key] = translate(row[key]);
+      }
+      r.fields = Object.fromEntries(Object.entries(r.fields || {}).map(([k,v]) =>
+        [["Kind","Code","Docs"].includes(k) ? k : translate(k), ["Code","Docs"].includes(k) ? v : translate(v)]));
+    }
+    for(const view of map.views) {
+      for (const item of [view,...view.lines,...view.flows,...view.flows.flatMap(f=>f.steps)]) {
+        for(const key of ["title","about","label"]) item[key] = translate(item[key]);
+      }
+    }
+  }
+  maps = Object.fromEntries(MAP.maps.map((m) => [m.id, m]));
+  views = Object.fromEntries(MAP.maps.flatMap((m) => m.views.map((v) => [v.id, v])));
+  $("#language").innerHTML = `${icon("languages",15)} ${language === "nl" ? "<b>NL</b> / EN" : "NL / <b>EN</b>"}`;
+  $("#q").placeholder = ui("Zoek een component, stap of bestand","Search components, steps or files");
+}
+function changeLanguage(){
+  const current = lastHash;
+  language = language === "nl" ? "en" : "nl";
+  try { localStorage.setItem("map-language",language); } catch {}
+  localize();
+  S.view = views[S.view.id];
+  lastHash = null;
+  route(current);
+}
+function sidebar(open) {
+  document.body.classList.toggle("side-open",open);
+  $("#menu").setAttribute("aria-expanded",String(open));
+  $("#repoInfo").hidden=true;
+  if(S.L) fit();
+}
+function repoPopover(visible) {
+  const repo = MAP.explorer?.repository, tip = $("#repoInfo");
+  if(!repo) return;
+  if(visible) {
+    const fields = {Workspace:repo.workspace,Tenant:repo.tenant,"Base branch":repo.branch,Revision:MAP.revision?.slice(0,12),URL:repo.url};
+    tip.innerHTML = `<dl>${Object.entries(fields).filter(([,v])=>v).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`;
+  }
+  tip.hidden=!visible;
+}
+function explorerTree(){
+  const tree = {children:new Map()};
+  for(const item of MAP.explorer.entries) {
+    let parent = tree;
+    for(const name of item.path.split("/")) {
+      if(!parent.children.has(name)) parent.children.set(name,{children:new Map(),path:parent.path?`${parent.path}/${name}`:name});
+      parent = parent.children.get(name);
+    }
+    parent.item=item;
+  }
+  const leaf = (item,label) => {
+    const active = item.id ? S.selected===item.id : S.code?.sources[S.code.at]?.path===item.code;
+    const attr = item.id ? `data-go="${esc(item.id)}"` : `data-file="${esc(item.code)}"`;
+    const glyph = item.id ? rec(item.id).icon : "file-code";
+    return `<button class="nav-item entry ${active?"on":""}" ${attr} title="${esc(item.path)}">${icon(glyph,14)}<span>${esc(label)}</span></button>`;
+  };
+  const treeHtml = node => [...node.children].sort(([a],[b])=>a.localeCompare(b,"en")).map(([name,child])=>{
+    if(!child.children.size) return leaf(child.item,name);
+    const active = folders.has(child.path);
+    return `<details data-path="${esc(child.path)}" ${active?"open":""}><summary title="${esc(child.path)}" ${child.item?.id ? `data-folder="${esc(child.item.id)}"`:""}>${icon("chevron-right",12)}${icon("folder",15)}<span>${esc(name)}</span><small>${child.children.size}</small></summary><div>${child.item?leaf(child.item,"Overview"):""}${treeHtml(child)}</div></details>`;
+  }).join("");
+  const nav=$("#views"),scroll=nav.scrollTop;
+  nav.innerHTML=treeHtml(tree);
+  nav.scrollTop=scroll;
+  for(const folder of $$("details",nav)) {
+    folder.ontoggle=()=>{
+      if(folder.isConnected) folders[folder.open?"add":"delete"](folder.dataset.path);
+    };
+    const summary=folder.firstElementChild;
+    if(summary.dataset.folder) summary.onclick=e=>{
+      if(folder.open || e.target.closest("svg"))return;
+      e.preventDefault();
+      folders.add(folder.dataset.path);
+      folder.open=true;
+      if(innerWidth<=1100) sidebar(false);
+      openComponent(summary.dataset.folder);
+    };
+  }
+}
+function renderExplorer(){
+  const {shortcuts,routes}=MAP.explorer;
+  const button=(id,glyph)=>`<button class="nav-item ${S.view.id===id?"on":""}" data-open-view="${esc(id)}">${icon(glyph,15)}<span>${esc(views[id].title)}</span></button>`;
+  $("#shortcuts").innerHTML=shortcuts.map((id,i)=>button(id,["layers","network","route"][i])).join("")+
+    `<details id="routes"><summary class="nav-item">${icon("chevron-down",14)}All views</summary>${routes.map(id=>button(id,"corner-down-right")).join("")}</details>`;
+  explorerTree();
+}
+function openComponent(id) {
+  const target = MAP.explorer.homes[id];
+  if (target && target!==S.view.id) return show(target,{box:id});
+  if(S.L.nodes[id]) {closeCode(false);stopFlow(false);openPanel(id);pulse(id);}
+}
+function connections(id){
+  const model=MAP.explorer;
+  if(!model) return "";
+  const items = model.edges.filter(([a,b])=>a===id||b===id).map(([a,b,label])=>{
+    const other = a===id?b:a;
+    const name=rec(other).name;
+    return `<button class="rel" data-go="${esc(other)}" title="${esc(rec(a).name)} → ${esc(rec(b).name)}">${icon(a===id?"arrow-right":"arrow-left",14)}<span>${esc(name)}</span><em>${esc(label)}</em></button>`;
+  });
+  const home=model.homes[id];
+  if(model.network && S.view.id!==model.network && MAP.layouts.wide[model.network].nodes[id])
+    items.push(`<button class="rel" data-open-view="${esc(model.network)}" data-box="${esc(id)}">${icon("network",14)}<span>Show on graph</span></button>`);
+  if(home && home!==S.view.id) items.unshift(`<button class="rel" data-go="${esc(id)}">${icon("corner-down-right",14)}<span>${esc(views[home].title)}</span><em>Open view</em></button>`);
+  return items.length?`<div class="relations"><h4>${icon("network",13)}Connections</h4>${items.join("")}</div>`:"";
+}
+function remember(hash){
+  if(!MAP.explorer || tourIndex>=0 || trail[cursor]===hash) return;
+  trail.splice(++cursor,Infinity,hash);
+  updateArrows();
+}
+function updateArrows(){
+  $("#back").disabled=cursor<1;
+  $("#forward").disabled=cursor>=trail.length-1;
+}
+function retrace(delta){
+  if(!trail[cursor+delta]) return;
+  cursor+=delta;
+  updateArrows();
+  route(trail[cursor]);
+}
 // ── Sidebar, crumbs ────────────────────────────────────────────────
 function renderSide() {
   const view = S.view;
   // Unlinked views under the first view
+  const branch = new Set();
+  for (let v = view; v && !branch.has(v.id); v = views[v.parent]) branch.add(v.id);
   const tree = (map, parent, depth) => map.views.filter((v) => v !== map.views[0] && (v.parent || map.views[0].id) === parent).map((v) =>
     `<button class="nav-item ${v.id === view.id ? "on" : ""}" data-open-view="${esc(v.id)}" style="padding-left:${14 + depth * 14}px">${icon("corner-down-right", 14)}<span>${esc(v.title)}</span></button>` +
-    tree(map, v.id, depth + 1)).join("");
-  $("#views").innerHTML = MAP.maps.map((m) => {
+    (branch.has(v.id) && depth < 5 ? tree(map, v.id, depth + 1) : "")).join("");
+  if(MAP.explorer) renderExplorer();
+  else $("#views").innerHTML = MAP.maps.map((m) => {
     const open = m.id === view.map;
     const first = m.views[0];
     return `<button class="nav-item map-item ${open ? "open" : ""} ${first.id === view.id ? "on" : ""}" data-open-view="${esc(first.id)}">${icon(m.icon || "map", 15)}<span>${esc(m.title)}</span></button>` +
@@ -513,15 +808,16 @@ function renderSide() {
 
   $("#flows-sec").hidden = !view.flows.length;
   $("#flows").innerHTML = view.flows.map((f) =>
-    `<button class="nav-item flow ${S.flow?.flow.id === f.id ? "on" : ""}" data-flow="${esc(f.id)}">${icon("play", 14)}<span>${esc(f.title)}<small>${f.steps.length} ${f.steps.length === 1 ? "step" : "steps"}</small></span></button>`).join("");
+    `<button class="nav-item flow ${S.flow?.flow.id === f.id ? "on" : ""}" data-flow="${esc(f.id)}">${icon("play", 14)}<span>${esc(f.title)}<small>${f.steps.length} ${f.steps.length === 1 ? ui("stap","step") : ui("stappen","steps")}</small></span></button>`).join("");
 
+  if(MAP.explorer){ $("#filters-sec").hidden=true; return; }
   const ids = Object.keys(S.L.nodes).filter((id) => !S.L.nodes[id].group);
   const sections = (MAP.filters || autoFilters(ids)).map((field) => {
     const counts = {};
     for (const id of ids) { const v = rec(id).fields?.[field]; if (v != null) counts[v] = (counts[v] || 0) + 1; }
     const values = Object.keys(counts);
     if (values.length < 2) return "";
-    return `<div class="fld">${esc(field)}</div><div class="chips">${values.map((v) => {
+    return `<div class="fld">${field === "Kind" ? "Type" : esc(field)}</div><div class="chips">${values.map((v) => {
       const on = S.filter && S.filter.field === field && S.filter.value === v;
       return `<button class="chip ${on ? "on" : ""}" data-field="${esc(field)}" data-value="${esc(v)}">${esc(v)}<span>${counts[v]}</span></button>`;
     }).join("")}</div>`;
@@ -604,24 +900,27 @@ function openPanel(id, write = true) {
     if (CODE_FIELDS.includes(k)) return String(v).split(/,\s*/).map((p) => codeLink(p) ? `<a href="${esc(codeLink(p))}" target="_blank" rel="noopener"><code>${esc(p)}</code></a>` : `<code>${esc(p)}</code>`).join(" ");
     return /^\S+$/.test(String(v)) && /[/_.:]/.test(String(v)) ? `<code>${esc(v)}</code>` : esc(v);
   };
-  const read = CODE_FIELDS.filter(isRead).map((k) => `<h4>${icon(k === "Code" ? "code" : "file-text", 12)}${k}</h4>` + sourcesOf(r.fields[k]).map((s, i) =>
+  const read = CODE_FIELDS.filter(isRead).map((k) => `<h4>${icon(k === "Code" ? "code" : "file-text", 12)}${k === "Docs" ? "Table schemas" : "Source"}</h4>` + sourcesOf(r.fields[k]).map((s, i) =>
     `<button class="rel" data-code="${esc(id)}" data-code-field="${k}" data-code-at="${i}">${icon(k === "Code" ? "file-code" : "file-text", 14)}<span>${esc(s.path.split("/").pop())}</span><em>${esc(s.symbol || (s.from ? `${s.from}–${s.to}` : s.path.split("/").slice(0, -1).pop() || ""))}</em></button>`).join("")).join("");
   const out = view.lines.filter((l) => l.from === id), inn = view.lines.filter((l) => l.to === id);
-  const relBtn = (other, label) => `<button class="rel" data-select="${esc(other)}">${icon(rec(other).icon, 14)}<span>${esc(rec(other).name)}</span>${label ? `<em>${esc(label)}</em>` : ""}</button>`;
+  const relBtn = (other, label) => `<button class="rel" ${MAP.explorer?.homes[other]?"data-go":"data-select"}="${esc(other)}">${icon(rec(other).icon, 14)}<span>${esc(rec(other).name)}</span>${label ? `<em>${esc(label)}</em>` : ""}</button>`;
   const flows = view.flows.map((f) => [f, f.steps.findIndex((s) => s.from === id || s.to === id || s.at === id)]).filter(([, i]) => i >= 0);
-  const rows = r.rows?.items?.length ? `<h4>${icon("layers", 12)}${esc(r.rows.title || "Rows")}</h4><table class="rows">${r.rows.items.map((row) =>
+  const children=MAP.explorer?.groups?.[id];
+  const rows = children ? `<h4>Components</h4>${children.map(other=>relBtn(other)).join("")}` : r.rows?.items?.length ? `<h4>${icon("layers", 12)}${esc(r.rows.title || "Rows")}</h4><table class="rows">${r.rows.items.map((row) =>
     `<tr><td>${esc(row.name)}</td>${row.type != null ? `<td class="ty">${esc(row.type)}</td>` : ""}<td class="nt">${esc(row.note || "")}</td>${sourcesOf(row.code).length ? `<td class="cd"><button class="act" data-code-ref="${esc(row.code)}" title="Code" aria-label="Code">${icon("code", 14)}</button></td>` : ""}</tr>`).join("")}</table>` : "";
   $("#panel").innerHTML = `
     <header><span class="bi ${tone(r)}">${icon(r.icon, 18)}</span><div><h3>${esc(r.name)}</h3><p>${esc([r.fields?.Kind, r.sub].filter(Boolean).join(", "))}</p></div>
       <button class="x" id="panel-close" title="Close (Esc)">${icon("x", 16)}</button></header>
     ${r.about ? `<p class="about">${esc(r.about)}</p>` : ""}
     ${link && views[link] ? `<button class="primary" data-open-view="${esc(link)}">${icon("arrow-down-right", 15)}${esc(views[link].title)}</button>` : ""}
+    ${connections(id)}
     ${read}
     ${fields.length ? `<dl>${fields.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${value(k, v)}</dd>`).join("")}</dl>` : ""}
     ${rows}
     ${out.length ? `<h4>${icon("arrow-right", 12)}Outgoing</h4>${out.map((l) => relBtn(l.to, l.label)).join("")}` : ""}
     ${inn.length ? `<h4>${icon("arrow-left", 12)}Incoming</h4>${inn.map((l) => relBtn(l.from, l.label)).join("")}` : ""}
-    ${flows.length ? `<h4>${icon("workflow", 12)}Flows</h4>${flows.map(([f, i]) => `<button class="rel" data-flow="${esc(f.id)}" data-step="${i}">${icon("play", 14)}<span>${esc(f.title)}</span><em>step ${i + 1}</em></button>`).join("")}` : ""}`;
+    ${flows.length ? `<h4>${icon("workflow", 12)}Walkthroughs</h4>${flows.map(([f, i]) => `<button class="rel" data-flow="${esc(f.id)}" data-step="${i}">${icon("play", 14)}<span>${esc(f.title)}</span><em>Step ${i + 1}</em></button>`).join("")}` : ""}`;
+  if(MAP.explorer) explorerTree();
   $("#panel").hidden = false;
   $("#panel").scrollTop = 0;
   keepInSight([id]);
@@ -630,6 +929,7 @@ function openPanel(id, write = true) {
 function closePanel(write = true) {
   if (!S.selected) return;
   S.selected = null;
+  if(MAP.explorer && S.view) explorerTree();
   near(null, false);
   document.body.classList.remove("focused");
   $("#panel").hidden = true;
@@ -657,7 +957,11 @@ function highlight(path, text) {
     out += esc(text.slice(at, m.index));
     at = m.index + m[0].length;
     const isKeyword = m[4] && (/^(sql|psql)$/.test(ext) ? SQL_KEYWORDS.has(m[4].toLowerCase()) : KEYWORDS.has(m[4])) && text[m.index - 1] !== "." && !/^\s*:/.test(/^(ya?ml|json|css)$/.test(ext) ? text.slice(at, at + 2) : "");
-    out += m[1] ? span("tc", m[1]) : m[2] ? span("ts", m[2]) : m[3] ? span("tn", m[3]) : isKeyword ? span("tk", m[4]) : esc(m[4]);
+    const next = text.slice(at,at+12).trimStart();
+    const kind = m[1] ? "tc" : m[2] ? (ext==="json" && next.startsWith(":")?"tp":"ts") :
+      m[3] ? "tn" : isKeyword ? "tk" : next.startsWith("(") ? "tf" : /^[A-Z]/.test(m[0]) ? "tt" :
+      (text[m.index-1]==="." || next.startsWith(":")) ? "tp" : "";
+    out += kind ? span(kind,m[0]) : esc(m[0]);
   }
   return (out + esc(text.slice(at))).split("\n");
 }
@@ -684,7 +988,12 @@ function showSource(write = true) {
   $("#c-tabs").hidden = sources.length < 2;
   $("#c-tabs").innerHTML = sources.map((x, i) => `<button class="${i === at ? "on" : ""}" data-tab="${i}" title="${esc(x.path)}">${esc(x.symbol || name(x))}</button>`).join("");
   $("#c-tabs .on")?.scrollIntoView({ block: "nearest", inline: "nearest" });
-  $("#c-body").innerHTML = `<pre>${highlight(s.path, MAP.code.files[s.path]).map((line, i) =>
+  const doc = MAP.code.previews?.[s.path];
+  const preview = doc != null && (S.code.preview ?? (!s.from && !currentTour?.steps[tourIndex]?.focus));
+  $("#c-mode").hidden = doc == null;
+  $("#c-mode").textContent = preview ? "Source" : "Preview";
+  $("#c-wrap").hidden = preview;
+  $("#c-body").innerHTML = preview ? `<article class="doc">${doc}</article>` : `<pre>${highlight(s.path, MAP.code.files[s.path]).map((line, i) =>
     `<span class="ln${s.from && i + 1 >= s.from && i + 1 <= s.to ? " hl" : ""}">${line}</span>`).join("")}</pre>`;
   const body = $("#c-body"), first = $(".hl", body);
   body.scrollLeft = 0;
@@ -720,6 +1029,8 @@ let anim = 0;
 function startFlow(flowId, at = 0, play = false) {
   const flow = S.view.flows.find((f) => f.id === flowId);
   if (!flow) return;
+  $("#resume").hidden = true;
+  if (S.flow) stopFlow(false);
   closeCode(false);
   closePanel(false);
   S.filter = null;
@@ -728,6 +1039,7 @@ function startFlow(flowId, at = 0, play = false) {
   document.body.classList.add("flowing");
   $("#player").hidden = false;
   $("#p-title").textContent = flow.title;
+  $("#p-tour").hidden=!flow.steps.some(step=>sourcesOf(step.code).length);
   const name = (id) => esc(rec(id).name);
   $("#p-list").innerHTML = flow.steps.map((s, i) => `<li>
     <button class="st" data-goto="${i}"><i>${i + 1}</i><span><b>${esc(s.title)}</b><small>${s.at ? name(s.at) : `${name(s.from)}${icon("arrow-right", 11)}${name(s.to)}`}</small></span></button>
@@ -799,7 +1111,8 @@ function goStep(i) {
 /** Canvas area without panels: side panels on the right, sheets at the bottom. */
 function freeArea() {
   const r = canvas.getBoundingClientRect(), area = { left: 0, top: 56, right: r.width, bottom: r.height };
-  if (document.body.matches(".embedded.side-open") && innerWidth > 760) area.left = 284;
+  if (document.body.matches(".exploring.side-open") && innerWidth > 760) area.left = 304;
+  else if (document.body.matches(".embedded.side-open") && innerWidth > 760) area.left = 284;
   for (const el of $$("#panel, #player, #code")) {
     if (el.hidden) continue;
     const p = el.getBoundingClientRect();
@@ -884,7 +1197,7 @@ function closeUp(id) {
 }
 function fitted() {
   const a = freeArea(), L = S.L, width = a.right - a.left, height = a.bottom - a.top - 20;
-  const k = clamp(Math.min((width - 40) / L.w, height / L.h), S.flow ? (narrow.matches ? 0.62 : 0.85) : 0.2, 1.15);
+  const k = clamp(Math.min((width - 40) / L.w, height / L.h), S.flow ? (narrow.matches ? 0.62 : 0.85) : S.view.lines.length>35 ? 0.5 : 0.2, 1.15);
   return { k, x: a.left + Math.max(0, (width - L.w * k) / 2), y: a.top + Math.max(0, (height - L.h * k) / 2) };
 }
 function fit(ms = 220) {
@@ -985,15 +1298,18 @@ canvas.addEventListener("pointerover", (e) => {
 // ── Palette ────────────────────────────────────────────────────────
 const palette = { hits: [], at: 0 };
 function paletteItems() {
+  const symbols = Object.entries(MAP.code?.refs || {}).flatMap(([ref, list]) => list.filter(s => s.symbol).map(s => ({
+    icon: "code", name: s.symbol, hint: s.path, type: "Code", run: () => openCode([ref]),
+  })));
   return Object.values(views).flatMap((view) => [
     { icon: maps[view.map].icon || "map", name: view.title, hint: view.id.endsWith(view.title) ? "" : maps[view.map].title, type: "View", run: () => show(view.id) },
     ...view.flows.map((flow) => ({ icon: "play", name: flow.title, hint: view.title, type: "Flow", run: () => show(view.id, { flow: flow.id }) })),
     ...Object.keys(MAP.layouts.wide[view.id].nodes).map((id) => {
       const r = maps[view.map].records[id];
-      return { icon: r.icon, name: r.name, hint: view.title, text: [r.sub, ...(r.rows?.items || []).map((row) => row.name)].join(" "), type: "Box", run: async () => { if (S.view !== view) await show(view.id); openPanel(id); pulse(id); } };
+      return { icon: r.icon, name: r.name, hint: view.title, text: [id, r.sub, r.about, ...Object.values(r.fields || {}), ...(r.rows?.items || []).map((row) => row.name)].join(" "), type: ui("Onderdeel","Component"), run: async () => { if (S.view !== view) await show(view.id); openPanel(id); pulse(id); } };
     }),
-  ]).concat(Object.keys(MAP.code?.files || {}).map((path) => ({
-    icon: "file-code", name: path.split("/").pop(), hint: path.split("/").slice(0, -1).join("/"), type: "File", run: () => { MAP.code.refs[path] ||= [{ path }]; openCode([path]); },
+  ]).concat(symbols, Object.keys(MAP.code?.files || {}).map((path) => ({
+    icon: "file-code", name: path.split("/").pop(), hint: path.split("/").slice(0, -1).join("/"), type: ui("Bestand","File"), run: () => { MAP.code.refs[path] ||= [{ path }]; openCode([path]); },
   })));
 }
 function renderHits() {
@@ -1004,7 +1320,7 @@ function renderHits() {
     .sort((a, b) => (words.length ? rank(a) - rank(b) : 0)).slice(0, 50);
   palette.at = clamp(palette.at, 0, Math.max(0, palette.hits.length - 1));
   $("#hits").innerHTML = palette.hits.map((item, i) =>
-    `<button role="option" tabindex="-1" aria-selected="${i === palette.at}" data-hit="${i}">${icon(item.icon, 15)}<span>${esc(item.name)}</span><small>${esc([item.type, item.hint].filter(Boolean).join(", "))}</small></button>`).join("") || "<p>No results</p>";
+    `<button role="option" tabindex="-1" aria-selected="${i === palette.at}" data-hit="${i}">${icon(item.icon, 15)}<span>${esc(item.name)}</span><small>${esc([item.type, item.hint].filter(Boolean).join(", "))}</small></button>`).join("") || `<p>${ui("Geen resultaten","No results")}</p>`;
   $("#hits [aria-selected=true]")?.scrollIntoView({ block: "nearest" });
 }
 function openPalette() {
@@ -1034,16 +1350,162 @@ $("#palette").addEventListener("click", (e) => {
   if (hit) runHit(+hit.dataset.hit);
 });
 
+let tourIndex=-1, beforeTour, tourSerial=0, currentTour, choices=[];
+function flowTour(view,flow){
+  const steps=flow.steps.map(step=>{
+    const component=step.at||step.to;
+    const source=sourcesOf(step.code)[0];
+    const record=maps[view.map].records[component];
+    const path=step.at?record.name:`${maps[view.map].records[step.from].name} → ${record.name}`;
+    return {
+      view:view.id, title:step.title, path,
+      code:source?.ref,box:source?undefined:component,
+      target:source?"#code":"#panel",
+      explanation:step.about||record.about||record.sub||path,
+    };
+  });
+  return {title:flow.title,steps};
+}
+function codeFlows(){
+  return Object.values(views).flatMap(view=>view.flows
+    .filter(flow=>flow.steps.some(step=>sourcesOf(step.code).length))
+    .map(flow=>flowTour(view,flow)));
+}
+function tourMenu(){
+  const cfg=MAP.explorer||{};
+  const guides=cfg.codeTours||[], flows=codeFlows();
+  const intro=cfg.tour?.length?[{title:ui("De kaart verkennen","Explore the map"),steps:cfg.tour}]:[];
+  choices=[...guides,...flows,...intro];
+  const option=(tour,i)=>`<button class="nav-item" data-tour="${i}">${icon(tour===intro[0]?"compass":"code",16)}<span>${esc(tour[language]||tour.title||tour.en)}</span><small>${tour.steps.length} ${ui("stappen","steps")}</small></button>`;
+  const items=flows.map((t,i)=>option(t,guides.length+i)).join("");
+  $("#tour-options").innerHTML=
+    (guides.length?`<h3>${ui("Volg de code","Follow the code")}</h3>${guides.map(option).join("")}`:"")+
+    (flows.length?`<details ${guides.length?"":"open"}><summary>${ui("Alle codeflows","All code flows")} (${flows.length})</summary>${items}</details>`:"")+
+    (intro.length?option(intro[0],choices.length-1):"");
+  $("#tour-menu").showModal();
+}
+function beginTour(tour,index=0){
+  $("#tour-menu").close();
+  currentTour=tour;
+  if(S.flow) setPlaying(false);
+  return runTour(index);
+}
+function focusStatement(step){
+  const source=S.code?.sources[S.code.at];
+  if(!source)return;
+  const body=$("#c-body"), lines=$$(".ln",body);
+  const first=(source.from||1)-1;
+  const section=lines.slice(first,source.to);
+  const line=section.find(el=>step.focus?el.textContent.trimStart().startsWith(step.focus):el.textContent.trim());
+  if(!line)return;
+  line.classList.add("statement");
+  const number=lines.indexOf(line)+1;
+  $("#tour-at").textContent=`${source.path.split("/").slice(-2).join("/")} · L${number}`;
+  body.scrollTop+=line.getBoundingClientRect().top-body.getBoundingClientRect().top-body.clientHeight*.33;
+}
+function positionReader(step){
+  const coach=$("#coach"),ring=$("#spotlight");
+  coach.hidden=false;
+  for(const prop of ["left","top"]) coach.style.removeProperty(prop);
+  document.body.style.setProperty("--coach-space",`${coach.offsetHeight+24}px`);
+  const r=$("#code").getBoundingClientRect();
+  Object.assign(ring.style,{left:`${r.left-3}px`,top:`${r.top-3}px`,width:`${r.width+6}px`,height:`${r.height+6}px`});
+  ring.hidden=false;
+  if(innerWidth>800) coach.style.left=`${Math.max(12,r.left-coach.offsetWidth-22)}px`;
+  focusStatement(step);
+}
+function placeCoach(){
+  if(tourIndex<0) return;
+  const step=currentTour.steps[tourIndex];
+  if(step.target==="#code" && S.code) return positionReader(step);
+  const el=$(step.target);
+  if (!el) return endTour();
+  const rect=el.getBoundingClientRect(), card=$("#coach"), ring=$("#spotlight");
+  const style=(node,props)=>{for(const [k,n] of Object.entries(props)) node.style[k]=`${n}px`;};
+  const h=Math.min(rect.height,innerHeight-24);
+  style(ring,{left:rect.left-3,top:rect.top-3,width:rect.width+6,height:h+6});
+  card.hidden=ring.hidden=false;
+  const w=card.offsetWidth,ch=card.offsetHeight;
+  const right=rect.right+w+30<innerWidth;
+  const left=rect.left>w+30;
+  const x=right?rect.right+18:left?rect.left-w-18:(innerWidth-w)/2;
+  const y=right||left?rect.top+28:rect.top>ch+20?rect.top-ch-12:12;
+  style(card,{left:x,top:clamp(y,12,innerHeight-ch-12)});
+}
+async function runTour(index){
+  const steps=currentTour.steps, step=steps[index];
+  if(!step) return endTour();
+  if(tourIndex<0) beforeTour={hash:lastHash,side:document.body.classList.contains("side-open")};
+  const token=++tourSerial;
+  tourIndex=index;
+  $("#spotlight").hidden=true;
+  document.body.classList.toggle("code-tour",step.target==="#code");
+  sidebar(step.target==="#views");
+  await show(step.view,{...step,push:false});
+  if(token!==tourSerial)return;
+  $("#tour-caption").textContent=step.path || currentTour[language] || currentTour.title || "";
+  $("#tour-title").textContent=step.title;
+  $("#coach p").textContent=step.explanation || step[language] || step.en;
+  $("#tour-at").hidden=step.target!=="#code";
+  $("#tour-at").textContent=step.code||"";
+  $("#coach small").textContent=`${index+1} / ${steps.length}`;
+  $("#tour-prev").hidden=index===0;
+  $("#tour-next").textContent=index===steps.length-1?ui("Klaar","Done"):ui("Volgende","Next");
+  $("#tour-prev").textContent=ui("Vorige","Back");
+  placeCoach();
+  $("#tour-next").focus({preventScroll:true});
+}
+function endTour(){
+  if(tourIndex<0)return;
+  tourIndex=-1;
+  ++tourSerial;
+  document.body.classList.remove("code-tour");
+  $("#coach").hidden=$("#spotlight").hidden=true;
+  sidebar(beforeTour.side);
+  lastHash=null;
+  route(beforeTour.hash);
+}
+window.addEventListener("resize",placeCoach);
+document.addEventListener("click",e=>{
+  if(tourIndex<0 || e.target.closest("#coach,#theme"))return;
+  if(e.target.closest("#c-close")){ e.stopPropagation(); return endTour(); }
+  if(e.target.closest("#code"))return;
+  ++tourSerial;
+  tourIndex=-1;
+  document.body.classList.remove("code-tour");
+  $("#coach").hidden=$("#spotlight").hidden=true;
+  remember(lastHash);
+},true);
 // ── Clicks and keys ────────────────────────────────────────────────
 document.addEventListener("click", (e) => {
   const t = e.target.closest("[data-open-view], [data-flow], [data-select], [data-field], [data-goto], [data-code], [data-code-ref], [data-tab], .box, button");
   if (!t || dragged) return;
-  if (t.dataset.openView) { if (!document.body.classList.contains("embedded")) document.body.classList.remove("side-open"); return show(t.dataset.openView); }
-  if (t.dataset.flow) { if (!document.body.classList.contains("embedded")) document.body.classList.remove("side-open"); return startFlow(t.dataset.flow, +(t.dataset.step || 0)); }
+  if (innerWidth <= 1100 && t.closest("#side")) document.body.classList.remove("side-open");
+  if(t.dataset.go) return openComponent(t.dataset.go);
+  if(t.dataset.file) {
+    const file=t.dataset.file;
+    MAP.code.refs[file] ||= [{path:file}];
+    return openCode([file]);
+  }
+  if(t.id==="language") return changeLanguage();
+  if(t.id==="back") return retrace(-1);
+  if(t.id==="forward") return retrace(1);
+  if(t.id==="collapse") return sidebar(false);
+  if(t.id==="tour-start") return tourMenu();
+  if(t.id==="tour-dismiss") return $("#tour-menu").close();
+  if(t.dataset.tour!==undefined) return beginTour(choices[Number(t.dataset.tour)]);
+  if(t.id==="p-tour" && S.flow) return beginTour(flowTour(S.view,S.flow.flow),S.flow.i);
+  if(t.id==="tour-prev") return runTour(tourIndex-1);
+  if(t.id==="tour-next") return runTour(tourIndex+1);
+  if(t.id==="tour-stop") return endTour();
+  if (t.id === "resume" && checkpoint) return show(checkpoint.view, checkpoint);
+  if (t.dataset.openView) return show(t.dataset.openView,{box:t.dataset.box});
+  if (t.dataset.flow) return startFlow(t.dataset.flow, +(t.dataset.step || 0));
   if (t.dataset.goto) { setPlaying(false); return goStep(+t.dataset.goto); }
   if (t.dataset.code) return openCode([rec(t.dataset.code).fields[t.dataset.codeField || "Code"]], +(t.dataset.codeAt || 0));
   if (t.dataset.codeRef) { if (S.flow) setPlaying(false); return openCode([t.dataset.codeRef]); }
-  if (t.dataset.tab) { S.code.at = +t.dataset.tab; return showSource(); }
+  if (t.dataset.tab) { S.code.at = +t.dataset.tab; delete S.code.preview; return showSource(); }
+  if (t.id==="c-mode") { S.code.preview = !$("#c-body .doc"); showSource(false); if(tourIndex>=0)placeCoach(); return; }
   if (t.dataset.select) { openPanel(t.dataset.select); return pulse(t.dataset.select); }
   if (t.dataset.field) {
     const same = S.filter && S.filter.field === t.dataset.field && S.filter.value === t.dataset.value;
@@ -1059,7 +1521,7 @@ document.addEventListener("click", (e) => {
     "p-close": () => stopFlow(), "p-prev": () => goStep(S.flow.i - 1), "p-next": () => goStep(S.flow.i + 1),
     "p-play": () => setPlaying(!S.flow.playing), "panel-close": () => closePanel(),
     "clear-filter": () => { S.filter = null; applyFilter(); },
-    menu: () => { document.body.classList.toggle("side-open"); },
+    menu: () => sidebar(!document.body.classList.contains("side-open")),
     download: () => post({ type: "map-download" }),
   };
   actions[t.id]?.();
@@ -1074,6 +1536,15 @@ canvas.addEventListener("click", (e) => {
   show(link);
 }, true);
 document.addEventListener("keydown", (e) => {
+  if($("#tour-menu").open)return;
+  if (tourIndex>=0) {
+    if (e.key==="Escape") endTour();
+    if (e.key==="ArrowRight") runTour(tourIndex+1);
+    if (e.key==="ArrowLeft" && tourIndex>0) runTour(tourIndex-1);
+    return;
+  }
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "b") {e.preventDefault(); return sidebar(!document.body.classList.contains("side-open"));}
+  if (MAP.explorer && e.altKey && ["ArrowLeft","ArrowRight"].includes(e.key)) {e.preventDefault(); return retrace(e.key==="ArrowLeft"?-1:1);}
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); return openPalette(); }
   if (e.ctrlKey || e.metaKey || e.altKey || $("#palette").open) return;
   if (e.key === "Enter" && e.target.classList?.contains("box")) return openPanel(e.target.dataset.id);
@@ -1108,6 +1579,7 @@ function writeHash(push = false) {
   else if (S.selected) p.set("b", S.selected);
   if (S.code) p.set("c", S.code.sources[S.code.at].ref);
   lastHash = "#" + p.toString();
+  remember(lastHash);
   if (START) return post({ type: "map-route", hash: p.toString(), push });
   try { history[push ? "pushState" : "replaceState"](null, "", lastHash); } catch { /* restricted frame */ }
 }
@@ -1121,9 +1593,13 @@ window.addEventListener("popstate", () => route(location.hash));
 window.addEventListener("hashchange", () => route(location.hash));
 window.addEventListener("message", (e) => {
   const m = e.data;
-  if (!START || !m || m.source !== "maps-host") return;
-  if (m.type === "map-theme") { document.documentElement.dataset.theme = m.theme; paintTheme(); }
-  if (m.type === "map-go") route("#" + m.hash);
+  if (!START || e.source !== parent || !m || m.source !== "maps-host") return;
+  if (m.type === "map-theme" && ["light", "dark"].includes(m.theme)) {
+    START.theme = m.theme;
+    document.documentElement.dataset.theme = m.theme;
+    if (MAP) paintTheme();
+  }
+  if (MAP && m.type === "map-go") route("#" + m.hash);
 });
 
 // ── Start ──────────────────────────────────────────────────────────
@@ -1140,8 +1616,18 @@ async function unpack(b64) {
     return;
   }
   if (MAP.accent) for (const [name, value] of [["--accent", MAP.accent], ["--on-accent", "#fff"]]) document.documentElement.style.setProperty(name, value);
-  maps = Object.fromEntries(MAP.maps.map((m) => [m.id, m]));
-  views = Object.fromEntries(MAP.maps.flatMap((m) => m.views.map((v) => [v.id, v])));
+  originalMaps=MAP.maps;
+  if(MAP.explorer) {
+    document.body.classList.add("exploring");
+    if(innerWidth>940) sidebar(true);
+    $(".foot").hidden=false;
+    $("#tour-start").hidden=!MAP.explorer.tour?.length && !MAP.explorer.codeTours?.length && !MAP.maps.some(m=>m.views.some(v=>v.flows.some(f=>f.steps.some(s=>s.code))));
+    $("#language").hidden=!MAP.explorer.translations;
+    try { if(MAP.explorer.translations && localStorage.getItem("map-language")==="nl") language="nl"; } catch {}
+    for(const event of ["mouseenter","focus","click"]) $("#repo").addEventListener(event,()=>repoPopover(true));
+    for(const event of ["mouseleave","blur"]) $("#repo").addEventListener(event,()=>repoPopover(false));
+  }
+  localize();
   if (START) {
     document.body.classList.add("embedded");
     if (innerWidth > 1100) document.body.classList.add("side-open");
@@ -1154,9 +1640,10 @@ async function unpack(b64) {
     $("#built").textContent = ["Build", MAP.built.date, MAP.built.commit].filter(Boolean).join(" ");
   }
   document.title = MAP.title;
-  $("#map-title").textContent = MAP.title;
+  $("#map-title").textContent = MAP.explorer?.repository.name ?? MAP.title;
   for (const [id, name] of [["zoom-in", "plus"], ["zoom-out", "minus"], ["fit", "maximize"], ["p-close", "x"], ["p-prev", "chevron-left"], ["p-next", "chevron-right"], ["menu", "panel-left"], ["search", "search"], ["download", "download"], ["c-close", "x"], ["c-copy", "copy"], ["c-wrap", "wrap-text"], ["c-link", "external-link"]]) $("#" + id).innerHTML = icon(name, 15);
-  $("#download").hidden = !START;
+  $("#download").hidden = !START || !!MAP.explorer;
+  $("#theme").hidden = false;
   paintIcons();
   paintTheme();
   for (const b of $$("button[title]")) if (!b.getAttribute("aria-label")) b.setAttribute("aria-label", b.title);
