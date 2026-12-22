@@ -16,9 +16,9 @@
 <link rel="describedby" type="text/plain" href="../llms.txt">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=bbf7be08">
+<link rel="stylesheet" href="../style.css?v=cc6ea20c">
 <script>try { const t = localStorage.getItem("skills-theme"); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
-<script type="module" src="../site.js?v=bbf7be08"></script>
+<script type="module" src="../site.js?v=cc6ea20c"></script>
 </head>
 <body class="page" data-base="../">
 <div id="bar" aria-hidden="true"></div>
@@ -41,8 +41,8 @@
 
     <div class="facts">
       <dl>
-        <div><dt>Use</dt><dd>Text, Websites, Applications, Slides, Documents</dd></div>
-        <div><dt>Not for</dt><dd>Private messages, fiction, existing brand styles</dd></div>
+        <div><dt>Use</dt><dd>Text, Work chat, Websites, Applications, Slides, Documents</dd></div>
+        <div><dt>Not for</dt><dd>Personal 1:1 chats, fiction, existing brand styles</dd></div>
         <div><dt>Files</dt><dd><a href="https://github.com/friett/agent-skills/tree/main/skills/taste">skills/taste</a></dd></div>
       </dl>
       <div class="card agent lit">
@@ -59,7 +59,7 @@
     <div class="doc" id="files">
       <div class="card lit">
         <div class="bar">
-          <nav class="tabs" aria-label="Files"><a href="#skill">SKILL.md</a><a href="#text">text.md</a><a href="#web">web.md</a><a href="#app">app.md</a></nav>
+          <nav class="tabs" aria-label="Files"><a href="#skill">SKILL.md</a><a href="#text">text.md</a><a href="#chat">chat.md</a><a href="#web">web.md</a><a href="#app">app.md</a></nav>
           <button type="button" class="icon" id="copy-file" aria-label="Copy file" title="Copy file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="13" height="13" x="8" y="8" rx="2.5"/><path d="M4.500 16A2 2 0 0 1 3 14V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 1.500"/></svg><span class="sr" role="status">Copy file</span></button>
           <a class="icon" id="raw" href="SKILL.md" aria-label="Plain text" title="Plain text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2.500H6.500a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"/><path d="M14 2.500V8h5.500M8.500 13h7M8.500 17h5"/></svg></a>
           <a class="icon" id="source" href="https://github.com/friett/agent-skills/blob/main/skills/taste/SKILL.md" aria-label="File on GitHub" title="File on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
@@ -76,6 +76,10 @@
 <tbody><tr>
 <td>Any text: documentation, blog, email, slides, UI text, labels</td>
 <td><a href="#text">references/text.md</a></td>
+</tr>
+<tr>
+<td>Work chat: Slack, Teams updates</td>
+<td><a href="#chat">references/chat.md</a></td>
 </tr>
 <tr>
 <td>Website with impact: portfolio, landing page, product story</td>
@@ -218,6 +222,58 @@
 <li>No word whose only purpose is persuasion</li>
 <li>All facts, numbers, conditions and uncertainties of the source still present</li>
 <li>Clear to a reader without prior context</li>
+</ul>
+</article></div>
+        <div class="file" id="chat" data-raw="references/chat.md" data-source="https://github.com/friett/agent-skills/blob/main/skills/taste/references/chat.md"><nav class="toc" aria-label="Sections of chat.md"><a href="#chat-structure">Structure</a><a href="#chat-rules">Rules</a><a href="#chat-example">Example</a><a href="#chat-final-check">Final check</a></nav><article class="md"><p>Model: short, scannable update for busy colleagues or customers. People skip long chat messages, so every word must earn its place. Any language.</p>
+<h2 id="chat-structure">Structure</h2>
+<ol>
+<li><strong>Optional screenshot or attachment</strong> -- let the image carry tables, statuses and numbers.</li>
+<li><strong>One short, informal opening sentence</strong> -- first person (<code>ik</code>/<code>we</code>), casual connector (<code>even</code>), what changed + why, with the link inline.</li>
+<li><strong>Optional next steps</strong> -- <code>Volgende stappen:</code> (or <code>Next steps:</code>) followed by a short numbered list of noun phrases, no final punctuation.</li>
+</ol>
+<h2 id="chat-rules">Rules</h2>
+<ol>
+<li><strong>Short enough to read at a glance.</strong> Cut everything that is not needed for the reader&#39;s next action.</li>
+<li><strong>Never repeat what a screenshot or link already shows.</strong> No bullet recap of rows visible in an attached image.</li>
+<li><strong>No formal header.</strong> Skip openers such as <code>Korte update:</code> or <code>Status update:</code>.</li>
+<li><strong>Inline links, not bare URLs.</strong> Link the object name (<code>in het dev [Dashboard](...)</code>).</li>
+<li><strong>Backticks for technical names</strong> -- skills, tools, branches, commands, flags.</li>
+<li><strong>Noun phrases for list items.</strong> No polite question sentences (<code>Kan iemand...</code>), no final periods.</li>
+<li><strong>One subject per message.</strong> Drop tangential questions or secondary topics; handle them separately.</li>
+<li><strong>Plain tone.</strong> No exclamation marks, emoji, filler or persuasion.</li>
+</ol>
+<h2 id="chat-example">Example</h2>
+<p><strong>Incorrect</strong></p>
+<blockquote>
+<p>Korte update voor de nieuwe import-flow: de 4 testorders zijn op dev binnengehaald en verwerkt.</p>
+<p><a href="https://dev.example.com/dashboard">https://dev.example.com/dashboard</a></p>
+<ul>
+<li>Order 1041 -&gt; Goedgekeurd (EUR 138,36)</li>
+<li>Order 1042 -&gt; Handmatige check: bijlage ontbreekt</li>
+</ul>
+<p>Volgende stap om hier snel op door te pakken:</p>
+<ol>
+<li>Kan een specialist deze 4 runs kort langslopen en aangeven of de uitkomst klopt?</li>
+<li>Op basis daarvan leggen we de eerste regels vast en zetten we ze door als vaste tests.</li>
+<li>Voor buitenlandse valuta horen we ook graag of we een extra koersbron moeten koppelen.</li>
+</ol>
+</blockquote>
+<p><strong>Correct</strong> <em>(with screenshot attached)</em></p>
+<blockquote>
+<p>Ik heb de 4 testorders (1041, 1042, 1043 en 1044) even op dev binnengehaald en gedraaid met de nieuwe <code>invoice-check skill</code>, zodat we die makkelijk kunnen zien in het dev <a href="https://dev.example.com/dashboard">Dashboard</a></p>
+<p>Volgende stappen:</p>
+<ol>
+<li>Validatie met een specialist (Eens / Oneens + verwachte uitkomst/bedrag)</li>
+<li>Vastleggen beoordelingsregels</li>
+<li>4 cases doorzetten als vaste regressietests</li>
+</ol>
+</blockquote>
+<h2 id="chat-final-check">Final check</h2>
+<ul>
+<li>Readable in under 10 seconds</li>
+<li>Nothing repeated from the screenshot</li>
+<li>One opening sentence plus at most 3-4 short numbered items</li>
+<li>No formal opener, bare URL, filler or unrelated side question</li>
 </ul>
 </article></div>
         <div class="file" id="web" data-raw="references/web.md" data-source="https://github.com/friett/agent-skills/blob/main/skills/taste/references/web.md"><nav class="toc" aria-label="Sections of web.md"><a href="#web-look">Look</a><a href="#web-scroll-story">Scroll story</a><a href="#web-motion">Motion</a><a href="#web-phone">Phone</a><a href="#web-overviews-and-developer-sites">Overviews and developer sites</a><a href="#web-avoid">Avoid</a><a href="#web-final-check">Final check</a></nav><article class="md"><p>Portfolios, landing pages and product stories. Intended result: a calm, almost empty page with one clear idea per screen. Scrolling tells the story. Precision in the details instead of decoration.</p>

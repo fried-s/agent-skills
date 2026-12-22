@@ -6,10 +6,11 @@
   needs: Node.js 20+
 - name: taste
   about: Minimal style for wording and design
-  use: [Text, Websites, Applications, Slides, Documents]
-  not: Private messages, fiction, existing brand styles
-  files: [SKILL.md, references/text.md, references/web.md, references/app.md]
+  use: [Text, Work chat, Websites, Applications, Slides, Documents]
+  not: Personal 1:1 chats, fiction, existing brand styles
+  files: [SKILL.md, references/text.md, references/chat.md, references/web.md, references/app.md]
   parts:
   - {id: text, name: Text, about: 'Documentation, blogs, emails, UI text'}
+  - {id: chat, name: Work chat, about: 'Slack and Teams updates'}
   - {id: web, name: Websites, about: 'Portfolios, landing pages, product stories'}
   - {id: app, name: Applications, about: 'Business apps, internal tools, dashboards'}

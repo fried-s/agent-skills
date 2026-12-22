@@ -12,7 +12,7 @@ A skill is a folder with a `SKILL.md` file: instructions for one type of task. T
 ## Skills
 
 - [interactive-maps](https://friett.github.io/agent-skills/interactive-maps/SKILL.md): Interactive maps as a single HTML file, with or without source code. Use: Architecture, Data model, Codebase, Use case, Process, Organisation. Not for: Geographic maps, static diagrams.
-- [taste](https://friett.github.io/agent-skills/taste/SKILL.md): Minimal style for wording and design. Use: Text, Websites, Applications, Slides, Documents. Not for: Private messages, fiction, existing brand styles.
+- [taste](https://friett.github.io/agent-skills/taste/SKILL.md): Minimal style for wording and design. Use: Text, Work chat, Websites, Applications, Slides, Documents. Not for: Personal 1:1 chats, fiction, existing brand styles.
 
 ## References
 
@@ -21,6 +21,7 @@ A skill is a folder with a `SKILL.md` file: instructions for one type of task. T
 - [interactive-maps: web-shop.yaml](https://friett.github.io/agent-skills/interactive-maps/examples/web-shop.yaml)
 - [interactive-maps: organisation.yaml](https://friett.github.io/agent-skills/interactive-maps/examples/organisation.yaml)
 - [taste: text.md](https://friett.github.io/agent-skills/taste/references/text.md)
+- [taste: chat.md](https://friett.github.io/agent-skills/taste/references/chat.md)
 - [taste: web.md](https://friett.github.io/agent-skills/taste/references/web.md)
 - [taste: app.md](https://friett.github.io/agent-skills/taste/references/app.md)
 

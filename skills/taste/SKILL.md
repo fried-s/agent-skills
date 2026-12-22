@@ -1,6 +1,6 @@
 ---
 name: taste
-description: Minimal personal style for everything visible to a reader - websites, landing pages, portfolios, applications, dashboards, slides, documents, diagrams, artifacts, UI text, blogs and emails. Mostly black and white, formal terms instead of sentences, no sales language. Use when creating, rewriting or redesigning any of these, and for requests such as "my style", "minimal", "make it look clean", "docs style", "no sales talk" or "geen zinnen". Not for private messages, fiction or an existing brand style.
+description: Minimal personal style for everything visible to a reader - websites, landing pages, portfolios, applications, dashboards, slides, documents, diagrams, artifacts, UI text, blogs, emails, and Slack/Teams work updates. Mostly black and white, formal terms instead of sentences, no sales language, short scannable chat messages. Use when creating, rewriting or redesigning any of these, and for requests such as "my style", "minimal", "make it look clean", "docs style", "no sales talk" or "geen zinnen". Not for personal 1:1 chats, fiction or an existing brand style.
 ---
 
 # taste
@@ -12,6 +12,7 @@ Minimal style for wording and design.
 | Work | Reference |
 |---|---|
 | Any text: documentation, blog, email, slides, UI text, labels | [references/text.md](references/text.md) |
+| Work chat: Slack, Teams updates | [references/chat.md](references/chat.md) |
 | Website with impact: portfolio, landing page, product story | [references/web.md](references/web.md) |
 | Application with daily use: business app, internal tool, dashboard | [references/app.md](references/app.md) |
 | Slides, documents, diagrams, posters | Look section below, plus `text.md` |
